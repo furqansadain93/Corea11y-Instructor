@@ -18,6 +18,7 @@ Settled choices. Do not re-open without Frank. Newest at the top.
 
 ## Open decisions
 
+- Signs as HamNoSys codes played on our avatar (`tools/hamnosys`): do codes read from a licensed Deaf signer's recording and checked by a fluent reviewer meet the "licensed, recorded Deaf signers" rule? (raised 2026-11-30)
 - Kids sign language channel (`KIDS-CHANNEL.md`): main direction, side project, or part of the avatar app? Proposed by Frank 2026-11-26
 - Partner with DeafTawk / ConnectHear, or compete?
 - Launch language: PSL, International Sign, or both

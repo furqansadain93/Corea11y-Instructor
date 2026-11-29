@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Five test signs (A, B, mother, eat, water), written 29–30 Nov 2026 from the PSL dictionary clips as reference. Codes only; no video. Not reviewed by a fluent signer yet. -->
+<sigml>
+
+<hns_sign gloss="a">
+<hamnosys_manual>
+<hamfist/>
+<hamextfingeru/> <hampalmd/>
+<hamshoulders/> <hamlrbeside/>
+</hamnosys_manual>
+</hns_sign>
+
+<hns_sign gloss="b">
+<hamnosys_manual>
+<hamflathand/> <hamthumbacrossmod/>
+<hamextfingeru/> <hampalmd/>
+<hamshoulders/> <hamlrbeside/>
+</hamnosys_manual>
+</hns_sign>
+
+<hns_sign gloss="mother">
+<hamnosys_manual>
+<hamfinger2/> <hamthumbacrossmod/>
+<hamextfingeru/> <hampalml/>
+<hamnose/> <hamtouch/>
+<hamreplace/> <hamflathand/> <hamextfingerl/> <hampalml/>
+<hamforehead/> <hamtouch/>
+</hamnosys_manual>
+</hns_sign>
+
+<hns_sign gloss="eat">
+<hamnosys_manual>
+<hampinchall/>
+<hamextfingeru/> <hampalmu/>
+<hamlips/> <hamclose/>
+<hammovei/> <hamsmallmod/> <hamrepeatfromstart/>
+</hamnosys_manual>
+</hns_sign>
+
+<hns_sign gloss="water">
+<hamnosys_manual>
+<hamfist/> <hamthumboutmod/>
+<hamextfingerl/> <hampalmd/>
+<hamlips/> <hamclose/>
+<hammoveu/> <hamsmallmod/> <hamrepeatfromstart/>
+</hamnosys_manual>
+</hns_sign>
+
+</sigml>

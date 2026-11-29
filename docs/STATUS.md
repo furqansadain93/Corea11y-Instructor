@@ -7,7 +7,6 @@ Last updated: 2026-11-30 by Computer B
 Format: `- [Computer] [date] area — what`
 
 - Computer B 2026-11-27 tools/tracker-py — Python video tracker (MediaPipe 1.2.3, offline, every frame, gap filling, two-way smoothing, separate vs Holistic comparison); writes motion files the lab re-processes. Does not edit tools/avatar-lab.
-- Computer B 2026-11-30 tools/hamnosys — HamNoSys/SiGML to Dayya: builds virtual-signer tracking points from a HamNoSys code and writes a motion file the lab re-processes. Does not edit tools/avatar-lab.
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
 
 ## Next up
@@ -32,6 +31,9 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves and a flatter, closer-fitting top (her chest is twice a person's depth), same colour codes; then run `recolour_vroid.py` and `tools/avatar-face/add_face_shapes.py` and `calm_hair.py` on the export
 - [ ] Python tracker (`tools/tracker-py`): run on a real 20–30 s signing video (start with arms relaxed at the sides); compare separate vs Holistic in report.md and in the lab
 - [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds
+
+- [x] HamNoSys codes play on Dayya through the lab (`tools/hamnosys`, Computer B, 2026-11-30; 36/36 checks; 5 test signs checked by eye)
+- [ ] HamNoSys: two hands, circles/arcs, more handshapes, face and mouth
 
 Avatar app:
 

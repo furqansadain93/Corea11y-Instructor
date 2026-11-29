@@ -39,3 +39,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# HamNoSys virtual-signer output (regenerate with make-motion.mjs)
+tools/hamnosys/out/
