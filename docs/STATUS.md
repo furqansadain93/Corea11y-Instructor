@@ -6,7 +6,6 @@ Last updated: 2026-11-27 by Computer B
 
 Format: `- [Computer] [date] area — what`
 
-- Computer B 2026-11-29 tools/avatar-lab (retarget.js, anchors.js, test.js) — hand-vs-hand and hand-vs-head collision push (Frank OK'd).
 - Computer B 2026-11-27 tools/tracker-py — Python video tracker (MediaPipe 1.2.3, offline, every frame, gap filling, two-way smoothing, separate vs Holistic comparison); writes motion files the lab re-processes. Does not edit tools/avatar-lab.
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
 
@@ -26,10 +25,12 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [x] Dayya calm hair by script (`tools/avatar-face/calm_hair.py`): `avatars/Dayya-v0.2-calm.vrm` (2026-11-27)
 - [x] Lab: hands kept out of the avatar's own chest (Computer B, 2026-11-27; 7.1% → 1.3% of hand samples on the signer sample)
 - [x] Tracker: no front/back arm flips on brief flickers (left-wrist jumps over 20 cm: 42 → 0)
+- [x] Lab: hands kept out of the avatar's head and out of each other (Computer B, 2026-11-29; signer sample: hands through each other 330 → 21 frames, inside the chest 914 → 81)
+- [ ] Lab: a hand touching the face can still sink into it when the tracked hand angle is off (32 of 6,674 frames on the signer sample); turn the hand at the wrist instead of moving it
 - [ ] Two-camera depth test (front + side) for the Python tracker; the main remaining error is depth
 - [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves and a flatter, closer-fitting top (her chest is twice a person's depth), same colour codes; then run `recolour_vroid.py` and `tools/avatar-face/add_face_shapes.py` and `calm_hair.py` on the export
 - [ ] Python tracker (`tools/tracker-py`): run on a real 20–30 s signing video (start with arms relaxed at the sides); compare separate vs Holistic in report.md and in the lab
-- [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds; then collision check
+- [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds
 
 Avatar app:
 

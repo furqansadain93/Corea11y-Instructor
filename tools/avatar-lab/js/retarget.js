@@ -8,7 +8,7 @@
 // the avatar's left hand). No mirroring.
 
 import * as THREE from 'three';
-import { findAvatarSpots, findTorsoFront, torsoFrontAt, rigPoint, FACE_SPOTS, HAND_POINTS } from './anchors.js';
+import { findAvatarSpots, findTorsoFront, torsoFrontAt, findHeadShape, headRadiusAt, rigPoint, FACE_SPOTS, HAND_POINTS } from './anchors.js';
 
 export const POSE = {
   nose: 0,
@@ -101,6 +101,7 @@ export class Retargeter {
     this._computeRest();
     this.touch = findAvatarSpots(this);
     this.torsoFront = findTorsoFront(this);
+    this.headShape = findHeadShape(this);
     this.lastTouch = { left: null, right: null };
     this.headBias = new THREE.Quaternion();
     this.resetTracking();
@@ -281,6 +282,8 @@ export class Retargeter {
    *   contact: true,     keep hand-to-face/body positions across body proportions
    *   calibrate: false,  treat this frame's head as the signer's neutral head
    *   bodyPush: true,    move a hand that lands inside the avatar's chest out in front
+   *   headPush: true,    move a hand that lands inside the avatar's head or neck out of it
+   *   handPush: true,    keep the two hands from passing through each other
    * }
    */
   apply(frame, opts = {}) {
@@ -374,10 +377,19 @@ export class Retargeter {
       if (touch && touch.w > 0) a.wrist = a.wrist ? a.wrist.lerp(touch.wrist, touch.w) : touch.wrist;
     }
 
-    // Pass 3b: a hand that would land inside the avatar's own chest (cartoon
-    // chests are deeper than a person's) is moved out in front of it.
+    // Pass 3b: collisions. A hand that would land inside the avatar's own
+    // chest or head (cartoon chests and heads are bigger than a person's, and
+    // single-camera depth is rough) is moved out of it, and hands that would
+    // pass through each other are moved apart so they just touch.
     this.lastPush = { left: 0, right: 0 };
-    if (P && opts.bodyPush !== false && this.torsoFront) {
+    this.lastCollide = { chest: { left: 0, right: 0 }, head: { left: 0, right: 0 }, hands: 0 };
+    const chestOn = opts.bodyPush !== false && !!this.torsoFront;
+    const headOn = opts.headPush !== false && !!this.headShape;
+    const handsOn = opts.handPush !== false;
+    if (P && (chestOn || headOn || handsOn)) {
+      const w0 = {};
+      const w = {};
+      const pts = {};
       for (const side of SIDES) {
         const a = arm[side];
         const r = this.rest[side];
@@ -389,14 +401,53 @@ export class Retargeter {
           if (up.lengthSq() < 1e-12 || fo.lengthSq() < 1e-12) continue;
           wrist = this.rigPos(n[`${side}UpperArm`]).addScaledVector(up.normalize(), r.upperLen).addScaledVector(fo.normalize(), r.foreLen);
         }
-        // A detected touch already puts the hand on the body's surface.
-        const touchW = this.lastTouch[side]?.w || 0;
-        if (touchW >= 1) continue;
-        let out = this._clearOfBody(side, wrist, a.handR, 0.2 * r.handLen);
-        if (out && touchW > 0) out = wrist.clone().lerp(out, 1 - touchW);
-        if (out) {
-          this.lastPush[side] = out.distanceTo(wrist);
-          a.wrist = out;
+        w0[side] = wrist;
+        w[side] = wrist.clone();
+        pts[side] = this._handShape(side, a, P);
+      }
+      // A detected touch already puts the hand on the body's surface.
+      const free = (side) => 1 - Math.min(1, this.lastTouch[side]?.w || 0);
+      // Keep each wrist within the arm's reach, or the arm can't follow the move.
+      const reach = (side, p) => {
+        const r = this.rest[side];
+        const S = this.rigPos(n[`${side}UpperArm`]);
+        const d = p.distanceTo(S);
+        const max = (r.upperLen + r.foreLen) * 0.995;
+        return d > max ? S.lerp(p, max / d) : p;
+      };
+      const moveTo = (side, out, kind) => {
+        if (!out) return;
+        const k = free(side);
+        if (k <= 0) return;
+        const next = reach(side, w[side].clone().lerp(out, k));
+        this.lastCollide[kind][side] += next.distanceTo(w[side]);
+        w[side] = next;
+      };
+      for (let round = 0; round < 3; round++) {
+        for (const side of SIDES) {
+          if (!w[side]) continue;
+          if (chestOn) moveTo(side, this._clearOfBody(side, w[side], arm[side].handR, 0.2 * this.rest[side].handLen), 'chest');
+          if (headOn) moveTo(side, this._clearOfHead(w[side], pts[side]), 'head');
+        }
+        if (handsOn && w.left && w.right) {
+          const sep = this._separateHands(w.left, pts.left, w.right, pts.right);
+          if (sep) {
+            const l = reach('left', w.left.clone().add(sep));
+            // If one arm is at full reach, the other hand moves further.
+            const short = sep.length() - l.distanceTo(w.left);
+            const r = reach('right', w.right.clone().sub(sep).addScaledVector(sep.clone().normalize(), -Math.max(0, short)));
+            this.lastCollide.hands += l.distanceTo(w.left) + r.distanceTo(w.right);
+            w.left = l;
+            w.right = r;
+          }
+        }
+      }
+      for (const side of SIDES) {
+        if (!w[side]) continue;
+        const d = w[side].distanceTo(w0[side]);
+        if (d > 1e-5) {
+          this.lastPush[side] = d;
+          arm[side].wrist = w[side];
         }
       }
     }
@@ -732,6 +783,100 @@ export class Retargeter {
     }
     if (need <= 1e-4) return null;
     return wrist.clone().addScaledVector(this.forward.clone().applyQuaternion(q), need);
+  }
+
+  /**
+   * The hand as a few balls, relative to the wrist (rig space): wrist, palm
+   * middle, knuckles, finger middles and fingertips, each with a radius (half
+   * the hand's thickness there). Uses the fingers as already posed this frame.
+   */
+  _handShape(side, a, P) {
+    const r = this.rest[side];
+    const n = this.nodes;
+    const hl = r.handLen;
+    const palmR = 0.17 * hl;
+    const tipR = 0.08 * hl;
+    if (a.H && a.handR) {
+      const wrist = this.rigPos(n[`${side}Hand`]);
+      const rel = (v) => v.sub(wrist);
+      const out = [{ off: new THREE.Vector3(), r: palmR }];
+      const kn = [];
+      for (const b of ['IndexProximal', 'MiddleProximal', 'RingProximal', 'LittleProximal']) {
+        if (n[`${side}${b}`]) kn.push(rel(this.rigPos(n[`${side}${b}`])));
+      }
+      for (const k of kn) out.push({ off: k, r: palmR * 0.8 }, { off: k.clone().multiplyScalar(0.5), r: palmR });
+      for (const f of FINGERS) {
+        const mid = n[`${side}${f.bones[1]}`];
+        if (mid) out.push({ off: rel(this.rigPos(mid)), r: tipR * 1.1 });
+        out.push({ off: rel(this.fingerTip(side, f.name.toLowerCase())), r: tipR });
+      }
+      return out;
+    }
+    // Hand not tracked: wrist and knuckles along the forearm.
+    const fo = P[POSE[`${side}Wrist`]].clone().sub(P[POSE[`${side}Elbow`]]);
+    const dir = fo.lengthSq() > 1e-12 ? fo.normalize() : new THREE.Vector3(0, -1, 0);
+    return [
+      { off: new THREE.Vector3(), r: palmR },
+      { off: dir.clone().multiplyScalar(0.5 * hl), r: palmR },
+      { off: dir.clone().multiplyScalar(hl), r: palmR * 0.8 },
+    ];
+  }
+
+  /**
+   * If any part of the hand would be inside the avatar's head or neck, return
+   * the wrist moved straight out from the head's centre just far enough to
+   * clear it; otherwise null.
+   */
+  _clearOfHead(wrist, pts) {
+    const hs = this.headShape;
+    const q = this.rigQuat(hs.bone, new THREE.Quaternion());
+    const qi = q.clone().invert();
+    const c = this.rigPos(hs.bone).add(hs.centre.clone().applyQuaternion(q));
+    let w = wrist.clone();
+    let moved = false;
+    for (let it = 0; it < 3; it++) {
+      let best = null;
+      for (const { off, r } of pts) {
+        const p = w.clone().add(off);
+        const d3 = p.clone().sub(c);
+        const d = d3.length();
+        if (d < 1e-6) continue;
+        const R = headRadiusAt(hs, this, d3.clone().applyQuaternion(qi).divideScalar(d));
+        if (R === null) continue;
+        const need = R + r - d;
+        if (need > (best ? best.need : 1e-4)) best = { need, dir: d3.divideScalar(d) };
+      }
+      if (!best) break;
+      w.addScaledVector(best.dir, best.need);
+      moved = true;
+    }
+    return moved ? w : null;
+  }
+
+  /**
+   * If the two hands would pass through each other, return how far to move the
+   * left wrist (the right one moves the opposite way) so they just touch. The
+   * hands are moved apart along the line between their palm centres.
+   */
+  _separateHands(wl, ptsL, wr, ptsR) {
+    const centre = (w, pts) => pts.reduce((s, p) => s.add(p.off), new THREE.Vector3()).divideScalar(pts.length).add(w);
+    const u = centre(wl, ptsL).sub(centre(wr, ptsR));
+    if (u.lengthSq() < 1e-10) u.copy(this.restLeft);
+    u.normalize();
+    // Smallest shift s along u (left by +s/2, right by -s/2) that clears every pair.
+    let s = 0;
+    const d = new THREE.Vector3();
+    for (const a of ptsL) {
+      for (const b of ptsR) {
+        d.copy(wl).add(a.off).sub(wr).sub(b.off);
+        const R = a.r + b.r;
+        const dd = d.lengthSq();
+        if (dd >= R * R) continue;
+        const du = d.dot(u);
+        s = Math.max(s, -du + Math.sqrt(Math.max(0, du * du - (dd - R * R))));
+      }
+    }
+    return s > 1e-4 ? u.multiplyScalar(s / 2) : null;
   }
 
   // Two-bone IK: put the wrist on `T`, elbow in the signer's elbow plane.

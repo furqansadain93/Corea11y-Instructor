@@ -446,6 +446,8 @@ function joinedHandsChecks(rt) {
     const spotL = M.clone().addScaledVector(rt.restLeft, gap / 2);
     const spotR = M.clone().addScaledVector(rt.restLeft, -gap / 2);
     if (!reachKnuckle(rt, 'left', spotL) || !reachKnuckle(rt, 'right', spotR)) continue;
+    // Hands that pass through each other are moved apart (collisionChecks).
+    if (handsOverlap(rt) > 0.001) continue;
     const truthGap = rt.rigPos(n.leftIndexProximal).sub(rt.rigPos(n.rightIndexProximal));
     const frame = extract(rt);
     if (!longerSignerArm(rt, frame, 'left', 1.25) || !longerSignerArm(rt, frame, 'right', 1.25)) continue;
@@ -638,6 +640,105 @@ function bodyPushChecks(rt) {
   check('Body: moved hands keep their orientation', worstTurn < 1, `worst ${worstTurn.toFixed(2)}°`);
 }
 
+// The avatar's current hands as balls (see Retargeter._handShape), radii × k.
+function handBalls(rt, side, k = 1) {
+  rt.vrm.scene.updateMatrixWorld(true);
+  const pts = rt._handShape(side, { H: true, handR: true }, null).map((p) => ({ off: p.off, r: p.r * k }));
+  return { wrist: rt.rigPos(rt.nodes[`${side}Hand`]), pts };
+}
+function handInHead(rt, side, k = 1) {
+  const { wrist, pts } = handBalls(rt, side, k);
+  const out = rt._clearOfHead(wrist, pts);
+  return out ? out.distanceTo(wrist) : 0;
+}
+function handsOverlap(rt, k = 1) {
+  const L = handBalls(rt, 'left', k);
+  const R = handBalls(rt, 'right', k);
+  const s = rt._separateHands(L.wrist, L.pts, R.wrist, R.pts);
+  return s ? 2 * s.length() : 0;
+}
+
+// A hand that would land inside the avatar's head is moved out of it; hands
+// that would pass through each other are moved apart until they just touch.
+function collisionChecks(rt) {
+  const r = rng(4242);
+  // Head: put a fingertip or the palm 1–4 cm inside the face or the side of the head.
+  let tested = 0;
+  let still = 0;
+  let without = 0;
+  let worstTurn = 0;
+  let worstLeft = 0;
+  for (let i = 0; i < 1500 && tested < 30; i++) {
+    randomPose(rt, r, { torso: false });
+    const side = r() < 0.5 ? 'left' : 'right';
+    const spotName = ['lips', 'chin', 'nose', 'forehead', 'leftCheek', 'rightCheek'][Math.floor(r() * 6)];
+    const surface = rigPoint(rt, rt.touch.spots[spotName]);
+    const goal = surface.clone().addScaledVector(rt.forward, -between(r, 0.01, 0.04));
+    if (!reachPoint(rt, side, r() < 0.5 ? 'index' : 'palm', goal)) continue;
+    if (handInHead(rt, side) < 0.005) continue;
+    const truthHand = rt.rigQuat(rt.nodes[`${side}Hand`]).clone();
+    const frame = extract(rt);
+    for (const headPush of [true, false]) {
+      rt.h.resetNormalizedPose();
+      rt.vrm.scene.updateMatrixWorld(true);
+      rt.resetTracking();
+      rt.apply(frame, { contact: false, headPush });
+      const inside = handInHead(rt, side, 0.5);
+      if (headPush) {
+        if (inside > 0.002) still++;
+        worstLeft = Math.max(worstLeft, inside);
+        worstTurn = Math.max(worstTurn, rt.rigQuat(rt.nodes[`${side}Hand`]).angleTo(truthHand) / DEG);
+      } else if (inside > 0.002) without++;
+    }
+    tested++;
+  }
+  check(`Head: hands that would land inside the face or head are moved out of it (${tested} poses)`, tested >= 20 && still === 0 && without >= 0.9 * tested,
+    `${still} still inside with the push (worst ${(worstLeft * 100).toFixed(1)} cm); ${without} of ${tested} inside without it`);
+  check('Head: moved hands keep their orientation', worstTurn < 1, `worst ${worstTurn.toFixed(2)}°`);
+
+  // Hands: both index fingertips at nearly the same point in front of the chest.
+  tested = 0; still = 0; without = 0; worstLeft = 0;
+  let worstGap = 0;
+  for (let i = 0; i < 1500 && tested < 30; i++) {
+    randomPose(rt, r, { torso: false });
+    const n = rt.nodes;
+    const chest = rt.rigPos(n.leftUpperArm).add(rt.rigPos(n.rightUpperArm)).multiplyScalar(0.5);
+    const M = chest.addScaledVector(rt.forward, between(r, 0.3, 0.4)).addScaledVector(rt.restUp, between(r, -0.3, 0));
+    const pL = r() < 0.5 ? 'index' : 'palm';
+    const pR = r() < 0.5 ? 'index' : 'palm';
+    if (!reachPoint(rt, 'left', pL, M.clone().addScaledVector(rt.restLeft, 0.005)) || !reachPoint(rt, 'right', pR, M)) continue;
+    if (handsOverlap(rt) < 0.01) continue;
+    const frame = extract(rt);
+    for (const handPush of [true, false]) {
+      rt.h.resetNormalizedPose();
+      rt.vrm.scene.updateMatrixWorld(true);
+      rt.resetTracking();
+      rt.apply(frame, { contact: false, handPush, bodyPush: false, headPush: false });
+      const overlap = handsOverlap(rt, handPush ? 0.5 : 1);
+      if (handPush) {
+        if (overlap > 0.002) still++;
+        worstLeft = Math.max(worstLeft, overlap);
+        // "Just touch": the closest parts end up less than 1 cm apart.
+        worstGap = Math.max(worstGap, handsClearance(rt));
+      } else if (overlap > 0.002) without++;
+    }
+    tested++;
+  }
+  check(`Hands: hands that would pass through each other are moved apart (${tested} poses)`, tested >= 20 && still === 0 && without >= 0.9 * tested,
+    `${still} still overlapping with the push (worst ${(worstLeft * 100).toFixed(1)} cm); ${without} of ${tested} overlapping without it`);
+  check('Hands: moved-apart hands still touch (closest parts under 1 cm apart)', worstGap < 0.01, `worst gap ${(worstGap * 100).toFixed(2)} cm`);
+}
+// Smallest distance between the surfaces of the two hands' balls.
+function handsClearance(rt) {
+  const L = handBalls(rt, 'left');
+  const R = handBalls(rt, 'right');
+  let best = Infinity;
+  for (const a of L.pts) for (const b of R.pts) {
+    best = Math.min(best, L.wrist.clone().add(a.off).distanceTo(R.wrist.clone().add(b.off)) - a.r - b.r);
+  }
+  return best;
+}
+
 function gazeChecks(stage) {
   const la = stage.vrm.lookAt;
   check('Gaze: avatar has eye control', !!la);
@@ -808,6 +909,7 @@ async function run() {
     noFalseTouchChecks(rt);
     joinedHandsChecks(rt);
     bodyPushChecks(rt);
+    collisionChecks(rt);
     elbowChecks(rt);
     gazeChecks(stage);
     neutralChecks(rt);
