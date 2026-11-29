@@ -4,6 +4,7 @@ Settled choices. Do not re-open without Frank. Newest at the top.
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-11-30 | HamNoSys codes count as library signs when the code is read from a licensed Deaf signer's recording and checked by a fluent reviewer on the avatar | Frank. Codes are small, editable and play on our own avatars (`tools/hamnosys`). Codes written only from unlicensed reference clips (e.g. the PSL dictionary test codes) stay test-only. |
 | 2026-11-26 | Avatar design per `AVATAR-SPEC.md`: upper body framing (head to waist), eyebrows and ears free of hair, plain modest long-sleeve outfit in one solid contrasting colour, no accessories | Frank's review of the sample avatar; facial grammar and touch spots must stay visible |
 | 2026-11-26 | Content we sign or publish: only public domain, CC BY (not NC/ND), written permission, or our own. No re-uploads of others' videos, no downloading from YouTube (ask the creator for files). | Copyright and YouTube terms. Details in `KIDS-CHANNEL.md`. |
 | 2026-11-26 | Avatars must be original characters; no copies or lookalikes of known characters (e.g. Ghulam Rasool) without a licence | Copyright |
@@ -18,7 +19,6 @@ Settled choices. Do not re-open without Frank. Newest at the top.
 
 ## Open decisions
 
-- Signs as HamNoSys codes played on our avatar (`tools/hamnosys`): do codes read from a licensed Deaf signer's recording and checked by a fluent reviewer meet the "licensed, recorded Deaf signers" rule? (raised 2026-11-30)
 - Kids sign language channel (`KIDS-CHANNEL.md`): main direction, side project, or part of the avatar app? Proposed by Frank 2026-11-26
 - Partner with DeafTawk / ConnectHear, or compete?
 - Launch language: PSL, International Sign, or both

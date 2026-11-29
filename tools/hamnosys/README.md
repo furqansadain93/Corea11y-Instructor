@@ -71,4 +71,4 @@ Any tag that isn't supported is reported by name and the sign is skipped. Unsupp
 ## Rules
 
 - **The codes in `samples/` are test codes**, written from the PSL dictionary clips (© FESF) as reference. No video is stored here. They haven't been reviewed by a fluent signer.
-- The repo rule is that signs come from licensed, recorded Deaf signers and are checked by a fluent reviewer. That means a code has to be read from a licensed signer's recording and reviewed before it goes in the library. See `docs/DECISIONS.md`, open decisions.
+- The repo rule is that signs come from licensed, recorded Deaf signers and are checked by a fluent reviewer. Decided 30 Nov 2026: a code counts as a library sign when it's read from a licensed Deaf signer's recording and a fluent reviewer checks it on the avatar. See `docs/DECISIONS.md`.
