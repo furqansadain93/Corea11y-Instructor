@@ -9,7 +9,7 @@ Type English, and a 3D avatar signs it in Pakistan Sign Language (PSL). More sig
 | Folder | What |
 |---|---|
 | `app/` | Web app: avatar choice, sentence box, confirm step, playback |
-| `server/` | English correction and sign order via the Claude API (no-AI fallback without a key) |
+| `server/` | English tidy-up and sign order with lookups and fixed rules (no AI in the app; Claude only helps build the data) |
 | `tools/` | Video-to-avatar tools. `tools/avatar-lab/`: signer video or webcam → VRM avatar movement → motion file and avatar video (see its README) |
 | `library/` | Processed sign movement files (JSON). No raw videos. |
 | `tests/` | Automatic checks |
@@ -21,4 +21,4 @@ Two computers and two Claude sessions work on this. Read `CLAUDE.md` first, then
 
 ## Setup
 
-Copy `.env.example` to `.env` and add your Claude API key. Never commit `.env`.
+Copy `.env.example` to `.env` and add your Claude API key (build and test tools only; the app itself uses no AI). Never commit `.env`.

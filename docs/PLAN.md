@@ -11,14 +11,14 @@ A person types English text and a 3D avatar signs it in Pakistan Sign Language (
 1. Try once without an account; sign up to save history.
 2. Pick an avatar (man, woman, woman wearing a hijab) and a skin tone.
 3. Type a sentence (max 20 words / 120 characters). Pasted paragraphs are split and queued.
-4. See corrected English and the sign gloss (e.g. `HOSPITAL WHERE?`), edit, confirm.
+4. See tidied English and the sign gloss (e.g. `HOSPITAL WHERE?`), edit, confirm. If a word has two meanings the app cannot settle, it asks (e.g. "saw (tool)" / "saw (see)").
 5. Watch: play, pause, replay, slow motion, subtitles. Can keep typing while it plays.
 6. "Report a wrong sign" button.
 
 | In V1 | Not in V1 |
 |---|---|
 | One sign language (PSL or International Sign, whichever licence comes first) | More languages |
-| AI English correction and sign order, limited to library signs | Free translation without review |
+| Rule-based English tidy-up and sign order, limited to library signs (no AI in the app) | Free translation without review |
 | Fingerspelling for names and missing words | Camera, speech, lessons, teacher tools |
 | Avatar choice, web app that works on cheap phones | Play Store / App Store apps |
 | WCAG AA pages | Certificates, payments, teacher directory |
@@ -43,7 +43,7 @@ Sharper V1 framing: quick phrase packs (clinic, school, office, family) recorded
 
 | Phase | What |
 |---|---|
-| 0. Go/no-go | Test Claude's sign order (50–100 sentences vs tester's reference glosses, Haiku vs Opus). Process 20 licensed videos. Deaf users compare avatar vs raw video. Set a pass mark first (e.g. 80% of signs understood). |
+| 0. Go/no-go | Test the rule-based sign order (50–100 sentences vs tester's reference glosses; Claude may help draft the rules offline). Process 20 licensed videos. Deaf users compare avatar vs raw video. Set a pass mark first (e.g. 80% of signs understood). |
 | 1. Version 1 | Text/phrases to avatar as scoped above, plus quick phrases, reply pad, optional confirm. Consider Urdu / Roman Urdu input. |
 | 2. Real avatars | VRoid avatars with facial expressions; library growth; handshape snapping for faster cleanup |
 | 3. Sign to text | See below |
@@ -59,7 +59,7 @@ Gives the Deaf person a voice in the conversation. Few competitors offer two-way
 | 3.0 Reply pad (in V1) | Yes / No / Repeat / Pain / Help buttons with icons and Urdu | Easy |
 | 3a Single-sign recognition | Deaf user signs one sign at a time from 50–100 signs (yes, no, pain, where, numbers, family, time). App shows top 3 guesses; user taps the right one. MediaPipe landmarks + small on-device model. | Medium |
 | 3b Fingerspelling recognition | Spelled names and words | Medium-hard |
-| 3c Full sentences | Continuous signing → English/Urdu, Claude turns recognised gloss into a sentence | Research-level; needs a lot of data and a university partner. Do not promise. |
+| 3c Full sentences | Continuous signing → English/Urdu; recognised gloss turned into a sentence (method to decide; no AI in the app) | Research-level; needs a lot of data and a university partner. Do not promise. |
 
 Do now: ask library partners for permission covering **both** avatar use **and** training recognition, and whether they have the same signs recorded by **several signers**. Later, with explicit consent, users can contribute recordings (credited or paid). Process video on the phone where possible; publish a clear privacy policy.
 
@@ -69,17 +69,29 @@ See `docs/KIDS-CHANNEL.md`: signed rhymes and stories for Deaf children on YouTu
 
 ## Pipeline
 
-Signer video → MediaPipe tracks body, hands, face → movement saved to library (JSON) → Blender cleanup for bad fingers (~15 min/sign) → three.js plays it on the avatar. Claude API corrects English and orders signs, using only library signs. Placeholder avatar now, VRoid avatars in Phase 2 without changing the rest.
+Signer video → MediaPipe tracks body, hands, face → movement saved to library (JSON) → Blender cleanup for bad fingers (~15 min/sign) → three.js plays it on the avatar. Placeholder avatar now, VRoid avatars in Phase 2 without changing the rest.
+
+## Text step (no AI in the app, decided 2026-12-02)
+
+The app turns text into signs with lookups and fixed rules only. It tidies the text first (lower case, known typos, contractions, spare words like "please"), then tries in order:
+
+1. **Recorded sentence:** the text matches a recorded whole sentence or one of its reviewed variants ("Can I go to the washroom?" = "May I go to washroom?"). Play the real recording.
+2. **Pattern sentence:** the text fits a recorded pattern with a gap ("I want to go to [place]") and the gap word is in that pattern's list. Play the pattern with the library sign in the gap.
+3. **Built from signs:** look up phrases first, then single words (with word forms), drop words PSL does not sign, put the signs in order with written rules (e.g. time first, question word last), and fingerspell names and missing words. Words with two meanings: simple rules (after "a/the/this" it is a thing), otherwise ask the user.
+
+Claude is a build-time tool only. It drafts the sentence variants, pattern word lists, ordering rules (from reviewers' glosses), meaning notes and tests. A fluent reviewer approves them before they ship.
+
+Recording plan that feeds all three: per topic, about 100 short sentences from about 150 words (each word in 2–3 sentences), each word also recorded on its own, and a reviewer's PSL gloss for every sentence. Sentences give level 1, patterns give level 2, cut-out and single signs plus the glosses give level 3.
 
 ## Cost
 
-About $100–$250 cash over 4–6 months. Claude subscription ~$20/month; Claude API Haiku ~$5–10 per 10,000 sentences. Everything else free. Main cost is time (500 signs ≈ 125 hours of cleanup).
+About $100–$250 cash over 4–6 months. Claude subscription ~$20/month for building. No API cost per user sentence, because the app has no AI at runtime. Everything else free. Main cost is time (500 signs ≈ 125 hours of cleanup).
 
 ## Proof of concept (Computer B, `sign-avatar-poc`)
 
 40/40 automatic checks passed on 26 Nov 2026: arm direction (worst 0.03°), hand turn (0.1°), finger joints (0.4°), max jump 15°/frame, tracking gaps filled, 14/14 text-step checks, 12/12 AI-step checks against a fake Claude server, signs outside the library blocked and fingerspelled. Contains no real signs yet.
 
-Pages: app page (avatar choice, sentence box, confirm step, sign list with status, playback, queue); video-to-avatar page (load video, track, preview, save to library); server (Claude correction with a no-AI fallback when there is no key).
+Pages: app page (avatar choice, sentence box, confirm step, sign list with status, playback, queue); video-to-avatar page (load video, track, preview, save to library); server (Claude correction with a no-AI fallback when there is no key). Since 2026-12-02 only the no-AI path ships; the Claude path stays as a build and test tool.
 
 ## Key risks
 

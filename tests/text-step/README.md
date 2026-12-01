@@ -24,7 +24,7 @@ python tests/text-step/run_cases.py --glosser ../sign-avatar-poc/glosser.py
 python tests/text-step/run_cases.py --glosser ../sign-avatar-poc/glosser.py --ai
 ```
 
-The text step still lives in the prototype (`sign-avatar-poc/glosser.py`, on Computer B) until it moves into `server/`. `--ai` needs `ANTHROPIC_API_KEY` and makes 30 small Claude calls.
+The text step still lives in the prototype (`sign-avatar-poc/glosser.py`, on Computer B) until it moves into `server/`. `--ai` needs `ANTHROPIC_API_KEY` and makes 30 small Claude calls. It is a comparison only: the app has no AI at runtime (decision 2026-12-02), so the rule-based mode is the one that ships.
 
 ## Results
 
@@ -32,4 +32,4 @@ The text step still lives in the prototype (`sign-avatar-poc/glosser.py`, on Com
 |---|---|---|---|
 | 2026-12-02 | sign-avatar-poc | basic (no AI) | 25/30 |
 
-Basic mode fails on the second meaning of each double-meaning word, because it takes the first entry that lists the word. It also fingerspells "could". That is the paper's failure, reproduced. Telling the meanings apart is the AI step's job. The prototype's prompt lists only the words for each sign, so it should also show each entry's `sense` before the AI run is meaningful. Sign order is checked only for names; the real order test needs reviewer glosses (go/no-go 1).
+Basic mode fails on the second meaning of each double-meaning word, because it takes the first entry that lists the word. It also fingerspells "could". That is the paper's failure, reproduced. Since the app has no AI at runtime, the fix is rules (after "a/the/this" a double-meaning word is a thing) plus asking the user when unsure; these four cases are the target for those rules. Sign order is checked only for names; the real order test needs reviewer glosses (go/no-go 1).

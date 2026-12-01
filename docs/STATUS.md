@@ -42,7 +42,9 @@ Avatar app:
 - [ ] Create a Claude API key and test the AI step for real (key in `.env`)
 - [ ] **Go/no-go 1:** tester writes 15–20 example glosses + reference glosses for 50–100 everyday sentences; score Claude (Haiku vs Opus) against them. Needs no recorded signs, do first.
 - [x] Text-step test set from the Sign4PSL paper (`tests/text-step`, Computer B, 2026-12-02): 30 sentences incl. double-meaning words; prototype basic mode 25/30
-- [ ] Text step: show each library entry's meaning (`sense`) in the Claude prompt, then run `tests/text-step/run_cases.py --ai` (needs API key)
+- [ ] Text step without AI (decision 2026-12-02): rules for double-meaning words plus an "ask the user" choice; target the 4 failing cases in `tests/text-step`
+- [ ] Text step: sentence match (recorded sentences + reviewed variants) and pattern sentences with gap word lists
+- [ ] Recording list for the first topic: ~100 short sentences from ~150 words, each word also on its own, reviewer gloss per sentence
 - [ ] Video tool (Computer B area): anatomical joint limits, One-Euro filter tuned per joint, sign-to-sign blending with rest pose only at sentence edges
 - [ ] Try handshape snapping on the first 20 videos
 - [ ] **Go/no-go 2:** Deaf users compare avatar vs raw video on the first 20 signs; pass mark set in advance

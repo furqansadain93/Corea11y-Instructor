@@ -4,15 +4,16 @@ Settled choices. Do not re-open without Frank. Newest at the top.
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-02 | **No AI in the app at runtime.** Text becomes signs only through lookups and fixed rules, in this order: (1) a recorded whole sentence, matched through a reviewed list of ways to say it; (2) a recorded pattern sentence with a gap ("I want to go to [place]"), filled from that pattern's word list; (3) library signs put in PSL order by written rules, fingerspelling anything missing. Words with two meanings use simple rules, and the app asks the user when unsure. Claude is used **only while building**: drafting sentence variants, pattern word lists, ordering rules, meaning notes and tests. A fluent reviewer checks everything before it ships. | Frank. Keeps the CoreA11y AI-free promise; predictable, works offline, no API cost per sentence. Replaces the runtime Claude step in the 2026-11-26 stack row. |
 | 2026-11-30 | HamNoSys codes count as library signs when the code is read from a licensed Deaf signer's recording and checked by a fluent reviewer on the avatar | Frank. Codes are small, editable and play on our own avatars (`tools/hamnosys`). Codes written only from unlicensed reference clips (e.g. the PSL dictionary test codes) stay test-only. |
 | 2026-11-26 | Avatar design per `AVATAR-SPEC.md`: upper body framing (head to waist), eyebrows and ears free of hair, plain modest long-sleeve outfit in one solid contrasting colour, no accessories | Frank's review of the sample avatar; facial grammar and touch spots must stay visible |
 | 2026-11-26 | Content we sign or publish: only public domain, CC BY (not NC/ND), written permission, or our own. No re-uploads of others' videos, no downloading from YouTube (ask the creator for files). | Copyright and YouTube terms. Details in `KIDS-CHANNEL.md`. |
 | 2026-11-26 | Avatars must be original characters; no copies or lookalikes of known characters (e.g. Ghulam Rasool) without a licence | Copyright |
-| 2026-11-26 | App name: **Corea11y Instructor** | Chosen by Frank. Note: the plan said to launch under a separate brand because CoreA11y products are promoted as AI-free and this app uses AI. Make sure the AI-free messaging is handled (e.g. clearly say this product uses AI). |
+| 2026-11-26 | App name: **Corea11y Instructor** | Chosen by Frank. Note: the plan said to launch under a separate brand because CoreA11y products are promoted as AI-free and this app uses AI. Make sure the AI-free messaging is handled (e.g. clearly say this product uses AI). Resolved 2026-12-02: the app has no AI at runtime (see top row). |
 | 2026-11-26 | Repo: github.com/furqansadain93/Corea11y-Instructor | Single source of truth for code and docs |
 | 2026-11-26 | Version 1 = text in, avatar signing out only | No lessons, camera, speech, payments, store apps |
-| 2026-11-26 | Stack: three.js (playback), MediaPipe (tracking), Blender (cleanup), VRoid (Phase 2 avatars), Claude API (Opus for testing, Haiku to save cost) | All free except API usage |
-| 2026-11-26 | AI may only use signs in the library; anything else is fingerspelled | Safety and accuracy |
+| 2026-11-26 | Stack: three.js (playback), MediaPipe (tracking), Blender (cleanup), VRoid (Phase 2 avatars), Claude API (Opus for testing, Haiku to save cost) | All free except API usage. Since 2026-12-02 Claude is a build-time tool only, not part of the app. |
+| 2026-11-26 | AI may only use signs in the library; anything else is fingerspelled | Safety and accuracy. Since 2026-12-02 this applies to the rule-based text step. |
 | 2026-11-26 | Input limit: 20 words / 120 characters per sentence; paragraphs split and queued | From plan |
 | 2026-11-26 | Avatars: man, woman, woman wearing a hijab; 3 skin tones | From plan |
 | 2026-11-26 | Never claim to replace interpreters | Positioning: helper for everyday phrases and learning |

@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-02 (PKT), 24th entry: Computer B
+**Did:** Recorded Frank's decision: **no AI in the app at runtime**; Claude is a build-time tool only, and a reviewer checks what it drafts (DECISIONS top row). Text step is now three levels: recorded sentence (with reviewed variants) → recorded pattern with a gap → library signs in rule-based order + fingerspelling; ask the user on unclear double meanings. Updated PLAN (V1 flow, scope, go/no-go, pipeline, new "Text step" section, cost), README, CLAUDE.md, `.env.example`, `tests/text-step/README.md`, STATUS. Also researched Hand Talk, VLibras and ASL Typing: same flow as ours; their quality comes from hand-finished, Deaf-approved signs (VLibras' 2025 MediaPipe→VRM test: 38% approved).
+**Checks:** Docs only; no code changed.
+**Half-done:** The prototype glosser still has its Claude path; only the no-AI path ships.
+**Next:** Rules for double meanings and the ask-the-user choice; sentence/pattern matching; first topic recording list.
+**Needs from Frank:** First topic for the recording list; a signer and reviewer.
+
 ## 2026-12-02 (PKT), 23rd entry: Computer B
 **Did:** Read the Sign4PSL paper (Sanaullah et al., CMC 2022, CC BY 4.0: English → HamNoSys → UEA Marc avatar). Its failures are words with two meanings (saw, fly, right, ship, I) because it looks signs up by English spelling. New `tests/text-step/`: `cases.json` (30 sentences: Table 9, Table 10 ambiguity pairs, "Hamid likes Ayesha"), `test-lexicon.json` (placeholder glosses, one entry per meaning with a `sense`), `run_cases.py` (scores any glosser.py), `test_cases.py`.
 **Checks:** `python -m unittest discover -s tests/text-step` 13/13. Prototype glosser basic mode 25/30 (fails the 4 second meanings and spells "could"). AI mode not run: no API key on this laptop.
