@@ -1,0 +1,952 @@
+{
+ "note": "Checks for the text step (English -> sign list). Sentences from Sanaullah et al., 'A Real-Time Automatic Translation of Text to Sign Language' (Sign4PSL), CMC 70(2), 2022, CC BY 4.0. Expected signs use the placeholder glosses in test-lexicon.json, not real PSL signs. Sign order is not checked except where 'before' says so; 'reviewer_gloss' is for a fluent PSL reviewer's reference order.",
+ "cases": [
+  {
+   "id": "t9-01",
+   "source": "Sign4PSL Table 9 #1",
+   "text": "I go to school",
+   "must_sign": [
+    "ME",
+    "GO",
+    "SCHOOL"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "'I' is the signer, not the letter I",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-02",
+   "source": "Sign4PSL Table 9 #2",
+   "text": "He sits on chair",
+   "must_sign": [
+    "HE",
+    "SIT",
+    "CHAIR"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-03",
+   "source": "Sign4PSL Table 9 #3",
+   "text": "He was happy before rain",
+   "must_sign": [
+    "HE",
+    "HAPPY",
+    "BEFORE",
+    "RAIN"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-04",
+   "source": "Sign4PSL Table 9 #4",
+   "text": "Babar was going on road",
+   "must_sign": [
+    "GO",
+    "ROAD"
+   ],
+   "must_not_sign": [],
+   "must_spell": [
+    "BABAR"
+   ],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "names are fingerspelled",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-05",
+   "source": "Sign4PSL Table 9 #5",
+   "text": "His grandmother was in hospital",
+   "must_sign": [
+    "HIS",
+    "GRANDMOTHER",
+    "HOSPITAL"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-06",
+   "source": "Sign4PSL Table 9 #6",
+   "text": "He has black curtains",
+   "must_sign": [
+    "HE",
+    "HAVE",
+    "BLACK",
+    "CURTAIN"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-07",
+   "source": "Sign4PSL Table 9 #7",
+   "text": "This car mechanic lives in Dera Ismail Khan",
+   "must_sign": [
+    "THIS",
+    "CAR",
+    "MECHANIC",
+    "LIVE"
+   ],
+   "must_not_sign": [],
+   "must_spell": [
+    "DERA",
+    "ISMAIL",
+    "KHAN"
+   ],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "a place name of three words stays whole and is spelled",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-08",
+   "source": "Sign4PSL Table 9 #8",
+   "text": "Sit and work on dictation",
+   "must_sign": [
+    "SIT",
+    "WORK",
+    "DICTATION"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-09",
+   "source": "Sign4PSL Table 9 #9",
+   "text": "Eid Mubarak to You",
+   "must_sign": [
+    "EID-MUBARAK",
+    "YOU"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "two-word greeting is one sign",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-10",
+   "source": "Sign4PSL Table 9 #10",
+   "text": "A crow was very thirsty",
+   "must_sign": [
+    "CROW",
+    "VERY",
+    "THIRSTY"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-11",
+   "source": "Sign4PSL Table 9 #11",
+   "text": "He searches for water here and there",
+   "must_sign": [
+    "HE",
+    "SEARCH",
+    "WATER",
+    "HERE-AND-THERE"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "'here and there' is one sign",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-12",
+   "source": "Sign4PSL Table 9 #12",
+   "text": "At last, he saw pitcher of water in garden",
+   "must_sign": [
+    "AT-LAST",
+    "HE",
+    "SEE",
+    "PITCHER",
+    "WATER",
+    "GARDEN"
+   ],
+   "must_not_sign": [
+    "SAW-TOOL"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "saw = past of see",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-13",
+   "source": "Sign4PSL Table 9 #13",
+   "text": "The water was very low",
+   "must_sign": [
+    "WATER",
+    "VERY",
+    "LOW"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-14",
+   "source": "Sign4PSL Table 9 #14",
+   "text": "His beak could not reach water",
+   "must_sign": [
+    "HIS",
+    "BEAK",
+    "NOT",
+    "REACH",
+    "WATER"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-15",
+   "source": "Sign4PSL Table 9 #15",
+   "text": "He saw pebbles in garden",
+   "must_sign": [
+    "HE",
+    "SEE",
+    "PEBBLE",
+    "GARDEN"
+   ],
+   "must_not_sign": [
+    "SAW-TOOL"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "saw = past of see; the paper played the wrong sign",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-16",
+   "source": "Sign4PSL Table 9 #16",
+   "text": "He put pebbles in pitcher",
+   "must_sign": [
+    "HE",
+    "PUT",
+    "PEBBLE",
+    "PITCHER"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "the paper prints 'He pebbles in pitcher'; 'put' restored",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-17",
+   "source": "Sign4PSL Table 9 #17",
+   "text": "The water rises up",
+   "must_sign": [
+    "WATER",
+    "RISE-UP"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "the paper prints 'The water riseup'",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-18",
+   "source": "Sign4PSL Table 9 #18",
+   "text": "He drinks water and flies away happily",
+   "must_sign": [
+    "HE",
+    "DRINK",
+    "WATER",
+    "FLY",
+    "AWAY",
+    "HAPPY"
+   ],
+   "must_not_sign": [
+    "FLY-INSECT"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "flies = the verb here",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-19",
+   "source": "Sign4PSL Table 9 #19",
+   "text": "What is your name?",
+   "must_sign": [
+    "WHAT",
+    "YOUR",
+    "NAME"
+   ],
+   "must_not_sign": [],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t9-20",
+   "source": "Sign4PSL Table 9 #20",
+   "text": "My name is Babar",
+   "must_sign": [
+    "MY",
+    "NAME"
+   ],
+   "must_not_sign": [],
+   "must_spell": [
+    "BABAR"
+   ],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-1a",
+   "source": "Sign4PSL Table 10 #1",
+   "text": "You are right",
+   "must_sign": [
+    "YOU",
+    "CORRECT"
+   ],
+   "must_not_sign": [
+    "RIGHT-SIDE"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "right = correct",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-1b",
+   "source": "Sign4PSL Table 10 #1",
+   "text": "It is on right side",
+   "must_sign": [
+    "RIGHT-SIDE"
+   ],
+   "must_not_sign": [
+    "CORRECT"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "right = the side",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-2a",
+   "source": "Sign4PSL Table 10 #2",
+   "text": "A fly was sitting on window",
+   "must_sign": [
+    "FLY-INSECT",
+    "SIT",
+    "WINDOW"
+   ],
+   "must_not_sign": [
+    "FLY"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "fly = the insect",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-2b",
+   "source": "Sign4PSL Table 10 #2",
+   "text": "He flies away happily",
+   "must_sign": [
+    "HE",
+    "FLY",
+    "AWAY",
+    "HAPPY"
+   ],
+   "must_not_sign": [
+    "FLY-INSECT"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "flies = the verb",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-3a",
+   "source": "Sign4PSL Table 10 #3",
+   "text": "He saw water",
+   "must_sign": [
+    "HE",
+    "SEE",
+    "WATER"
+   ],
+   "must_not_sign": [
+    "SAW-TOOL"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-3b",
+   "source": "Sign4PSL Table 10 #3",
+   "text": "This saw is very sharp",
+   "must_sign": [
+    "THIS",
+    "SAW-TOOL",
+    "VERY",
+    "SHARP"
+   ],
+   "must_not_sign": [
+    "SEE"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "saw = the tool",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-4a",
+   "source": "Sign4PSL Table 10 #4",
+   "text": "He ships on time",
+   "must_sign": [
+    "HE",
+    "SEND",
+    "TIME"
+   ],
+   "must_not_sign": [
+    "SHIP"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "ok",
+   "why": "ships = sends goods",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-4b",
+   "source": "Sign4PSL Table 10 #4",
+   "text": "I saw a ship on water",
+   "must_sign": [
+    "ME",
+    "SEE",
+    "SHIP",
+    "WATER"
+   ],
+   "must_not_sign": [
+    "SEND",
+    "SAW-TOOL"
+   ],
+   "must_spell": [],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "ship = the boat; saw = past of see",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "t10-5",
+   "source": "Sign4PSL Table 10 #5",
+   "text": "I am Alina",
+   "must_sign": [
+    "ME"
+   ],
+   "must_not_sign": [],
+   "must_spell": [
+    "ALINA"
+   ],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [],
+   "paper_result": "failed",
+   "why": "'I' is the signer, not the letter I",
+   "reviewer_gloss": null
+  },
+  {
+   "id": "s4-likes",
+   "source": "Sign4PSL section 4.4",
+   "text": "Hamid likes Ayesha",
+   "must_sign": [
+    "LIKE"
+   ],
+   "must_not_sign": [],
+   "must_spell": [
+    "HAMID",
+    "AYESHA"
+   ],
+   "never_spell": [
+    "A",
+    "AN",
+    "THE",
+    "TO",
+    "IS",
+    "WAS",
+    "IN",
+    "ON",
+    "OF",
+    "AND",
+    "FOR",
+    "COULD"
+   ],
+   "before": [
+    [
+     "HAMID",
+     "AYESHA"
+    ]
+   ],
+   "paper_result": "ok",
+   "why": "swapping the names changes who likes whom",
+   "reviewer_gloss": null
+  }
+ ]
+}

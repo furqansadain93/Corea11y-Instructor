@@ -1,13 +1,12 @@
 # Status
 
-Last updated: 2026-11-30 by Computer B
+Last updated: 2026-12-02 by Computer B
 
 ## In progress (claims)
 
 Format: `- [Computer] [date] area — what`
 
 - Computer B 2026-11-27 tools/tracker-py — Python video tracker (MediaPipe 1.2.3, offline, every frame, gap filling, two-way smoothing, separate vs Holistic comparison); writes motion files the lab re-processes. Does not edit tools/avatar-lab.
-- Computer B 2026-12-02 tests/text-step — test set for the text step from the Sign4PSL paper (sentences, double-meaning words)
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
 
 ## Next up
@@ -42,6 +41,8 @@ Avatar app:
 - [ ] Rename the prototype UI from "Sign Avatar" to "Corea11y Instructor"
 - [ ] Create a Claude API key and test the AI step for real (key in `.env`)
 - [ ] **Go/no-go 1:** tester writes 15–20 example glosses + reference glosses for 50–100 everyday sentences; score Claude (Haiku vs Opus) against them. Needs no recorded signs, do first.
+- [x] Text-step test set from the Sign4PSL paper (`tests/text-step`, Computer B, 2026-12-02): 30 sentences incl. double-meaning words; prototype basic mode 25/30
+- [ ] Text step: show each library entry's meaning (`sense`) in the Claude prompt, then run `tests/text-step/run_cases.py --ai` (needs API key)
 - [ ] Video tool (Computer B area): anatomical joint limits, One-Euro filter tuned per joint, sign-to-sign blending with rest pose only at sentence edges
 - [ ] Try handshape snapping on the first 20 videos
 - [ ] **Go/no-go 2:** Deaf users compare avatar vs raw video on the first 20 signs; pass mark set in advance

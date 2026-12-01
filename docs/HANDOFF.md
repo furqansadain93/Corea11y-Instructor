@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-02 (PKT), 23rd entry: Computer B
+**Did:** Read the Sign4PSL paper (Sanaullah et al., CMC 2022, CC BY 4.0: English → HamNoSys → UEA Marc avatar). Its failures are words with two meanings (saw, fly, right, ship, I) because it looks signs up by English spelling. New `tests/text-step/`: `cases.json` (30 sentences: Table 9, Table 10 ambiguity pairs, "Hamid likes Ayesha"), `test-lexicon.json` (placeholder glosses, one entry per meaning with a `sense`), `run_cases.py` (scores any glosser.py), `test_cases.py`.
+**Checks:** `python -m unittest discover -s tests/text-step` 13/13. Prototype glosser basic mode 25/30 (fails the 4 second meanings and spells "could"). AI mode not run: no API key on this laptop.
+**Half-done:** The prototype's Claude prompt lists only words per sign, not `sense`; add it before the AI run.
+**Next:** When the text step moves to `server/`, store library entries by meaning (gloss + sense), add sense to the prompt, run `run_cases.py --ai`; then add reviewer glosses (go/no-go 1).
+**Needs from Frank:** An API key in `.env` for the AI run; a PSL reviewer to fill `reviewer_gloss`.
+
 ## 2026-11-30 (PKT), 22nd entry: Computer B
 **Did:** Frank chose to play HamNoSys codes on our own avatar (Dayya) instead of the UEA CWASA avatar. New `tools/hamnosys/` (claimed): `hamnosys.js` reads SiGML `hns_sign` tags and builds a **virtual signer**: MediaPipe-style pose, 21 hand points and face points, in the raw format motion files already store. The lab's *Re-process with current lab* then plays it on any VRM, so touches, body and head rules all apply with no lab change. `make-motion.mjs` writes one `.motion.json` per sign; `samples/five-signs.sigml` has 5 test codes (A, B, mother, eat, water) written from PSL dictionary clips (codes only, no video). Palm rule: a palm label means what it says with the fingers pointing out, and turns with the fingers (checked on CWASA for fingers up).
 **Checks:** `node tools/hamnosys/test.mjs` 36/36. In the lab with Dayya v0.2 calm, each sign paused at its hold and compared with the clip by eye: A, B, mother (both parts), eat match; water plausible but the clip's hand was not in the sampled frames. Fixed two codes on the way: mother part 2 palm (`hampalmd` showed palm down, now `hampalml` = palm on the forehead) and eat (fingers in put her sleeve over her face; now fingers up, palm to signer).
