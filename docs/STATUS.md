@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-02 by Computer B
+Last updated: 2026-12-03 by Computer B
 
 ## In progress (claims)
 
@@ -8,6 +8,8 @@ Format: `- [Computer] [date] area — what`
 
 - Computer B 2026-11-27 tools/tracker-py — Python video tracker (MediaPipe 1.2.3, offline, every frame, gap filling, two-way smoothing, separate vs Holistic comparison); writes motion files the lab re-processes. Does not edit tools/avatar-lab.
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
+
+- Computer B 2026-12-03 tools/hamnosys, library/ — HamNoSys playground (write SiGML or HamNoSys symbols, play on Dayya) and a sign dictionary file with an import script. Does not edit tools/avatar-lab.
 
 ## Next up
 
