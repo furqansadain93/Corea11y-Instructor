@@ -6,6 +6,9 @@ import { FACE_SPOTS } from './anchors.js';
 const FACE_IDX = [...new Set([...Object.values(FACE), ...Object.values(FACE_SPOTS).flat()])];
 import { LandmarkSmoother, OneEuro, SMOOTHING_PRESETS } from './filters.js';
 import { MotionRecorder, validateMotion, sampleMotion, encodeRaw, decodeRaw } from './motion.js';
+import { indexDictionary, translate, willSign } from './text2sign.js';
+import { makePlaceholder, letterRecipe } from './placeholders.js';
+import { sequence, questionMarking, segmentAt } from './sequencer.js';
 
 const $ = (id) => document.getElementById(id);
 const el = {
@@ -597,6 +600,174 @@ el.btnRecord.addEventListener('click', async () => {
   updateButtons();
 });
 
+
+// ---------- Sentence to sign (no AI: dictionary + rules) ----------
+
+const LIBRARY_URL = new URL('../../../library/', import.meta.url);
+let dictIndex = null;
+let lastTranslation = null;
+const clipCache = new Map(); // id -> motion JSON (per avatar for placeholders)
+let clipCacheAvatar = null;
+
+async function loadDictionary() {
+  if (dictIndex) return dictIndex;
+  const res = await fetch(new URL('dictionary.json', LIBRARY_URL), { cache: 'no-store' });
+  if (!res.ok) throw new Error(`could not read library/dictionary.json (${res.status})`);
+  dictIndex = indexDictionary(await res.json());
+  return dictIndex;
+}
+
+// The motion for one sign: the recorded file if there is one, else a placeholder.
+async function clipFor(id) {
+  if (clipCacheAvatar !== stage.vrm) { clipCache.clear(); clipCacheAvatar = stage.vrm; }
+  if (clipCache.has(id)) return clipCache.get(id);
+  const d = dictIndex.dict;
+  let entry;
+  let recipe;
+  if (id.startsWith('letter:')) {
+    const letter = id.slice(7);
+    entry = d.fingerspelling[letter];
+    recipe = letterRecipe(letter);
+  } else {
+    entry = [...(d.signs || []), ...(d.phrases || [])].find((s) => s.id === id);
+    recipe = entry?.placeholder;
+  }
+  let data;
+  if (entry?.file) {
+    const res = await fetch(new URL(entry.file, LIBRARY_URL), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`sign ${id}: could not read library/${entry.file}`);
+    data = validateMotion(await res.json());
+  } else if (recipe) {
+    data = makePlaceholder(stage.retargeter, id, recipe);
+  } else {
+    throw new Error(`sign ${id} has no recording and no placeholder recipe`);
+  }
+  clipCache.set(id, data);
+  return data;
+}
+
+async function clipsFor(signs) {
+  const clips = [];
+  for (const s of signs) {
+    if (s.startsWith('FS:')) {
+      for (const c of s.slice(3)) clips.push({ id: `letter:${c}`, label: `${c} (spelling ${s.slice(3)})`, letter: true, data: await clipFor(`letter:${c}`) });
+    } else {
+      clips.push({ id: s, label: s, data: await clipFor(s) });
+    }
+  }
+  return clips;
+}
+
+function showTranslation(r) {
+  const box = $('t2sResult');
+  const notes = $('t2sNotes');
+  notes.innerHTML = '';
+  const note = (text, cls) => { const li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; notes.appendChild(li); };
+  box.hidden = false;
+  $('t2sCorrected').textContent = r.corrected || '—';
+  $('t2sWill').textContent = r.ok ? willSign(r) : 'nothing (see below)';
+  if (r.corrections.length) note(`Spelling fixed: ${r.corrections.map((c) => `${c.from} → ${c.to}`).join(', ')}. Check this is what you meant.`);
+  const dropped = r.tokens.filter((t) => t.kind === 'dropped').map((t) => t.text);
+  if (dropped.length) note(`Not signed (grammar words): ${dropped.join(', ')}.`);
+  const spelled = r.signs.filter((s) => s.startsWith('FS:'));
+  if (spelled.length) note(`Fingerspelled (name or unknown word): ${spelled.map((s) => s.slice(3)).join(', ')}.`);
+  if (r.ok && dictIndex.dict.grammar && !dictIndex.dict.grammar.confirmedByDeafTester) note('Sign order uses placeholder rules (not yet confirmed by a Deaf tester).', 'warn');
+  if (r.placeholders.length) note(`Placeholder gestures (not real PSL): ${[...new Set(r.placeholders)].join(', ')}. Testing only — do not publish.`, 'warn');
+  // Where a real signer can see each sign (reference only; their videos are not copied).
+  const refs = [...new Set(r.placeholders)].map((id) => dictIndex.dict.signs.find((x) => x.id === id)).filter((x) => x?.ref);
+  if (refs.length) {
+    const li = document.createElement('li');
+    li.append('See the real sign on PSL.org: ');
+    refs.forEach((x, k) => {
+      const a = document.createElement('a');
+      a.href = x.ref;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = x.refTerm || x.id;
+      if (k) li.append(', ');
+      li.append(a);
+    });
+    notes.appendChild(li);
+  }
+  if (!r.ok) note(r.message, 'bad');
+  $('btnSignIt').disabled = !r.ok || !stage.vrm;
+}
+
+async function checkSentence() {
+  try {
+    await loadDictionary();
+  } catch (e) {
+    status(`Sentence to sign: ${e.message}`, true);
+    return null;
+  }
+  lastTranslation = translate($('txtSentence').value, dictIndex);
+  showTranslation(lastTranslation);
+  status(lastTranslation.ok ? 'Check "Will sign", then press "Confirm and sign".' : lastTranslation.message, !lastTranslation.ok);
+  return lastTranslation;
+}
+
+async function signTranslation(r) {
+  if (!r?.ok || !stage.vrm) return;
+  try {
+    if (mode === 'playing') pause();
+    const clips = await clipsFor(r.signs);
+    if (!stage.retargeter.relaxed) stage.retargeter.restPose();
+    const question = questionMarking(r.face, stage.expressionNames(), stage.retargeter.s);
+    motion = sequence(clips, stage.retargeter.relaxed, {
+      question,
+      meta: {
+        source: { name: `sentence-${Date.now()}`, sentence: r.corrected, signs: r.signs, question: r.face, placeholder: r.placeholders.length > 0 },
+      },
+    });
+    videoName = r.corrected.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'sentence';
+    motion.source.name = videoName;
+    playClock.offset = 0;
+    play(true);
+    // Make sure the avatar is on screen (narrow screens stack it above the controls).
+    const box = el.avatar.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) el.avatar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    status(`Signing: ${willSign(r)} (${motion.duration.toFixed(1)} s).${r.placeholders.length ? ' Placeholder gestures — not real PSL.' : ''}`);
+  } catch (e) {
+    console.error(e);
+    status(`Could not sign this: ${e.message}`, true);
+  }
+  updateButtons();
+}
+
+function updateCaption() {
+  const cap = $('signCaption');
+  const seg = motion?.segments && (mode === 'playing' || playClock.offset > 0) ? segmentAt(motion.segments, currentTime()) : null;
+  if (!seg) { if (!cap.hidden) cap.hidden = true; return; }
+  const ph = motion.source?.placeholder ? '<span class="ph">placeholder</span>' : '';
+  const q = motion.source?.question === 'yes-no-question' ? ' (yes/no question)' : motion.source?.question ? ' (question)' : '';
+  const text = `Now signing: ${seg.label}${q}`;
+  if (cap.dataset.text !== text) {
+    cap.dataset.text = text;
+    cap.textContent = text;
+    if (ph) cap.insertAdjacentHTML('beforeend', ph);
+  }
+  cap.hidden = false;
+}
+
+{
+  const input = $('txtSentence');
+  const count = $('txtCount');
+  input.addEventListener('input', () => {
+    count.textContent = `${input.value.length} / 50`;
+    $('btnSignIt').disabled = true; // must check again after editing
+    $('t2sResult').hidden = true;
+  });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkSentence(); } });
+  $('btnTranslate').addEventListener('click', checkSentence);
+  $('btnSignIt').addEventListener('click', () => signTranslation(lastTranslation));
+  $('btnSorry').addEventListener('click', async () => {
+    try { await loadDictionary(); } catch (e) { status(`Sentence to sign: ${e.message}`, true); return; }
+    if (!stage.vrm) { status('Load an avatar first.', true); return; }
+    const r = translate("Sorry, I don't understand", dictIndex);
+    signTranslation(r);
+  });
+}
+
 // ---------- Render loop ----------
 
 function loop() {
@@ -605,6 +776,7 @@ function loop() {
     applyMotionAt(Math.min(t, motion.duration));
     if (t >= motion.duration && !motionMatchesVideo()) pause();
   }
+  updateCaption();
   if (mode === 'playing' && motionMatchesVideo() && el.video.ended) pause();
   stage.render();
   requestAnimationFrame(loop);
@@ -613,4 +785,4 @@ requestAnimationFrame(loop);
 updateButtons();
 
 // Hooks for the automatic checks in test.html.
-window.__lab = { stage, get motion() { return motion; }, set motion(m) { motion = m; updateButtons(); }, applyMotionAt };
+window.__lab = { stage, get motion() { return motion; }, set motion(m) { motion = m; updateButtons(); }, applyMotionAt, checkSentence, signTranslation, get mode() { return mode; } };

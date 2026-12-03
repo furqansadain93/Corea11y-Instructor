@@ -129,23 +129,31 @@ for m in j['materials']:
         mt.update(SHADING[g])
         styled.append(g)
 
-# 6) "sweet" resting expression from VRoid's face shapes.
-SWEET = {'Fcl_ALL_Fun': 1.0, 'Fcl_MTH_Up': 0.4}  # VRoid's gentle smile (eyes stay open), corners a little higher
-sweet_ok = False
+# 6) Custom expressions from VRoid's face shapes:
+#    "sweet"     resting face (gentle smile, eyes stay open, corners a little higher)
+#    "browsUp"   raised brows and slightly wider eyes (yes/no questions)
+#    "browsDown" lowered, drawn-together brows (where/what questions)
+CUSTOM = {
+    'sweet': {'Fcl_ALL_Fun': 1.0, 'Fcl_MTH_Up': 0.4},
+    'browsUp': {'Fcl_BRW_Surprised': 1.0, 'Fcl_EYE_Spread': 0.35},
+    'browsDown': {'Fcl_BRW_Angry': 1.0},
+}
+added = []
 for ni, node in enumerate(j['nodes']):
     if 'mesh' not in node: continue
     mesh = j['meshes'][node['mesh']]
     names = mesh.get('extras', {}).get('targetNames') or (mesh['primitives'][0].get('extras') or {}).get('targetNames') or []
-    if all(n in names for n in SWEET):
-        binds = [{'node': ni, 'index': names.index(n), 'weight': w} for n, w in SWEET.items()]
+    for ename, shapes in CUSTOM.items():
+        if ename in added or not all(n in names for n in shapes): continue
+        binds = [{'node': ni, 'index': names.index(n), 'weight': w} for n, w in shapes.items()]
         ex = j['extensions']['VRMC_vrm'].setdefault('expressions', {}).setdefault('custom', {})
-        ex['sweet'] = {'morphTargetBinds': binds, 'isBinary': False, 'overrideBlink': 'none', 'overrideLookAt': 'none', 'overrideMouth': 'none'}
-        sweet_ok = True
-        break
+        ex[ename] = {'morphTargetBinds': binds, 'isBinary': False, 'overrideBlink': 'none', 'overrideLookAt': 'none', 'overrideMouth': 'none'}
+        added.append(ename)
+sweet_ok = 'sweet' in added
 
 # Meta: mark the version.
 meta = j['extensions']['VRMC_vrm']['meta']
-meta['version'] = '0.1.3 restyled (navy top, charcoal trousers, darker brows and lips, soft 3D shading, sweet resting face)'
+meta['version'] = '0.1.4 restyled (navy top, charcoal trousers, darker brows and lips, soft 3D shading, sweet resting face, question brows)'
 
 # Rebuild the binary chunk.
 newbin = bytearray()
@@ -161,4 +169,4 @@ while len(js) % 4: js += b' '
 total = 12 + 8 + len(js) + 8 + len(newbin)
 out = struct.pack('<III', 0x46546C67, 2, total) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(newbin)) + b'BIN\x00' + bytes(newbin)
 open(dst, 'wb').write(out)
-print('ok', len(out), 'detail px removed', removed, 'lip px', lip_px, 'styled', styled, 'sweet', sweet_ok)
+print('ok', len(out), 'detail px removed', removed, 'lip px', lip_px, 'styled', styled, 'expressions', added)

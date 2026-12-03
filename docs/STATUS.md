@@ -1,12 +1,13 @@
 # Status
 
-Last updated: 2026-11-26 (12th update) by Computer A
+Last updated: 2026-12-03 (13th update) by Computer A
 
 ## In progress (claims)
 
 Format: `- [Computer] [date] area — what`
 
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
+- Computer A 2026-12-03 library/ + tools/avatar-lab (sentence to sign) — rules-only text-to-sign, dictionary, placeholder signs.
 
 ## Next up
 
@@ -19,8 +20,13 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [ ] Draft signer agreement and creator permission template
 - [ ] Avatar lab: first real test. Record a 30-second signing clip (see `tools/avatar-lab/README.md` recording tips), track it, judge hands and face. Then with a real Deaf signer.
 - [x] First VRoid avatar: Dayya v0.1 (works in the lab, 39/39 checks)
+- [x] Dayya v0.1.4: question brow expressions added by script
 - [x] Dayya colours fixed by script (navy top, darker brows and lips): `avatars/Dayya-colours.vrm`
 - [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves, same colour codes; then add the 52 face shapes
+- [x] Sentence to sign in the lab (rules only, placeholder signs, question marking; 58/58 checks)
+- [ ] Record the first real signs into `library/signs/`, in the order of `library/RECORDING-LIST.md` (alphabet, verbs, family vocabulary)
+- [ ] Ask FESF (PSL.org) for written permission to track their dictionary videos for the avatar (would speed up the library a lot)
+- [ ] Deaf tester: confirm PSL order for questions and negatives (`grammar` in `library/dictionary.json`)
 - [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds; then collision check
 
 Avatar app:
@@ -52,5 +58,6 @@ Avatar app:
 
 - Avatar lab on a real signer video and on webcam (synthetic checks 39/39 pass; first webcam test by Frank: avatar follows, smile and left/right movement correct, joined hands and elbow were wrong, now fixed and awaiting retest)
 
+- Sentence to sign with real recorded signs (only placeholders so far)
 - Real Claude API (only tested against a fake server)
 - Video-to-avatar page on a real signer's video

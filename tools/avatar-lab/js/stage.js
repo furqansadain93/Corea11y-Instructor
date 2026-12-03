@@ -34,7 +34,7 @@ export function warmthLayer(values, names, warmth) {
   const sweet = names.includes('sweet') ? 'sweet' : names.includes('relaxed') ? 'relaxed' : null;
   if (!sweet || warmth <= 0) return out;
   const g = (k) => values[k] ?? 0;
-  const brow = Math.max(g('angry'), g('sad'), g('surprised'), g('browDownLeft'), g('browDownRight'), g('browInnerUp'), g('browOuterUpLeft'), g('browOuterUpRight'));
+  const brow = Math.max(g('angry'), g('sad'), g('surprised'), g('browsUp'), g('browsDown'), g('browDownLeft'), g('browDownRight'), g('browInnerUp'), g('browOuterUpLeft'), g('browOuterUpRight'));
   const mouth = Math.max(g('aa'), g('ih'), g('ou'), g('ee'), g('oh'), g('jawOpen'), g('mouthFunnel'), g('mouthPucker'));
   const w = warmth * (sweet === 'sweet' ? 1 : 0.5) * (1 - Math.min(1, brow * 1.5)) * (1 - 0.6 * Math.min(1, mouth));
   out[sweet] = Math.max(out[sweet] ?? 0, w);

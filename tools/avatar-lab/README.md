@@ -48,6 +48,7 @@ The `avatars` folder and all `.vrm`/`.vroid` files are ignored by git, so our ch
 3. **Play:** watch the avatar next to the video. Slow motion helps to check handshapes.
 4. **Motion file:** *Save motion* keeps the result. Recordings made since 2026-11-26 also store the raw tracking data, so *Re-process with current lab* re-runs them with the latest lab version, settings or avatar, without recording again. Keep recordings in `<repo>/recordings/` (not in git). *Load motion* plays a saved one; try `samples/demo-wave.motion.json` (a synthetic wave, not a real sign) to check playback without any video.
 5. **Video output:** pick background and size, then *Record avatar video*. Keep the tab visible until it finishes. YouTube accepts `.webm` directly. Use the green background to place the avatar over book pages or cartoons in a video editor (chroma key).
+6. **Sentence to sign:** type a sentence (up to 50 characters) and press *Check sentence* (or Enter). The lab shows what it read (spelling fixed), what it **will sign**, and warnings. Press *Confirm and sign* to watch the avatar sign it with a "Now signing: …" caption. *Sign "Sorry, I don't understand"* plays the reply used when a sentence can't be signed. Save motion and Record avatar video work on the result. See "Sentence to sign" below.
 
 Settings:
 
@@ -64,6 +65,29 @@ Settings:
 | Keep hand contact with face and body | On by default. Turn off to compare with plain angle copying |
 | Neutral head and face from first frame | On by default: the first frame with a face counts as neutral. Turn off and use *Set neutral now* if the video doesn't start neutral |
 | Set neutral now / Reset neutral | Pause the video on a moment where the signer looks straight at the camera with a relaxed face (or look at the webcam), then press *Set neutral now* |
+
+## Sentence to sign (no AI)
+
+Rules only, in `js/text2sign.js`, using `library/dictionary.json`:
+
+1. Reject anything over 50 characters.
+2. Fix spelling against the dictionary's words: words of 4 letters or fewer are never changed ("sun" must not become "son"); 5–7 letters 1 edit, longer 2 (a swapped pair of letters counts as one); ties are left alone. Names are never "corrected".
+3. Simple word forms: went/goes/going → GO, likes → LIKE, me → I.
+4. Whole phrases first ("Sorry, I don't understand" is one recorded sign). Then multi-word signs ("play ground" or "playground" → PLAYGROUND).
+5. Grammar words (a, the, is, to, do…) are not signed. Names (capitalised, or after "my name is" / "I am") are fingerspelled.
+6. A negative ("not", "don't"…) needs the NOT sign. If it isn't recorded, the sentence is **refused**, never signed without "not".
+7. A word with more than one PSL sign (aunt = khala or phuppi, grandmother = nani or dadi) is never guessed: the lab asks which one. Any other unknown word: refused with "Can't sign this yet: no sign for …". Nothing is guessed or replaced by a "similar" sentence.
+8. Sign order: placeholder rules (question word last, NOT last) until the Deaf tester confirms PSL order (`grammar` in the dictionary).
+9. Questions are marked (placeholder rules until the Deaf tester confirms): yes/no questions get raised brows, wider eyes and the head tipped forward 10°; where/what questions get lowered brows and the head tipped 6°; the last sign is held 0.4 s longer. The caption says "(yes/no question)" or "(question)". Brows need the avatar's `browsUp` / `browsDown` expressions (added by `recolour_vroid.py`); otherwise "surprised" is used.
+10. A final code check confirms every sign and letter exists before anything plays.
+
+The sequencer (`js/sequencer.js`) joins the signs: rest → sign → sign → rest, trimming the resting time at the start and end of each recorded sign, with transitions sized to how far the hands must turn.
+
+When a placeholder sign has a PSL.org page, the lab links to it under the warnings, so the signer can see the real sign before recording it.
+
+**Placeholder signs.** Until a sign is recorded, the dictionary entry has `"file": null` and a small `placeholder` recipe (place, handshape, movement); the lab makes a made-up gesture from it (`js/placeholders.js`). These are **not PSL**: the lab marks them in the warnings and the caption. Never publish a video that contains them.
+
+**Adding a real sign:** record it (Track video), save the motion as `library/signs/<ID>.motion.json` (start and end at rest is fine), then in `dictionary.json` set `"file": "signs/<ID>.motion.json"` and delete its `placeholder`. Set `"reviewed": true` only after the Deaf tester approves it. Letters work the same way under `fingerspelling`. Add new words with `id`, `words` (all English words or phrases that mean it) and `file`.
 
 ## Recording a signer for good results
 
@@ -129,8 +153,12 @@ Open `http://localhost:8181/tools/avatar-lab/test.html` and press *Run checks* (
 | Missing hand: arm and fingers relax within half a second; the other arm keeps moving | pass |
 | Raw tracking data round trip (re-processing) | pass |
 | Hand matching, face mapping, motion files (incl. gaze) | all pass |
+| Sentence to sign: 10 example sentences, refusing negatives without NOT, unknown words and two-sign words (aunt), short words never corrected, 50-character limit, names spelled | all pass |
+| Placeholder sign reaches its place; sentence motion starts and ends at rest, signs in order, caption timing, question face | pass (knuckle 4% of arm length from target) |
+| Question: head tips forward, last sign held | nose 1.0 cm forward and 1.9 cm down; last sign +0.4 s |
+| Sentence motion smooth (6 signs incl. a spelled name) | largest change 21.7° per frame (limit 25°) |
 
-46 of 46 checks pass (headless Chromium), with Dayya. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
+60 of 60 checks pass (headless Chromium), with Dayya and with the sample. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
 
 ## Not yet verified / known limits
 
@@ -142,6 +170,7 @@ Open `http://localhost:8181/tools/avatar-lab/test.html` and press *Run checks* (
 - With contact on, hands follow the avatar's head. The split of a bend between spine and chest, or neck and head, is estimated, so the head (and a hand touching it) can sit a centimetre or two from the signer's version. This keeps contact but is not a pixel copy.
 - Eye gaze comes from MediaPipe's eye blendshapes: good for direction (left/right/up/down), not for precise targets. Range is limited to about ±30° sideways and ±25° up/down.
 - Basic VRoid faces only approximate expressions (see above).
+- Sentence to sign: all signs are placeholders until recorded; the word-order rules are guesses until the Deaf tester confirms them; only simple English is understood (no Urdu yet).
 - The lab uses CDN copies of three.js, three-vrm and MediaPipe (pinned versions), so it needs internet on first use.
 
 ## Licences

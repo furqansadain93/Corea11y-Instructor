@@ -84,6 +84,8 @@ First avatar, made by Frank in VRoid Studio. Licence set correctly (only the aut
 
 **Dayya v0.1.3 (2026-11-26):** added the sweet resting expression (see Personality). 43/43 checks pass.
 
+**Dayya v0.1.4 (2026-12-03):** added custom expressions `browsUp` (raised brows, wider eyes) and `browsDown` (lowered brows) for question marking. The fringe still hides most brow movement: v0.2 must lift it.
+
 **Dayya v0.1.2 restyle (2026-11-26, Frank: "more 3D, modern cartoon look; enhance the trousers"):** same script, now also charcoal trousers `#46484F` and softer MToon shading (smoother light-to-shadow gradient, darker shadow side, subtle rim light) on skin, hair and clothes. The lab has a new **Lighting** option: *Studio (3D look)*, the default, with key, fill, rim and sky lights and neutral tone mapping; *Flat (original)* for the old even light. 39/39 checks pass.
 
 **Dayya v0.1.1 colours (done by Claude, 2026-11-26):** `avatars/Dayya-colours.vrm`, made from v0.1 with `tools/avatar-lab/scripts/recolour_vroid.py`: top recoloured to solid navy `#1F2A44` with the collar tab and hem tag removed, eyebrows darker (`#3A2A20`) and slightly thicker, lips deeper (`#C0636B`). 39/39 checks pass. Not changed (needs VRoid, they are shape changes): hair over the ears and shoulders, sleeve width. The `.vroid` project still has the old colours: use the same colour codes in VRoid for v0.2, or run the script again on the new export.

@@ -7,6 +7,9 @@ import { Stage, SAMPLE_AVATAR_URL, listProjectAvatars, warmthLayer } from './sta
 import { FINGERS, POSE, FACE, mapBlendshapes, assignHands, frameRotation, gazeFromBlendshapes, swingTwist, MAX_FOREARM_TWIST } from './retarget.js';
 import { MotionRecorder, validateMotion, sampleMotion, encodeRaw, decodeRaw } from './motion.js';
 import { FACE_SPOTS, rigPoint } from './anchors.js';
+import { indexDictionary, translate, MAX_CHARS } from './text2sign.js';
+import { makePlaceholder, letterRecipe } from './placeholders.js';
+import { sequence, questionMarking, segmentAt } from './sequencer.js';
 
 const SIDES = ['left', 'right'];
 const DEG = Math.PI / 180;
@@ -644,6 +647,111 @@ function neutralChecks(rt) {
   check('Neutral face: resting frown no longer reads as "angry"', (rest.angry ?? 0) === 0 && frown.angry === 1);
 }
 
+
+// ---------- Sentence to sign ----------
+
+const T2S_CASES = [
+  ["My brother's wife", 'MY SISTER-IN-LAW-BHABI', {}],
+  ['My dadi likes the park', 'MY GRANDMOTHER-PATERNAL LIKE PARK', {}],
+  ['Where is my mom?', 'MY MOTHER WHERE', { face: 'wh-question' }],
+  ['i like to go to the playgrond', 'I LIKE GO PLAYGROUND', { fixed: 'playground' }],
+  ['where is the park?', 'PARK WHERE', { face: 'wh-question' }],
+  ['My name is Ali', 'MY NAME FS:ALI', {}],
+  ['I like play ground', 'I LIKE PLAYGROUND', {}],
+  ['I went to school', 'I GO SCHOOL', {}],
+  ['Do you like school?', 'YOU LIKE SCHOOL', { face: 'yes-no-question' }],
+  ["Sorry, I don't understand", 'SORRY-NOT-UNDERSTAND', {}],
+];
+
+function textToSignChecks(idx) {
+  const bad = [];
+  for (const [input, want, o] of T2S_CASES) {
+    const r = translate(input, idx);
+    const got = r.ok ? r.signs.join(' ') : `(refused: ${r.message})`;
+    if (got !== want || (o.face && r.face !== o.face) || (o.fixed && !r.corrections.some((c) => c.to === o.fixed))) bad.push(`"${input}" → ${got}`);
+  }
+  check(`Sentence to sign: ${T2S_CASES.length} example sentences give the expected signs`, !bad.length, bad.join('; ') || 'all as expected');
+  const neg = translate("I don't like school", idx);
+  check('Sentence to sign: refuses a negative sentence when NOT is not recorded (never drops "not")', !neg.ok && neg.missing.includes('not'), neg.message);
+  const unk = translate('Can we play cricket?', idx);
+  check('Sentence to sign: refuses unknown words instead of guessing', !unk.ok && unk.missing.includes('cricket'), unk.message);
+  const long = translate('x'.repeat(MAX_CHARS + 1), idx);
+  const exact = translate(`I like school${' '.repeat(0)}`.padEnd(MAX_CHARS, '.'), idx);
+  check(`Sentence to sign: ${MAX_CHARS}-character limit`, !long.ok && /Too long/.test(long.message) && exact.ok, long.message);
+  const aunt = translate('I like my aunt', idx);
+  check('Sentence to sign: a word with two PSL signs is never guessed (aunt = khala or phuppi)', !aunt.ok && aunt.ambiguous[0]?.options.length === 2, aunt.message);
+  const sun = translate('I like the sun', idx);
+  const typo = translate('My freind and my mothr', idx);
+  check('Sentence to sign: short words are never "corrected" into another word; longer typos are', !sun.ok && !sun.corrections.length && typo.corrections.some((c) => c.to === 'mother'),
+    `sun: ${sun.message} | mothr → ${typo.corrections.map((c) => c.to).join(', ')}`);
+  const name = translate('My name is Sara', idx);
+  check('Sentence to sign: names are spelled, not "corrected"', name.ok && name.signs.includes('FS:SARA') && !name.corrections.length, name.signs.join(' '));
+}
+
+function sentenceChecks(rt, names) {
+  rt.restPose();
+  const relaxed = rt.relaxed;
+  // Placeholder: the index knuckle reaches the chest area.
+  const p = makePlaceholder(rt, 'I', { at: 'chest', shape: 'point', move: 'hold' });
+  rt.setBoneQuats(Object.fromEntries(p.bones.map((b, j) => [b, p.frames[0].q[j]])));
+  rt.vrm.scene.updateMatrixWorld(true);
+  const knuckle = rt.rigPos(rt.nodes.rightIndexProximal);
+  const chest = rigPoint(rt, rt.touch.spots.chest);
+  const L = rt.rest.right.upperLen + rt.rest.right.foreLen;
+  const d = knuckle.distanceTo(chest) / L;
+  check('Placeholder sign: hand reaches its place (chest)', d < 0.15, `knuckle ${(d * 100).toFixed(0)}% of arm length from the chest spot`);
+  rt.restPose();
+  // Sequence: rest → signs → rest, with segments in order.
+  const clips = ['I', 'LIKE', 'GO'].map((id, k) => ({ id, label: id, data: makePlaceholder(rt, id, { at: k === 1 ? 'chest' : 'front', shape: 'flat', move: 'tap' }) }));
+  clips.push(...['A', 'L', 'I'].map((c) => ({ id: `letter:${c}`, label: c, letter: true, data: makePlaceholder(rt, `letter:${c}`, letterRecipe(c)) })));
+  rt.restPose();
+  const question = questionMarking('yes-no-question', names, rt.s);
+  const face = question.face;
+  const m = sequence(clips, relaxed, { question });
+  validateMotion(m);
+  const ordered = m.segments.every((s, i) => s.t1 > s.t0 && (i === 0 || s.t0 > m.segments[i - 1].t1));
+  const first = m.frames[0];
+  const last = m.frames[m.frames.length - 1];
+  const restAngle = (f) => Math.max(...['rightUpperArm', 'rightLowerArm'].map((b) => new THREE.Quaternion().fromArray(f.q[m.bones.indexOf(b)]).angleTo(relaxed[b]) / DEG));
+  check('Sentence motion: starts and ends at rest, signs in order', ordered && restAngle(first) < 1 && restAngle(last) < 1 && m.segments.length === 6,
+    `${m.segments.length} segments, ${m.duration.toFixed(1)} s`);
+  // No jumps: largest bone change between frames.
+  let worst = 0;
+  let where = '';
+  for (let i = 1; i < m.frames.length; i++) {
+    for (let j = 0; j < m.bones.length; j++) {
+      const a = new THREE.Quaternion().fromArray(m.frames[i - 1].q[j]);
+      const b = new THREE.Quaternion().fromArray(m.frames[i].q[j]);
+      const ang = a.angleTo(b) / DEG;
+      if (ang > worst) { worst = ang; where = `${m.bones[j]} at ${m.frames[i].t.toFixed(2)} s`; }
+    }
+  }
+  check('Sentence motion: smooth (no jumps between frames)', worst < 25, `largest change ${worst.toFixed(1)}° per frame at 30 fps (${where}); segments ${m.segments.map((x) => `${x.id} ${x.t0}-${x.t1}`).join(', ')}`);
+  const mid = (m.segments[0].t0 + m.segments[0].t1) / 2;
+  check('Sentence motion: caption knows the current sign', segmentAt(m.segments, mid)?.id === 'I' && !segmentAt(m.segments, 0), 'segment lookup');
+  if (face) {
+    const key = Object.keys(face)[0];
+    const fMid = m.frames.find((f) => f.t >= mid);
+    check('Sentence motion: question face while signing, not at rest', (fMid.e[key] ?? 0) > 0.2 && !(first.e[key] > 0), `${key} ${fMid.e[key]}`);
+  } else {
+    check('Sentence motion: question face', true, 'this avatar has no brow or surprised expression; skipped');
+  }
+  // Question: head tips forward (towards the viewer) while signing.
+  const noseAt = (f) => {
+    rt.setBoneQuats(Object.fromEntries(m.bones.map((b, j) => [b, f.q[j]])));
+    rt.vrm.scene.updateMatrixWorld(true);
+    return rigPoint(rt, rt.touch.spots.nose);
+  };
+  const n0 = noseAt(first);
+  const n1 = noseAt(m.frames.find((f) => f.t >= mid));
+  const fwd = n1.clone().sub(n0).dot(rt.forward) * 100;
+  const down = (n0.y - n1.y) * 100;
+  check('Sentence motion: question tips the head forward', fwd > 0.5 && down > 0.2, `nose ${fwd.toFixed(1)} cm forward, ${down.toFixed(1)} cm down`);
+  const lastSeg = m.segments[m.segments.length - 1];
+  check('Sentence motion: question holds the last sign', lastSeg.t1 - lastSeg.t0 > 0.45 + 0.35, `last sign ${(lastSeg.t1 - lastSeg.t0).toFixed(2)} s (letter 0.45 s + hold)`);
+  rt.restPose();
+}
+
 // ---------- Demo motion (synthetic, for trying playback) ----------
 
 function makeDemo(rt) {
@@ -752,6 +860,11 @@ async function run() {
     warmthChecks(stage.expressionNames());
     presenceChecks(rt);
     motionChecks(rt);
+    {
+      const res = await fetch(new URL('../../../library/dictionary.json', import.meta.url), { cache: 'no-store' });
+      textToSignChecks(indexDictionary(await res.json()));
+    }
+    sentenceChecks(rt, stage.expressionNames());
     demo = makeDemo(rt);
     check('Demo motion created', demo.frames.length > 100, `${demo.frames.length} frames`);
     rt.setBoneQuats(sampleMotion(demo, 2.0).bones);

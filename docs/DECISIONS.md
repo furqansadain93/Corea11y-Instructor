@@ -4,6 +4,8 @@ Settled choices. Do not re-open without Frank. Newest at the top.
 
 | Date | Decision | Why / notes |
 |---|---|---|
+| 2026-12-03 | Reference dictionaries (PSL.org/FESF, all rights reserved): word lists and links only; our own signer records each sign after looking at it. Their videos are not tracked or copied without written permission. Words with more than one PSL sign are never guessed. | Copyright; accuracy (khala ≠ phuppi) |
+| 2026-12-03 | Text to sign is rules only (dictionary + code checks, no AI): 50 characters per sentence; user confirms "Will sign"; unknown words or a missing NOT are refused ("Sorry, I don't understand"), never replaced by a similar sentence; placeholder signs are never published | Frank's flow; a wrong or dropped "not" is worse than no answer. Replaces the AI step for now |
 | 2026-11-26 | Avatar design per `AVATAR-SPEC.md`: upper body framing (head to waist), eyebrows and ears free of hair, plain modest long-sleeve outfit in one solid contrasting colour, no accessories | Frank's review of the sample avatar; facial grammar and touch spots must stay visible |
 | 2026-11-26 | Content we sign or publish: only public domain, CC BY (not NC/ND), written permission, or our own. No re-uploads of others' videos, no downloading from YouTube (ask the creator for files). | Copyright and YouTube terms. Details in `KIDS-CHANNEL.md`. |
 | 2026-11-26 | Avatars must be original characters; no copies or lookalikes of known characters (e.g. Ghulam Rasool) without a licence | Copyright |

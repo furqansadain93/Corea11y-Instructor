@@ -1,0 +1,2634 @@
+{
+  "format": "corea11y-dictionary",
+  "version": 1,
+  "language": "PSL (Pakistan Sign Language)",
+  "note": "Signs are keyed by meaning. 'file' points to a recorded motion in library/signs/. While 'file' is null the lab makes a PLACEHOLDER gesture from 'placeholder': it is NOT real PSL and must never be published. 'reviewed' becomes true only after a Deaf tester approves the recording. 'ref' links to the PSL.org (FESF) dictionary page a signer can look at; their videos are all rights reserved, so they are a reference for our own signer only and are not tracked or copied without written permission.",
+  "grammar": {
+    "questionWordLast": true,
+    "negationSign": "NOT",
+    "negationLast": true,
+    "confirmedByDeafTester": false,
+    "note": "Placeholder word-order rules. Confirm or correct with the Deaf tester before publishing anything."
+  },
+  "fingerspellingPlaceholder": true,
+  "fingerspelling": {
+    "A": {
+      "file": null,
+      "reviewed": false
+    },
+    "B": {
+      "file": null,
+      "reviewed": false
+    },
+    "C": {
+      "file": null,
+      "reviewed": false
+    },
+    "D": {
+      "file": null,
+      "reviewed": false
+    },
+    "E": {
+      "file": null,
+      "reviewed": false
+    },
+    "F": {
+      "file": null,
+      "reviewed": false
+    },
+    "G": {
+      "file": null,
+      "reviewed": false
+    },
+    "H": {
+      "file": null,
+      "reviewed": false
+    },
+    "I": {
+      "file": null,
+      "reviewed": false
+    },
+    "J": {
+      "file": null,
+      "reviewed": false
+    },
+    "K": {
+      "file": null,
+      "reviewed": false
+    },
+    "L": {
+      "file": null,
+      "reviewed": false
+    },
+    "M": {
+      "file": null,
+      "reviewed": false
+    },
+    "N": {
+      "file": null,
+      "reviewed": false
+    },
+    "O": {
+      "file": null,
+      "reviewed": false
+    },
+    "P": {
+      "file": null,
+      "reviewed": false
+    },
+    "Q": {
+      "file": null,
+      "reviewed": false
+    },
+    "R": {
+      "file": null,
+      "reviewed": false
+    },
+    "S": {
+      "file": null,
+      "reviewed": false
+    },
+    "T": {
+      "file": null,
+      "reviewed": false
+    },
+    "U": {
+      "file": null,
+      "reviewed": false
+    },
+    "V": {
+      "file": null,
+      "reviewed": false
+    },
+    "W": {
+      "file": null,
+      "reviewed": false
+    },
+    "X": {
+      "file": null,
+      "reviewed": false
+    },
+    "Y": {
+      "file": null,
+      "reviewed": false
+    },
+    "Z": {
+      "file": null,
+      "reviewed": false
+    }
+  },
+  "signs": [
+    {
+      "id": "I",
+      "words": [
+        "i"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "MY",
+      "words": [
+        "my"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "flat",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "NAME",
+      "words": [
+        "name"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "LIKE",
+      "words": [
+        "like"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "curved",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "WANT",
+      "words": [
+        "want"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "curved",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "GO",
+      "words": [
+        "go"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "PLAY",
+      "words": [
+        "play"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "thumbUp",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "SCHOOL",
+      "words": [
+        "school"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "flat",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "PARK",
+      "words": [
+        "park"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "flat",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "PLAYGROUND",
+      "words": [
+        "playground",
+        "play ground",
+        "play area"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "WHERE",
+      "words": [
+        "where"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "YOU",
+      "words": [
+        "you"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "HELLO",
+      "words": [
+        "hello",
+        "hi"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "flat",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "THANK-YOU",
+      "words": [
+        "thank you",
+        "thanks"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "flat",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "ADOLESCENCE",
+      "words": [
+        "adolescence",
+        "teenage years"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1589-adolescence",
+      "refTerm": "adolescence"
+    },
+    {
+      "id": "ADOPTION",
+      "words": [
+        "adoption",
+        "adopt",
+        "adopted"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "V",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1590-adoption",
+      "refTerm": "adoption"
+    },
+    {
+      "id": "ADOPTIVE-FATHER",
+      "words": [
+        "adoptive father"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "thumbUp",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1591-adoptive-father",
+      "refTerm": "adoptive father"
+    },
+    {
+      "id": "ADOPTIVE-MOTHER",
+      "words": [
+        "adoptive mother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1592-adoptive-mother",
+      "refTerm": "adoptive mother"
+    },
+    {
+      "id": "ANCESTOR",
+      "words": [
+        "ancestor",
+        "ancestors",
+        "forefathers"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1595-ancestor",
+      "refTerm": "ancestor"
+    },
+    {
+      "id": "AUNT-KHALA",
+      "words": [
+        "khala",
+        "maternal aunt",
+        "mothers sister"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "O",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1596-aunt-khala",
+      "refTerm": "aunt (khala)"
+    },
+    {
+      "id": "AUNT-PHUPPI",
+      "words": [
+        "phuppi",
+        "phupho",
+        "phuphi",
+        "paternal aunt",
+        "fathers sister"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1597-aunt-phuppi",
+      "refTerm": "aunt (phuppi)"
+    },
+    {
+      "id": "BABY",
+      "words": [
+        "baby",
+        "babies",
+        "infant"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "O",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1601-baby",
+      "refTerm": "baby"
+    },
+    {
+      "id": "BACHELOR",
+      "words": [
+        "bachelor",
+        "unmarried man"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "L",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1602-bachelor",
+      "refTerm": "bachelor"
+    },
+    {
+      "id": "BARAAT",
+      "words": [
+        "baraat",
+        "barat"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "Y",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1604-baraat",
+      "refTerm": "baraat"
+    },
+    {
+      "id": "BLOOD-RELATIVE",
+      "words": [
+        "blood relative",
+        "blood relatives"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "L",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1605-blood-relative",
+      "refTerm": "blood relative"
+    },
+    {
+      "id": "BROTHER",
+      "words": [
+        "brother",
+        "brothers",
+        "bhai"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "O",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1608-brother",
+      "refTerm": "brother"
+    },
+    {
+      "id": "BROTHER-IN-LAW",
+      "words": [
+        "brother in law",
+        "behnoi",
+        "bahnoi"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "V",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1610-brother-in-law",
+      "refTerm": "brother-in-law"
+    },
+    {
+      "id": "BROTHER-IN-LAW-SALA",
+      "words": [
+        "sala",
+        "wifes brother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "point",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1612-brother-in-law-sala",
+      "refTerm": "brother-in-law (sala)"
+    },
+    {
+      "id": "CHILD",
+      "words": [
+        "child",
+        "kid",
+        "kids"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "fist",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1615-child",
+      "refTerm": "child"
+    },
+    {
+      "id": "CHILDHOOD",
+      "words": [
+        "childhood"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1616-childhood",
+      "refTerm": "childhood"
+    },
+    {
+      "id": "CHILDREN",
+      "words": [
+        "children"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1617-children",
+      "refTerm": "children"
+    },
+    {
+      "id": "CLAN",
+      "words": [
+        "clan"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1618-clan",
+      "refTerm": "clan"
+    },
+    {
+      "id": "COUSIN",
+      "words": [
+        "cousin",
+        "cousins"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1619-cousin",
+      "refTerm": "cousin"
+    },
+    {
+      "id": "CULTURE",
+      "words": [
+        "culture"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "flat",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1620-culture",
+      "refTerm": "culture"
+    },
+    {
+      "id": "DAUGHTER",
+      "words": [
+        "daughter",
+        "daughters",
+        "beti"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1622-daughter",
+      "refTerm": "daughter"
+    },
+    {
+      "id": "DAUGHTER-IN-LAW",
+      "words": [
+        "daughter in law",
+        "bahu"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "curved",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1623-daughter-in-law",
+      "refTerm": "daughter-in-law"
+    },
+    {
+      "id": "DEVOTED",
+      "words": [
+        "devoted"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "thumbUp",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1625-devoted",
+      "refTerm": "devoted"
+    },
+    {
+      "id": "DEWARANI",
+      "words": [
+        "dewarani",
+        "devrani"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "Y",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1626-dewarani",
+      "refTerm": "dewarani"
+    },
+    {
+      "id": "DIVORCE",
+      "words": [
+        "divorce",
+        "divorced",
+        "talaq"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "flat",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1628-divorce",
+      "refTerm": "divorce"
+    },
+    {
+      "id": "DOWRY",
+      "words": [
+        "dowry",
+        "jahez",
+        "jahaiz"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1629-dowry",
+      "refTerm": "dowry"
+    },
+    {
+      "id": "DULHAN-SEHRA",
+      "words": [
+        "dulhan sehra"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1632-dulhan-sehra",
+      "refTerm": "dulhan sehra"
+    },
+    {
+      "id": "ELDER-BROTHER",
+      "words": [
+        "elder brother",
+        "older brother",
+        "big brother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "O",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1633-elder-brother",
+      "refTerm": "elder brother"
+    },
+    {
+      "id": "ELDER-SISTER",
+      "words": [
+        "elder sister",
+        "older sister",
+        "big sister"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "thumbUp",
+        "move": "circle",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1634-elder-sister",
+      "refTerm": "elder sister"
+    },
+    {
+      "id": "ESTRANGED",
+      "words": [
+        "estranged"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "Y",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1637-estranged",
+      "refTerm": "estranged"
+    },
+    {
+      "id": "EX-HUSBAND",
+      "words": [
+        "ex husband"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "V",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1638-ex-husband",
+      "refTerm": "ex husband"
+    },
+    {
+      "id": "EX-WIFE",
+      "words": [
+        "ex wife"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "curved",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1639-ex-wife",
+      "refTerm": "ex wife"
+    },
+    {
+      "id": "FAMILY-TREE",
+      "words": [
+        "family tree"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "L",
+        "move": "hold",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1641-family-tree",
+      "refTerm": "family tree"
+    },
+    {
+      "id": "FATHER",
+      "words": [
+        "father",
+        "dad",
+        "daddy",
+        "papa",
+        "abbu",
+        "abu"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "O",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1642-father",
+      "refTerm": "father"
+    },
+    {
+      "id": "FATHER-IN-LAW",
+      "words": [
+        "father in law"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "fist",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1644-father-in-law",
+      "refTerm": "father-in-law"
+    },
+    {
+      "id": "FIANCEE",
+      "words": [
+        "fiancee",
+        "fiance"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "flat",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1645-fiancee",
+      "refTerm": "fiancee"
+    },
+    {
+      "id": "FOSTER-CHILD",
+      "words": [
+        "foster child"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1646-foster-child",
+      "refTerm": "foster child"
+    },
+    {
+      "id": "FRIEND-FEMALE",
+      "words": [
+        "female friend",
+        "girlfriend",
+        "saheli"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "flat",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1647-friend-female",
+      "refTerm": "friend (female)"
+    },
+    {
+      "id": "GIRL",
+      "words": [
+        "girl",
+        "girls"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "curved",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1650-girl",
+      "refTerm": "girl"
+    },
+    {
+      "id": "GRANDDAUGHTER-MATERNAL",
+      "words": [
+        "nawasi",
+        "daughters daughter"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1651-granddaughter-maternal",
+      "refTerm": "granddaughter (maternal)"
+    },
+    {
+      "id": "GRANDDAUGHTER-PATERNAL",
+      "words": [
+        "poti",
+        "sons daughter"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1652-granddaughter-paternal",
+      "refTerm": "granddaughter (paternal)"
+    },
+    {
+      "id": "GRANDFATHER-MATERNAL",
+      "words": [
+        "nana",
+        "maternal grandfather"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "thumbUp",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1653-grandfather-maternal",
+      "refTerm": "grandfather (maternal)"
+    },
+    {
+      "id": "GRANDFATHER-PATERNAL",
+      "words": [
+        "dada",
+        "paternal grandfather"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "thumbUp",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1654-grandfather-paternal",
+      "refTerm": "grandfather (paternal)"
+    },
+    {
+      "id": "GRANDMOTHER-MATERNAL",
+      "words": [
+        "nani",
+        "maternal grandmother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "L",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1655-grandmother-maternal",
+      "refTerm": "grandmother (maternal)"
+    },
+    {
+      "id": "GRANDMOTHER-PATERNAL",
+      "words": [
+        "dadi",
+        "paternal grandmother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1656-grandmother-paternal",
+      "refTerm": "grandmother (paternal)"
+    },
+    {
+      "id": "GRANDSON-MATERNAL",
+      "words": [
+        "nawasa",
+        "daughters son"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "flat",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1657-grandson-maternal",
+      "refTerm": "grandson (maternal)"
+    },
+    {
+      "id": "GRANDSON-PATERNAL",
+      "words": [
+        "pota",
+        "sons son"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "point",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1658-grandson-paternal",
+      "refTerm": "grandson (paternal)"
+    },
+    {
+      "id": "GREAT-GRANDFATHER-MATERNAL",
+      "words": [
+        "par nana",
+        "maternal great grandfather"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1659-great-grandfather-maternal",
+      "refTerm": "great-grandfather (maternal)"
+    },
+    {
+      "id": "GREAT-GRANDMOTHER-MATERNAL",
+      "words": [
+        "par nani",
+        "maternal great grandmother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1660-great-grandmother-maternal",
+      "refTerm": "great-grandmother (maternal)"
+    },
+    {
+      "id": "GREAT-GRANDMOTHER-PATERNAL",
+      "words": [
+        "par dadi",
+        "paternal great grandmother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "L",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1661-great-grandmother-paternal",
+      "refTerm": "great-grandmother (paternal)"
+    },
+    {
+      "id": "GREAT-GRANDSON-MATERNAL",
+      "words": [
+        "maternal great grandson"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "curved",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1662-great-grandson-maternal",
+      "refTerm": "great-grandson (maternal)"
+    },
+    {
+      "id": "GREAT-GRANDSON-PATERNAL",
+      "words": [
+        "paternal great grandson"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1663-great-grandson-paternal",
+      "refTerm": "great-grandson (paternal)"
+    },
+    {
+      "id": "GREAT-GRANDFATHER-PATERNAL",
+      "words": [
+        "par dada",
+        "paternal great grandfather"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "curved",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7456-great-grandfather-paternal",
+      "refTerm": "great-grandfather (paternal)"
+    },
+    {
+      "id": "HAQ-MEHER",
+      "words": [
+        "haq meher",
+        "haq mehr"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1665-haq-meher",
+      "refTerm": "haq meher"
+    },
+    {
+      "id": "MEHR",
+      "words": [
+        "mehr",
+        "meher"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1690-mehr",
+      "refTerm": "mehr"
+    },
+    {
+      "id": "HEREDITARY",
+      "words": [
+        "hereditary"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "point",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1666-hereditary",
+      "refTerm": "hereditary"
+    },
+    {
+      "id": "HOUSEHOLD",
+      "words": [
+        "household"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1669-household",
+      "refTerm": "household"
+    },
+    {
+      "id": "HUSBAND",
+      "words": [
+        "husband",
+        "husbands",
+        "shohar"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1670-husband",
+      "refTerm": "husband"
+    },
+    {
+      "id": "IDENTICAL-TWIN",
+      "words": [
+        "identical twin",
+        "identical twins"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1671-identical-twin",
+      "refTerm": "identical twin"
+    },
+    {
+      "id": "INFANCY",
+      "words": [
+        "infancy"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "Y",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1672-infancy",
+      "refTerm": "infancy"
+    },
+    {
+      "id": "INHERIT",
+      "words": [
+        "inherit",
+        "inherited",
+        "inheritance"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "L",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1673-inherit",
+      "refTerm": "inherit"
+    },
+    {
+      "id": "IN-LAWS",
+      "words": [
+        "in laws",
+        "sasural"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "Y",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1675-in-laws",
+      "refTerm": "in-laws"
+    },
+    {
+      "id": "JETH",
+      "words": [
+        "jeth",
+        "husbands elder brother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "Y",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1676-jeth",
+      "refTerm": "jeth"
+    },
+    {
+      "id": "JETHANI",
+      "words": [
+        "jethani"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "curved",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1677-jethani",
+      "refTerm": "jethani"
+    },
+    {
+      "id": "LINEAGE",
+      "words": [
+        "lineage"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "L",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1679-lineage",
+      "refTerm": "lineage"
+    },
+    {
+      "id": "LOYALTY",
+      "words": [
+        "loyalty",
+        "loyal"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1680-loyalty",
+      "refTerm": "loyalty"
+    },
+    {
+      "id": "MAIDEN-NAME",
+      "words": [
+        "maiden name"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "thumbUp",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1681-maiden-name",
+      "refTerm": "maiden name"
+    },
+    {
+      "id": "MAMOOZAAD-BEHEN",
+      "words": [
+        "mamoozaad behen"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1682-mamoozaad-behen",
+      "refTerm": "mamoozaad behen"
+    },
+    {
+      "id": "MAMOOZAAD-BHAI",
+      "words": [
+        "mamoozaad bhai"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "curved",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1683-mamoozaad-bhai",
+      "refTerm": "mamoozaad bhai"
+    },
+    {
+      "id": "CHACHAZAAD-BHAI",
+      "words": [
+        "chachazaad bhai"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1614-chachazaad-bhai",
+      "refTerm": "chachazaad bhai"
+    },
+    {
+      "id": "MAN",
+      "words": [
+        "man",
+        "men"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "point",
+        "move": "circle",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1684-man",
+      "refTerm": "man"
+    },
+    {
+      "id": "MARRIAGE-CERTIFICATE",
+      "words": [
+        "marriage certificate"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "Y",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1686-marriage-certificate",
+      "refTerm": "marriage certificate"
+    },
+    {
+      "id": "MATE",
+      "words": [
+        "mate"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "circle",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1687-mate",
+      "refTerm": "mate"
+    },
+    {
+      "id": "MAYOON",
+      "words": [
+        "mayoon",
+        "mayun"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1688-mayoon",
+      "refTerm": "mayoon"
+    },
+    {
+      "id": "MILAD",
+      "words": [
+        "milad"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1691-milad",
+      "refTerm": "milad"
+    },
+    {
+      "id": "MONOGAMY",
+      "words": [
+        "monogamy"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1693-monogamy",
+      "refTerm": "monogamy"
+    },
+    {
+      "id": "MOON-MEETHA",
+      "words": [
+        "moon meetha",
+        "munh meetha"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "O",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1695-moon-meetha",
+      "refTerm": "moon meetha"
+    },
+    {
+      "id": "MOTHER",
+      "words": [
+        "mother",
+        "mom",
+        "mum",
+        "mama",
+        "ammi",
+        "ami"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "L",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1696-mother",
+      "refTerm": "mother"
+    },
+    {
+      "id": "MS",
+      "words": [
+        "ms"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1700-ms",
+      "refTerm": "Ms"
+    },
+    {
+      "id": "MADAM",
+      "words": [
+        "madam"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7551-madam",
+      "refTerm": "madam"
+    },
+    {
+      "id": "NIKAH",
+      "words": [
+        "nikah",
+        "nikkah"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "Y",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1707-nikah",
+      "refTerm": "nikah"
+    },
+    {
+      "id": "NIKAH-NAMAH",
+      "words": [
+        "nikah namah",
+        "nikahnama",
+        "nikah nama"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "L",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1708-nikah-namah",
+      "refTerm": "nikah namah"
+    },
+    {
+      "id": "NURTURE",
+      "words": [
+        "nurture"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "hold",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1709-nurture",
+      "refTerm": "nurture"
+    },
+    {
+      "id": "OFFSPRING",
+      "words": [
+        "offspring"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "curved",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1710-offspring",
+      "refTerm": "offspring"
+    },
+    {
+      "id": "ORPHAN",
+      "words": [
+        "orphan",
+        "orphans"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "thumbUp",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1711-orphan",
+      "refTerm": "orphan"
+    },
+    {
+      "id": "PARENTS",
+      "words": [
+        "parents",
+        "parent"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "Y",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1712-parents",
+      "refTerm": "parents"
+    },
+    {
+      "id": "PEOPLE",
+      "words": [
+        "people"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1715-people",
+      "refTerm": "people"
+    },
+    {
+      "id": "RELATIONSHIP",
+      "words": [
+        "relationship"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "O",
+        "move": "hold",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1716-relationship",
+      "refTerm": "relationship"
+    },
+    {
+      "id": "RELATIVE",
+      "words": [
+        "relative",
+        "relatives"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "curved",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1717-relative",
+      "refTerm": "relative"
+    },
+    {
+      "id": "SAARU",
+      "words": [
+        "saaru",
+        "saadu"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1720-saaru",
+      "refTerm": "saaru"
+    },
+    {
+      "id": "SEHRA",
+      "words": [
+        "sehra"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1724-sehra",
+      "refTerm": "sehra"
+    },
+    {
+      "id": "SEPARATION",
+      "words": [
+        "separation",
+        "separated"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "curved",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1725-separation",
+      "refTerm": "separation"
+    },
+    {
+      "id": "SHAGUN",
+      "words": [
+        "shagun"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "curved",
+        "move": "side",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1726-shagun",
+      "refTerm": "shagun"
+    },
+    {
+      "id": "SIBLINGS",
+      "words": [
+        "siblings",
+        "sibling"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "tap",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1727-siblings",
+      "refTerm": "siblings"
+    },
+    {
+      "id": "SISTER",
+      "words": [
+        "sister",
+        "sisters",
+        "behen",
+        "bahan"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "flat",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1728-sister",
+      "refTerm": "sister"
+    },
+    {
+      "id": "SISTERLY",
+      "words": [
+        "sisterly"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "point",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1731-sisterly",
+      "refTerm": "sisterly"
+    },
+    {
+      "id": "BROTHERHOOD",
+      "words": [
+        "brotherhood"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1609-brotherhood",
+      "refTerm": "brotherhood"
+    },
+    {
+      "id": "BROTHERLY",
+      "words": [
+        "brotherly"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "O",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1613-brotherly",
+      "refTerm": "brotherly"
+    },
+    {
+      "id": "SPINSTER",
+      "words": [
+        "spinster"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "thumbUp",
+        "move": "hold",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1734-spinster",
+      "refTerm": "spinster"
+    },
+    {
+      "id": "SUCKLING",
+      "words": [
+        "suckling"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "thumbUp",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1735-suckling",
+      "refTerm": "suckling"
+    },
+    {
+      "id": "SUSAR",
+      "words": [
+        "susar",
+        "sasur"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "L",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1736-susar",
+      "refTerm": "susar"
+    },
+    {
+      "id": "TRIBE",
+      "words": [
+        "tribe",
+        "tribes"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "L",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1737-tribe",
+      "refTerm": "tribe"
+    },
+    {
+      "id": "UBTAN",
+      "words": [
+        "ubtan"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "Y",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1738-ubtan",
+      "refTerm": "ubtan"
+    },
+    {
+      "id": "UNCLE-CHACHA",
+      "words": [
+        "chacha",
+        "paternal uncle",
+        "fathers brother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "flat",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1739-uncle-chacha",
+      "refTerm": "uncle (chacha)"
+    },
+    {
+      "id": "UNCLE-MAAMOO",
+      "words": [
+        "maamoo",
+        "mamu",
+        "mamoo",
+        "maternal uncle",
+        "mothers brother"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1740-uncle-maamoo",
+      "refTerm": "uncle (maamoo)"
+    },
+    {
+      "id": "VALIMA",
+      "words": [
+        "valima",
+        "walima"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1741-valima",
+      "refTerm": "valima"
+    },
+    {
+      "id": "WED",
+      "words": [
+        "wed",
+        "marry",
+        "married",
+        "marriage",
+        "wedding"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "point",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1742-wed",
+      "refTerm": "wed"
+    },
+    {
+      "id": "WEDLOCK",
+      "words": [
+        "wedlock"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "curved",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1744-wedlock",
+      "refTerm": "wedlock"
+    },
+    {
+      "id": "WIFE",
+      "words": [
+        "wife",
+        "wives",
+        "biwi"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "fist",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1745-wife",
+      "refTerm": "wife"
+    },
+    {
+      "id": "WOMAN",
+      "words": [
+        "woman",
+        "women"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chin",
+        "shape": "Y",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1746-woman",
+      "refTerm": "woman"
+    },
+    {
+      "id": "YOUNGSTER",
+      "words": [
+        "youngster",
+        "youngsters"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "V",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1747-youngster",
+      "refTerm": "youngster"
+    },
+    {
+      "id": "SON",
+      "words": [
+        "son",
+        "sons",
+        "beta"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "V",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1732-son",
+      "refTerm": "son"
+    },
+    {
+      "id": "BOY",
+      "words": [
+        "boy",
+        "boys"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "Y",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1606-boy",
+      "refTerm": "boy"
+    },
+    {
+      "id": "MATERNAL-COUSIN-MALE",
+      "words": [
+        "maternal cousin male"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "circle",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7557-maternal-cousin-male",
+      "refTerm": "maternal cousin (male)"
+    },
+    {
+      "id": "MATERNAL-COUSIN-FEMALE",
+      "words": [
+        "maternal cousin female"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7556-maternal-cousin-female",
+      "refTerm": "maternal cousin (female)"
+    },
+    {
+      "id": "MATERNAL-FAMILY",
+      "words": [
+        "maternal family"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "curved",
+        "move": "tap",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7558-maternal-family",
+      "refTerm": "maternal family"
+    },
+    {
+      "id": "PATERNAL-FAMILY",
+      "words": [
+        "paternal family"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "O",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7633-paternal-family",
+      "refTerm": "paternal family"
+    },
+    {
+      "id": "DADI-KA-KHANDAN",
+      "words": [
+        "dadi ka khandan"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "out",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1621-dadi-ka-khandan",
+      "refTerm": "dadi ka khandan"
+    },
+    {
+      "id": "MINOR-AGE",
+      "words": [
+        "minor age",
+        "minor",
+        "underage"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7568-minor-age",
+      "refTerm": "minor age"
+    },
+    {
+      "id": "PARSI",
+      "words": [
+        "parsi"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "point",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7631-parsi",
+      "refTerm": "parsi"
+    },
+    {
+      "id": "PATHAN",
+      "words": [
+        "pathan",
+        "pashtun"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "fist",
+        "move": "hold",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7634-pathan",
+      "refTerm": "pathan"
+    },
+    {
+      "id": "SISTER-IN-LAW-BHABI",
+      "words": [
+        "bhabi",
+        "bhabhi",
+        "brothers wife"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "Y",
+        "move": "in",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7724-sister-in-law-brother-s-wife",
+      "refTerm": "sister-in-law (brother's wife)"
+    },
+    {
+      "id": "BAAT-PAKKI",
+      "words": [
+        "baat pakki",
+        "engagement",
+        "engaged"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "V",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1600-baat-pakki",
+      "refTerm": "baat pakki"
+    },
+    {
+      "id": "BAND-BAJA",
+      "words": [
+        "band baja"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "front",
+        "shape": "thumbUp",
+        "move": "in",
+        "hands": "both"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/1603-band-baja",
+      "refTerm": "band baja"
+    },
+    {
+      "id": "AGED",
+      "words": [
+        "aged",
+        "elderly",
+        "old"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "chest",
+        "shape": "curved",
+        "move": "out",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "topic": "family-marriage",
+      "ref": "https://psl.org.pk/dictionary/32-family-marriage/7184-aged",
+      "refTerm": "aged"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "SORRY-NOT-UNDERSTAND",
+      "sentences": [
+        "Sorry, I don't understand",
+        "Sorry I do not understand",
+        "I don't understand"
+      ],
+      "file": null,
+      "placeholder": {
+        "at": "forehead",
+        "shape": "curved",
+        "move": "side",
+        "hands": "right"
+      },
+      "reviewed": false,
+      "note": "The avatar's reply when a sentence can't be signed. Record this one first."
+    }
+  ],
+  "ambiguous": {
+    "aunt": [
+      "AUNT-KHALA",
+      "AUNT-PHUPPI"
+    ],
+    "uncle": [
+      "UNCLE-CHACHA",
+      "UNCLE-MAAMOO"
+    ],
+    "grandfather": [
+      "GRANDFATHER-MATERNAL",
+      "GRANDFATHER-PATERNAL"
+    ],
+    "grandmother": [
+      "GRANDMOTHER-MATERNAL",
+      "GRANDMOTHER-PATERNAL"
+    ],
+    "grandson": [
+      "GRANDSON-MATERNAL",
+      "GRANDSON-PATERNAL"
+    ],
+    "granddaughter": [
+      "GRANDDAUGHTER-MATERNAL",
+      "GRANDDAUGHTER-PATERNAL"
+    ],
+    "sister in law": [
+      "SISTER-IN-LAW-BHABI",
+      "DEWARANI",
+      "JETHANI"
+    ],
+    "great grandfather": [
+      "GREAT-GRANDFATHER-MATERNAL",
+      "GREAT-GRANDFATHER-PATERNAL"
+    ],
+    "great grandmother": [
+      "GREAT-GRANDMOTHER-MATERNAL",
+      "GREAT-GRANDMOTHER-PATERNAL"
+    ],
+    "great grandson": [
+      "GREAT-GRANDSON-MATERNAL",
+      "GREAT-GRANDSON-PATERNAL"
+    ],
+    "grandparents": [
+      "GRANDFATHER-MATERNAL",
+      "GRANDFATHER-PATERNAL",
+      "GRANDMOTHER-MATERNAL",
+      "GRANDMOTHER-PATERNAL"
+    ],
+    "friend": [
+      "FRIEND-FEMALE"
+    ]
+  }
+}
