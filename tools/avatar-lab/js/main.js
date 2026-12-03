@@ -617,6 +617,28 @@ async function loadDictionary() {
   return dictIndex;
 }
 
+// Imported sign sets are packed into one compressed file each
+// (library/signs/<set>.bundle.json.gz, made by scripts/pack_signs.py).
+const bundles = new Map();
+async function loadBundle(name) {
+  const res = await fetch(new URL(`signs/${name}.bundle.json.gz`, LIBRARY_URL));
+  if (!res.ok) throw new Error(`could not read library/signs/${name}.bundle.json.gz (${res.status})`);
+  let text;
+  try {
+    text = await new Response(res.clone().body.pipeThrough(new DecompressionStream('gzip'))).text();
+  } catch {
+    text = await res.text(); // the server already unpacked it
+  }
+  return JSON.parse(text);
+}
+async function fromBundle(file) {
+  const m = file.match(/^signs\/([a-z0-9-]+)\/(.+)\.motion\.json$/i);
+  if (!m) return null;
+  if (!bundles.has(m[1])) bundles.set(m[1], loadBundle(m[1]).catch(() => null));
+  const b = await bundles.get(m[1]);
+  return b?.motions?.[m[2]] || null;
+}
+
 // The motion for one sign: the recorded file if there is one, else a placeholder.
 async function clipFor(id) {
   if (clipCacheAvatar !== stage.vrm) { clipCache.clear(); clipCacheAvatar = stage.vrm; }
@@ -634,9 +656,14 @@ async function clipFor(id) {
   }
   let data;
   if (entry?.file) {
-    const res = await fetch(new URL(entry.file, LIBRARY_URL), { cache: 'no-store' });
-    if (!res.ok) throw new Error(`sign ${id}: could not read library/${entry.file}`);
-    data = validateMotion(await res.json());
+    const packed = await fromBundle(entry.file);
+    if (packed) {
+      data = validateMotion(packed);
+    } else {
+      const res = await fetch(new URL(entry.file, LIBRARY_URL), { cache: 'no-store' });
+      if (!res.ok) throw new Error(`sign ${id}: could not read library/${entry.file}`);
+      data = validateMotion(await res.json());
+    }
   } else if (recipe) {
     data = makePlaceholder(stage.retargeter, id, recipe);
   } else {

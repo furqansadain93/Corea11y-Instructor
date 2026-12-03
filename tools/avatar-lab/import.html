@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import signs – Avatar Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.6.0/lib/three-vrm.module.min.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Import signs</h1>
+    <p>Turns raw sign tracking (from <code>scripts/import_slt.py</code>) into avatar motion files. Used by Claude's batch runs; you don't need this page day to day.</p>
+  </header>
+  <main style="display:block">
+    <canvas id="avatar" width="480" height="360" style="width:480px;height:360px"></canvas>
+    <p id="status" role="status">Loading…</p>
+  </main>
+  <script type="module">
+    import { Stage, listProjectAvatars } from './js/stage.js';
+    import { rawSignToMotion } from './js/importer.js';
+    const stage = new Stage(document.getElementById('avatar'));
+    window.__import = {
+      stage,
+      async ready() {
+        const list = await listProjectAvatars();
+        await stage.loadAvatar(list[0].url);
+        return list[0].name;
+      },
+      convert(rawSign, opts) { return rawSignToMotion(stage, rawSign, opts); },
+    };
+    document.getElementById('status').textContent = 'Ready.';
+  </script>
+</body>
+</html>

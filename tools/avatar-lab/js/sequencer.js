@@ -14,6 +14,7 @@ export const TIMING = {
   endHold: 0.3,
   questionHold: 0.4, // a question holds its last sign
   maxTurn: 400, // degrees per second
+  datasetSpeed: 1.3, // dictionary videos are signed slowly and clearly; play a little faster in sentences
 };
 
 const _a = new THREE.Quaternion();
@@ -97,8 +98,9 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
     blend(prevQ, firstQ, prevE, fr[0].e || {}, gap);
     const t0 = t;
     const base = fr[0].t;
+    const speed = clip.data.source?.dataset ? timing.datasetSpeed : 1;
     fr.forEach((f, k) => {
-      if (k > 0) t = t0 + (f.t - base);
+      if (k > 0) t = t0 + (f.t - base) / speed;
       push(toFull(clip, f), f.e, f.g);
     });
     segments.push({ id: clip.id, label: clip.label || clip.id, t0: Math.round(t0 * 1000) / 1000, t1: Math.round(t * 1000) / 1000 });

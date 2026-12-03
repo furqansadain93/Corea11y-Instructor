@@ -672,18 +672,23 @@ function textToSignChecks(idx) {
   }
   check(`Sentence to sign: ${T2S_CASES.length} example sentences give the expected signs`, !bad.length, bad.join('; ') || 'all as expected');
   const neg = translate("I don't like school", idx);
-  check('Sentence to sign: refuses a negative sentence when NOT is not recorded (never drops "not")', !neg.ok && neg.missing.includes('not'), neg.message);
+  const negId = idx.dict.grammar?.negationSign;
+  check('Sentence to sign: a negative sentence keeps its NOT sign', neg.ok && neg.signs.includes(negId), neg.signs.join(' '));
+  const noNot = JSON.parse(JSON.stringify(idx.dict));
+  noNot.signs = noNot.signs.filter((x) => x.id !== negId);
+  const neg2 = translate("I don't like school", indexDictionary(noNot));
+  check('Sentence to sign: without a NOT sign, a negative sentence is refused (never drops "not")', !neg2.ok && neg2.missing.includes('not'), neg2.message);
   const unk = translate('Can we play cricket?', idx);
   check('Sentence to sign: refuses unknown words instead of guessing', !unk.ok && unk.missing.includes('cricket'), unk.message);
   const long = translate('x'.repeat(MAX_CHARS + 1), idx);
   const exact = translate(`I like school${' '.repeat(0)}`.padEnd(MAX_CHARS, '.'), idx);
   check(`Sentence to sign: ${MAX_CHARS}-character limit`, !long.ok && /Too long/.test(long.message) && exact.ok, long.message);
   const aunt = translate('I like my aunt', idx);
-  check('Sentence to sign: a word with two PSL signs is never guessed (aunt = khala or phuppi)', !aunt.ok && aunt.ambiguous[0]?.options.length === 2, aunt.message);
-  const sun = translate('I like the sun', idx);
+  check('Sentence to sign: a word with two PSL signs is never guessed (aunt = khala or phuppi)', !aunt.ok && aunt.ambiguous[0]?.options.length >= 2, aunt.message);
+  const sun = translate('I like the vox', idx);
   const typo = translate('My freind and my mothr', idx);
   check('Sentence to sign: short words are never "corrected" into another word; longer typos are', !sun.ok && !sun.corrections.length && typo.corrections.some((c) => c.to === 'mother'),
-    `sun: ${sun.message} | mothr → ${typo.corrections.map((c) => c.to).join(', ')}`);
+    `vox: ${sun.message} | mothr → ${typo.corrections.map((c) => c.to).join(', ')}`);
   const name = translate('My name is Sara', idx);
   check('Sentence to sign: names are spelled, not "corrected"', name.ok && name.signs.includes('FS:SARA') && !name.corrections.length, name.signs.join(' '));
 }

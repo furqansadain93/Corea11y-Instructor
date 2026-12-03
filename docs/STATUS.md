@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-03 (13th update) by Computer A
+Last updated: 2026-12-03 (14th update) by Computer A
 
 ## In progress (claims)
 
@@ -25,6 +25,12 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves, same colour codes; then add the 52 face shapes
 - [x] Sentence to sign in the lab (rules only, placeholder signs, question marking; 58/58 checks)
 - [ ] Record the first real signs into `library/signs/`, in the order of `library/RECORDING-LIST.md` (alphabet, verbs, family vocabulary)
+- [x] 775 real PSL signs from sign-language-translator on Dayya (`library/signs/slt.bundle.json.gz`), English words merged into the dictionary
+- [ ] Deaf tester reviews the imported signs on Dayya against the original videos
+- [ ] Face expressions for imported signs (from the person205/255 holistic landmark files)
+- [ ] Urdu / Roman Urdu input (word lists already imported)
+- [ ] Compound signs (shopkeeper = shop + market) and the 13 sentence clips
+- [ ] After the prototype works: confirm the dataset's video source with its author
 - [ ] Ask FESF (PSL.org) for written permission to track their dictionary videos for the avatar (would speed up the library a lot)
 - [ ] Deaf tester: confirm PSL order for questions and negatives (`grammar` in `library/dictionary.json`)
 - [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds; then collision check

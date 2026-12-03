@@ -85,6 +85,8 @@ The sequencer (`js/sequencer.js`) joins the signs: rest → sign → sign → re
 
 When a placeholder sign has a PSL.org page, the lab links to it under the warnings, so the signer can see the real sign before recording it.
 
+**Real signs.** 775 PSL dictionary signs are imported (see `library/README.md`): most everyday sentences with these words now sign with real PSL, and fingerspelling uses the real two-handed alphabet. Dictionary signs are played 1.3× faster in sentences. Known limits: no facial expressions yet (the dataset has none), face touches (e.g. nose) can land slightly low, and the first frames of a sign can lag a little.
+
 **Placeholder signs.** Until a sign is recorded, the dictionary entry has `"file": null` and a small `placeholder` recipe (place, handshape, movement); the lab makes a made-up gesture from it (`js/placeholders.js`). These are **not PSL**: the lab marks them in the warnings and the caption. Never publish a video that contains them.
 
 **Adding a real sign:** record it (Track video), save the motion as `library/signs/<ID>.motion.json` (start and end at rest is fine), then in `dictionary.json` set `"file": "signs/<ID>.motion.json"` and delete its `placeholder`. Set `"reviewed": true` only after the Deaf tester approves it. Letters work the same way under `fingerspelling`. Add new words with `id`, `words` (all English words or phrases that mean it) and `file`.
@@ -158,7 +160,7 @@ Open `http://localhost:8181/tools/avatar-lab/test.html` and press *Run checks* (
 | Question: head tips forward, last sign held | nose 1.0 cm forward and 1.9 cm down; last sign +0.4 s |
 | Sentence motion smooth (6 signs incl. a spelled name) | largest change 21.7° per frame (limit 25°) |
 
-60 of 60 checks pass (headless Chromium), with Dayya and with the sample. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
+61 of 61 checks pass (headless Chromium), with Dayya and with the sample. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
 
 ## Not yet verified / known limits
 

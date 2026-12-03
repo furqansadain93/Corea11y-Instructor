@@ -8,6 +8,11 @@ avatars/
 *.vrm
 *.vroid
 recordings/
+# Downloaded sign datasets (large; keep a local copy on each computer)
+datasets/
+*.zip
+# Unpacked imported signs (the lab uses library/signs/*.bundle.json.gz)
+library/signs/slt/
 Claude outputs/
 
 # Raw media (keep outside git)

@@ -109,11 +109,13 @@ export function translate(input, idx) {
   const raw = tokensWithCase(text);
   const lower = raw.map((w) => w.toLowerCase());
   // Names are found before spelling is fixed, so "Ali" is never "corrected".
-  const isName = lower.map((w, i) => !idx.vocab.has(w) && (
-    (i > 0 && /^[A-Z]/.test(raw[i]))
-    || (i > 0 && lower[i - 1] === 'name')
+  // After "my name is" / "I am" a word is a name and is spelled; elsewhere a
+  // capitalised word is a name unless it is a sign ("I like Lahore" signs LAHORE).
+  const isName = lower.map((w, i) => (
+    (i > 0 && lower[i - 1] === 'name')
     || (i > 1 && lower[i - 1] === 'is' && lower[i - 2] === 'name')
-    || (i > 1 && lower[i - 1] === 'am' && lower[i - 2] === 'i')));
+    || (i > 1 && lower[i - 1] === 'am' && lower[i - 2] === 'i' && !idx.word.has(w))
+  ) || (i > 0 && /^[A-Z]/.test(raw[i]) && !idx.vocab.has(w)));
   const fixed = lower.map((w, i) => (isName[i] ? w : spellFix(w, idx)));
   fixed.forEach((w, i) => { if (w !== lower[i]) out.corrections.push({ from: raw[i], to: w }); });
   const lemmas = fixed.map((w) => lemma(w, idx));

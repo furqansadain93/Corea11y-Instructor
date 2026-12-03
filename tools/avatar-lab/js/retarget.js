@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import { findAvatarSpots, rigPoint, FACE_SPOTS, HAND_POINTS } from './anchors.js';
 
 export const POSE = {
+  leftEar: 7, rightEar: 8,
   nose: 0,
   leftEye: 2, rightEye: 5,
   leftIndex: 19, rightIndex: 20,
@@ -109,6 +110,8 @@ export class Retargeter {
   resetTracking() {
     this.signerArm = { left: null, right: null };
     this.signerEyeDist = null;
+    this.signerShoulders = null;
+    this.signerEarDist = null;
     // How present each arm and hand is (1 = tracked, 0 = gone): when a hand
     // leaves the camera, the avatar relaxes it instead of freezing it.
     this.presence = { left: { arm: 1, hand: 1 }, right: { arm: 1, hand: 1 } };
@@ -138,6 +141,7 @@ export class Retargeter {
     const lua = this.rigPos(n.leftUpperArm);
     const rua = this.rigPos(n.rightUpperArm);
     this.restLeft = lua.clone().sub(rua).normalize();
+    this.avatarShoulders = lua.distanceTo(rua);
     // +1 when the avatar's left side is +x in rig space (VRM 1.0), -1 for VRM 0.x.
     this.s = this.restLeft.x >= 0 ? 1 : -1;
     this.restUp = new THREE.Vector3(0, 1, 0);
@@ -283,6 +287,10 @@ export class Retargeter {
    */
   apply(frame, opts = {}) {
     const torsoAmount = opts.torso ?? 1;
+    // 'arms' (default): scale the signer's hand positions by arm length.
+    // 'shoulders': by shoulder width, for videos cropped at the waist where
+    // the elbows are out of the picture and arm length can't be measured.
+    this._scaleBy = opts.scaleBy || 'arms';
     const n = this.nodes;
     if (!this.relaxed) this._captureRelaxed();
     const dt = frame.t !== undefined && this.lastT !== null ? Math.min(0.5, Math.max(0, frame.t - this.lastT)) : 1 / 30;
@@ -394,7 +402,9 @@ export class Retargeter {
       const pr = this.presence[side];
       const pose = frame.pose;
       const vis = (i) => (pose ? pose[i].visibility ?? 1 : 0);
-      const armSeen = !!pose && Math.min(vis(POSE[`${side}Elbow`]), vis(POSE[`${side}Wrist`])) > 0.5;
+      // The wrist must be seen; the elbow may be just out of the picture
+      // (signer videos are often cropped at the waist) and is then solved by IK.
+      const armSeen = !!pose && vis(POSE[`${side}Wrist`]) > 0.5 && vis(POSE[`${side}Elbow`]) > 0.25;
       const handSeen = !!(frame.hands && frame.hands[side]);
       const rate = dt / 0.35; // about a third of a second to relax or come back
       pr.arm = armSeen ? Math.min(1, pr.arm + rate) : Math.max(0, pr.arm - rate);
@@ -618,21 +628,44 @@ export class Retargeter {
     if (vis(POSE[`${side}Index`]) < 0.3) return null;
 
     const ema = (prev, v, k) => (prev === null ? v : prev + (v - prev) * k);
-    const armLen = E_s.distanceTo(S_s) + W_s.distanceTo(E_s);
-    if (armLen < 1e-6) return null;
-    this.signerArm[side] = ema(this.signerArm[side], armLen, 0.05);
+    let scale;
+    if (this._scaleBy === 'shoulders') {
+      const sw = P[POSE.leftShoulder].distanceTo(P[POSE.rightShoulder]);
+      if (sw < 1e-6) return null;
+      this.signerShoulders = ema(this.signerShoulders ?? null, sw, 0.05);
+      scale = this.avatarShoulders / this.signerShoulders;
+    } else {
+      const armLen = E_s.distanceTo(S_s) + W_s.distanceTo(E_s);
+      if (armLen < 1e-6) return null;
+      this.signerArm[side] = ema(this.signerArm[side], armLen, 0.05);
+      scale = (r.upperLen + r.foreLen) / this.signerArm[side];
+    }
     const S_a = this.rigPos(n[`${side}UpperArm`]);
-    const target = S_a.clone().addScaledVector(K_s.clone().sub(S_s), (r.upperLen + r.foreLen) / this.signerArm[side]);
+    const target = S_a.clone().addScaledVector(K_s.clone().sub(S_s), scale);
 
     if (vis(POSE.leftEye) > 0.5 && vis(POSE.rightEye) > 0.5) {
       const eyes = P[POSE.leftEye].clone().add(P[POSE.rightEye]).multiplyScalar(0.5);
       const ed = P[POSE.leftEye].distanceTo(P[POSE.rightEye]);
       if (ed > 1e-6) {
         this.signerEyeDist = ema(this.signerEyeDist, ed, 0.05);
-        const dist = K_s.distanceTo(eyes) / this.signerEyeDist;
-        const w = 1 - smoothstep(2.5, 5, dist);
+        // Face size: ear to ear when both ears are seen (cartoon eyes are set
+        // unusually close or far apart, so eye distance can mislead).
+        let faceScale = this.avatarEyeDist / this.signerEyeDist;
+        let near = 2.5 * this.signerEyeDist;
+        let far = 5 * this.signerEyeDist;
+        const earsSeen = pose[POSE.leftEar] && pose[POSE.rightEar] && vis(POSE.leftEar) > 0.5 && vis(POSE.rightEar) > 0.5;
+        if (earsSeen && this.touch?.faceWidth > 0) {
+          const ew = P[POSE.leftEar].distanceTo(P[POSE.rightEar]);
+          if (ew > 1e-6) {
+            this.signerEarDist = ema(this.signerEarDist ?? null, ew, 0.05);
+            faceScale = this.touch.faceWidth / this.signerEarDist;
+            near = 0.9 * this.signerEarDist; // mouth, nose, cheeks, chin, forehead
+            far = 1.8 * this.signerEarDist; // fades out by the upper chest
+          }
+        }
+        const w = 1 - smoothstep(near, far, K_s.distanceTo(eyes));
         if (w > 0) {
-          const faceT = this.avatarEyes().mid.addScaledVector(K_s.clone().sub(eyes), this.avatarEyeDist / this.signerEyeDist);
+          const faceT = this.avatarEyes().mid.addScaledVector(K_s.clone().sub(eyes), faceScale);
           target.lerp(faceT, w);
         }
       }
