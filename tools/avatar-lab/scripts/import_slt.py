@@ -91,7 +91,7 @@ URDU = re.compile(r'[؀-ۿ]')
 
 # Chosen by us where the dataset has several signs for one English word and
 # either is right (to be checked by the Deaf tester).
-DEFAULTS = {'you': 'aap'}
+DEFAULTS = {'you': 'aap', 'watch': 'dekhein', 'see': 'dekhein'}
 
 # Romanised Urdu kinship words, so these signs merge with our family entries
 # (khala and phuppi are different signs; "aunt" alone is asked, never guessed).

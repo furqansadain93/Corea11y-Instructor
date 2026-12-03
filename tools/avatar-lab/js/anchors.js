@@ -30,6 +30,37 @@ export const HAND_POINTS = {
   palm: [0, 5, 9, 13, 17],
 };
 
+// Ray tests against a skinned mesh re-skin every triangle for every ray, which
+// takes minutes for a VRoid avatar. Bake each skinned mesh's current shape once
+// into a plain mesh and test against that (same result, much faster).
+function staticCopy(rt, o) {
+  if (!o.isSkinnedMesh || !o.getVertexPosition) return o;
+  if (!rt._baked) rt._baked = new Map();
+  if (rt._baked.has(o)) return rt._baked.get(o);
+  const g = o.geometry;
+  const pos = g.attributes.position;
+  const arr = new Float32Array(pos.count * 3);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    o.getVertexPosition(i, v);
+    arr[i * 3] = v.x; arr[i * 3 + 1] = v.y; arr[i * 3 + 2] = v.z;
+  }
+  const g2 = new THREE.BufferGeometry();
+  g2.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  if (g.index) g2.setIndex(g.index);
+  for (const grp of g.groups) g2.addGroup(grp.start, grp.count, grp.materialIndex);
+  g2.computeBoundingSphere();
+  g2.computeBoundingBox();
+  const m = new THREE.Mesh(g2, o.material);
+  m.name = o.name;
+  m.matrixAutoUpdate = false;
+  m.matrixWorld.copy(o.matrixWorld);
+  m.matrix.copy(o.matrixWorld);
+  m.userData.source = o;
+  rt._baked.set(o, m);
+  return m;
+}
+
 const isHair = (o) => /hair/i.test(o.name || '') || [].concat(o.material || []).some((m) => /hair/i.test(m?.name || ''));
 
 // Find the avatar's touch spots in rest pose. Each spot is stored relative to
@@ -42,7 +73,7 @@ export function findAvatarSpots(rt) {
   vrm.scene.traverse((o) => {
     if (o.isMesh && o.visible) {
       if (o.isSkinnedMesh) o.skeleton.update();
-      meshes.push(o);
+      meshes.push(staticCopy(rt, o));
     }
   });
   const ray = new THREE.Raycaster();
@@ -169,7 +200,7 @@ export function findTorsoFront(rt) {
   vrm.scene.traverse((o) => {
     if (o.isMesh && o.visible && !isHair(o)) {
       if (o.isSkinnedMesh) o.skeleton.update();
-      meshes.push(o);
+      meshes.push(staticCopy(rt, o));
     }
   });
   const ray = new THREE.Raycaster();
@@ -245,7 +276,7 @@ export function findHeadShape(rt) {
   vrm.scene.traverse((o) => {
     if (o.isMesh && o.visible && !isHair(o)) {
       if (o.isSkinnedMesh) o.skeleton.update();
-      meshes.push(o);
+      meshes.push(staticCopy(rt, o));
     }
   });
   const up = rt.restUp;

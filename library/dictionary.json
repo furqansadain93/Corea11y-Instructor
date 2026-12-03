@@ -8,7 +8,11 @@
   "negationSign": "NO",
   "negationLast": true,
   "confirmedByDeafTester": false,
-  "note": "Placeholder word-order rules. Confirm or correct with the Deaf tester before publishing anything."
+  "note": "Placeholder word-order rules. Confirm or correct with the Deaf tester before publishing anything.",
+  "questionSign": "QUESTION-MARK",
+  "questionSignFor": [
+   "yes-no-question"
+  ]
  },
  "fingerspellingPlaceholder": false,
  "fingerspelling": {
@@ -5647,7 +5651,9 @@
    "id": "SEE",
    "words": [
     "see",
-    "look"
+    "look",
+    "watch",
+    "watching"
    ],
    "file": "signs/slt/SEE.motion.json",
    "reviewed": false,
@@ -14795,6 +14801,20 @@
     "ظہر"
    ],
    "imported": true
+  },
+  {
+   "id": "QUESTION-MARK",
+   "words": [],
+   "file": null,
+   "placeholder": {
+    "at": "front",
+    "shape": "point",
+    "move": "qmark",
+    "hands": "right",
+    "duration": 1.1
+   },
+   "reviewed": false,
+   "note": "PSL question sign: the index finger draws a question mark in the air, at the end of a question (Frank checked PSL videos, 2026-12-03). Placeholder until recorded: record it, save the motion as signs/QUESTION-MARK.motion.json and the video as signs/QUESTION-MARK.mp4, then set 'file' and 'video'."
   }
  ],
  "phrases": [
@@ -14894,14 +14914,6 @@
   "nephew": [
    "BROTHER-S-SON",
    "SISTER-S-SON"
-  ],
-  "watch": [
-   "SEE",
-   "SEEN",
-   "SEE-DEKHO",
-   "SEE-DEKHUN",
-   "SEE-DEKHY",
-   "SEEN-DIKHA"
   ],
   "saw": [
    "SEEN",

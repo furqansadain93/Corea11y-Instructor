@@ -201,6 +201,14 @@ export function translate(input, idx) {
     signs = [...signs.filter((t) => !t.negation), ...neg];
   }
   out.signs = signs.map((t) => t.id);
+  // PSL signers end a question with the question sign (drawing "?" in the air),
+  // as well as the question face. Which questions get it is set in the
+  // dictionary's grammar (checked with PSL videos: yes/no questions).
+  const qFor = g.questionSignFor || [];
+  if (out.face && g.questionSign && qFor.includes(out.face) && idx.ids.has(g.questionSign) && out.signs[out.signs.length - 1] !== g.questionSign) {
+    out.signs.push(g.questionSign);
+    out.tokens.push({ text: '?', kind: 'sign', id: g.questionSign });
+  }
   finish(out, idx);
   return out;
 }
@@ -236,7 +244,7 @@ function finish(out, idx) {
 
 // What the avatar will sign, written out from the signs themselves (not AI).
 export function willSign(result) {
-  const parts = result.signs.map((s) => (s.startsWith('FS:') ? `${[...s.slice(3)].join('-')} (spelled)` : s));
+  const parts = result.signs.map((s) => (s.startsWith('FS:') ? `${[...s.slice(3)].join('-')} (spelled)` : s === 'QUESTION-MARK' ? '? (question sign)' : s));
   const face = result.face === 'wh-question' ? ' (question face: "where/what…?")' : result.face === 'yes-no-question' ? ' (question face: yes/no)' : '';
   return parts.join(' · ') + face;
 }

@@ -679,7 +679,7 @@ async function clipsFor(signs) {
     if (s.startsWith('FS:')) {
       for (const c of s.slice(3)) clips.push({ id: `letter:${c}`, label: `${c} (spelling ${s.slice(3)})`, letter: true, data: await clipFor(`letter:${c}`) });
     } else {
-      clips.push({ id: s, label: s, data: await clipFor(s) });
+      clips.push({ id: s, label: s === 'QUESTION-MARK' ? '?' : s, data: await clipFor(s) });
     }
   }
   return clips;
@@ -803,12 +803,16 @@ const DATASET_VIDEOS = new URL('../../../datasets/pk-hfad-1-videos/', import.met
 let realSeg = null;
 let videoCard = null;
 
-function videoLabelFor(id) {
+// Video of a sign: our own recording (entry.video, under library/) or the
+// dataset's dictionary video.
+function videoUrlFor(id) {
   const d = dictIndex?.dict;
   if (!d) return null;
-  if (id.startsWith('letter:')) return d.fingerspelling?.[id.slice(7)]?.sltLabel || null;
-  const e = [...(d.signs || []), ...(d.phrases || [])].find((x) => x.id === id);
-  return e?.sltLabel || null;
+  const e = id.startsWith('letter:') ? d.fingerspelling?.[id.slice(7)]
+    : [...(d.signs || []), ...(d.phrases || [])].find((x) => x.id === id);
+  if (e?.video) return new URL(e.video, LIBRARY_URL).href;
+  if (e?.sltLabel) return new URL(`pk-hfad-1_${e.sltLabel}.mp4`, DATASET_VIDEOS).href;
+  return null;
 }
 
 function showVideoCard(text) {
@@ -831,39 +835,69 @@ function applyShowMode() {
 }
 document.getElementById('selShow').addEventListener('change', applyShowMode);
 
+// Two stacked players: the next sign's clip loads in the hidden one and fades
+// in over the previous one, so cuts between words are soft.
+const realPlayers = [];
+let realFront = 0;
+function realPlayer(i) {
+  if (!realPlayers.length) {
+    for (let k = 0; k < 2; k++) {
+      const v = document.createElement('video');
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.className = 'realVideo';
+      el.video.parentElement.appendChild(v);
+      realPlayers.push(v);
+    }
+  }
+  return realPlayers[i];
+}
+function hideRealPlayers() {
+  for (const v of realPlayers) { v.pause(); v.style.opacity = 0; }
+}
+
 function updateRealVideo(t) {
   const active = motion?.segments && document.getElementById('selShow').value !== 'avatar' && !webcamStream;
-  if (!active) { if (realSeg) { realSeg = null; showVideoCard(''); } return; }
+  if (!active) { if (realSeg) { realSeg = null; showVideoCard(''); hideRealPlayers(); } return; }
   const seg = segmentAt(motion.segments, t);
+  const front = realPlayers[realFront];
   if (!seg) {
-    if (realSeg) { el.video.pause(); realSeg = null; }
+    if (front && !front.paused) front.pause();
     return;
   }
   if (realSeg === seg) {
-    if (mode !== 'playing' && !el.video.paused) el.video.pause();
-    if (t > seg.t1 && !el.video.paused) el.video.pause();
+    if (front && mode !== 'playing' && !front.paused) front.pause();
+    if (front && mode === 'playing' && front.paused && t < seg.t1 && front.currentTime < (seg.src?.t1 ?? 1e9)) front.play().catch(() => {});
     return;
   }
   realSeg = seg;
-  const label = videoLabelFor(seg.id);
-  if (!label) {
-    el.video.pause();
-    el.video.removeAttribute('src');
+  const url = videoUrlFor(seg.id);
+  if (!url) {
+    hideRealPlayers();
     showVideoCard(`${seg.label}: no recording yet (placeholder)`);
     return;
   }
   showVideoCard('');
   el.videoEmpty.hidden = true;
-  const url = new URL(`pk-hfad-1_${label}.mp4`, DATASET_VIDEOS).href;
+  const next = realPlayer(1 - realFront);
+  const prev = realPlayer(realFront);
+  realFront = 1 - realFront;
   const start = () => {
-    el.video.currentTime = seg.src?.t0 || 0;
-    el.video.playbackRate = seg.src?.speed || 1;
-    if (mode === 'playing') el.video.play().catch(() => {});
+    next.currentTime = seg.src?.t0 || 0;
+    next.playbackRate = seg.src?.speed || 1;
+    const show = () => {
+      next.style.opacity = 1;
+      prev.style.opacity = 0;
+      setTimeout(() => { if (next.style.opacity === '1') prev.pause(); }, 250);
+    };
+    next.addEventListener('seeked', show, { once: true });
+    if (mode === 'playing') next.play().catch(() => {});
   };
-  if (el.video.src !== url) {
-    el.video.src = url;
-    el.video.onerror = () => showVideoCard(`${seg.label}: video not found. Unzip pk-hfad-1.videos-mp4.zip into datasets/pk-hfad-1-videos/`);
-    el.video.addEventListener('loadedmetadata', start, { once: true });
+  next.onerror = () => showVideoCard(`${seg.label}: video not found. Unzip pk-hfad-1.videos-mp4.zip into datasets/pk-hfad-1-videos/`);
+  if (next.src !== url) {
+    next.src = url;
+    next.addEventListener('loadedmetadata', start, { once: true });
   } else {
     start();
   }

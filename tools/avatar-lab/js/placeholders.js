@@ -119,6 +119,19 @@ export function makePlaceholder(rt, id, recipe) {
         case 'out': off.addScaledVector(fwd, 0.2 * L * u); break;
         case 'in': off.addScaledVector(fwd, 0.2 * L * (1 - u)); break;
         case 'side': off.addScaledVector(lat, 0.08 * L * Math.sin(3 * Math.PI * u)); break;
+        case 'qmark': {
+          // Draw "?" facing the viewer: hook (arc over the top and down), then a dot.
+          const r = 0.07 * L;
+          if (u < 0.7) {
+            const a = Math.PI * (1 - (u / 0.7) * 1.5); // 180 deg -> -90 deg
+            off.addScaledVector(lat, -r * Math.cos(a)).addScaledVector(up, r * Math.sin(a) + r);
+          } else if (u < 0.8) {
+            off.addScaledVector(up, r * (1 - (u - 0.7) / 0.1)); // down the stem
+          } else {
+            off.addScaledVector(up, -0.035 * L).addScaledVector(fwd, 0.03 * L * Math.sin(Math.PI * (u - 0.8) / 0.2)); // the dot
+          }
+          break;
+        }
         case 'circle': off.addScaledVector(lat, 0.06 * L * Math.sin(2 * Math.PI * u)).addScaledVector(up, 0.06 * L * (Math.cos(2 * Math.PI * u) - 1)); break;
         default: break;
       }

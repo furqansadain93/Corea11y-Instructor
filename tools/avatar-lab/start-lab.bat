@@ -8,8 +8,8 @@ echo Serving %CD% on http://localhost:%PORT%/tools/avatar-lab/
 echo Close this window to stop the lab.
 echo.
 start "" cmd /c "timeout /t 2 >nul & start http://localhost:%PORT%/tools/avatar-lab/"
-where py >nul 2>nul && (py -m http.server %PORT% & goto :eof)
-where python >nul 2>nul && (python -m http.server %PORT% & goto :eof)
+where py >nul 2>nul && (py tools\avatar-lab\serve.py %PORT% & goto :eof)
+where python >nul 2>nul && (python tools\avatar-lab\serve.py %PORT% & goto :eof)
 where npx >nul 2>nul && (npx --yes http-server -p %PORT% -c-1 & goto :eof)
 echo.
 echo Could not find Python or Node.js. Install one of them (see README.md), then run this again.

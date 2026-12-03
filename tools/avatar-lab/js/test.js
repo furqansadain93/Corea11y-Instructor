@@ -823,7 +823,7 @@ const T2S_CASES = [
   ['My name is Ali', 'MY NAME FS:ALI', {}],
   ['I like play ground', 'I LIKE PLAYGROUND', {}],
   ['I went to school', 'I GO SCHOOL', {}],
-  ['Do you like school?', 'YOU LIKE SCHOOL', { face: 'yes-no-question' }],
+  ['Do you like school?', 'YOU LIKE SCHOOL QUESTION-MARK', { face: 'yes-no-question' }],
   ["Sorry, I don't understand", 'SORRY-NOT-UNDERSTAND', {}],
 ];
 
@@ -847,6 +847,12 @@ function textToSignChecks(idx) {
   const long = translate('x'.repeat(MAX_CHARS + 1), idx);
   const exact = translate(`I like school${' '.repeat(0)}`.padEnd(MAX_CHARS, '.'), idx);
   check(`Sentence to sign: ${MAX_CHARS}-character limit`, !long.ok && /Too long/.test(long.message) && exact.ok, long.message);
+  const qd = JSON.parse(JSON.stringify(idx.dict));
+  const yn = translate('Do you like tea?', idx);
+  const wh = translate('What is your name?', idx);
+  check('Sentence to sign: yes/no questions end with the PSL question sign; where/what questions as set in the grammar',
+    yn.ok && yn.signs[yn.signs.length - 1] === qd.grammar.questionSign && (qd.grammar.questionSignFor || []).includes('wh-question') === (wh.signs[wh.signs.length - 1] === qd.grammar.questionSign),
+    `${yn.signs.join(' ')} | ${wh.signs.join(' ')}`);
   const aunt = translate('I like my aunt', idx);
   check('Sentence to sign: a word with two PSL signs is never guessed (aunt = khala or phuppi)', !aunt.ok && aunt.ambiguous[0]?.options.length >= 2, aunt.message);
   const sun = translate('I like the vox', idx);

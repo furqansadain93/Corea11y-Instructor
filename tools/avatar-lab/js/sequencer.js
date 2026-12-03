@@ -8,12 +8,12 @@ const FPS = 30;
 export const TIMING = {
   startHold: 0.35, // rest before the first sign
   intoFirst: 0.4, // rest -> first sign
-  between: 0.15, // sign -> sign
+  between: 0.22, // sign -> sign
   betweenLetters: 0.08, // letter -> letter inside a spelled word
   outOfLast: 0.45, // last sign -> rest
   endHold: 0.3,
   questionHold: 0.4, // a question holds its last sign
-  maxTurn: 400, // degrees per second
+  maxTurn: 320, // degrees per second
   datasetSpeed: 1.3,
   joinSigns: true, // dictionary recordings: drop the raise-from-rest and the final hold inside sentences // dictionary videos are signed slowly and clearly; play a little faster in sentences
 };
@@ -51,7 +51,7 @@ export function trimIdle(data, relaxed) {
 // the end of the last real movement (plus a short settle).
 const ARM_BONES = ['rightUpperArm', 'rightLowerArm', 'leftUpperArm', 'leftLowerArm'];
 
-export function activeWindow(data, relaxed, { raised = 0.6, still = 60, settle = 0.12 } = {}) {
+export function activeWindow(data, relaxed, { raised = 0.3, lead = 0.12, still = 60, settle = 0.15 } = {}) {
   const fr = data.frames;
   const n = fr.length;
   if (n < 6) return [0, n - 1];
@@ -81,6 +81,7 @@ export function activeWindow(data, relaxed, { raised = 0.6, still = 60, settle =
   let last = n - 1;
   while (last > i0 && smooth[last] < still) last--;
   const fps = (n - 1) / Math.max(1e-3, fr[n - 1].t - fr[0].t);
+  i0 = Math.max(0, i0 - Math.round(lead * fps)); // keep the start of the movement
   let i1 = Math.min(n - 1, last + Math.round(settle * fps));
   if (i1 - i0 < 4) { i0 = Math.max(0, i0 - 2); i1 = Math.min(n - 1, i1 + 2); }
   return [Math.max(0, i0), i1];
@@ -134,6 +135,21 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
   t -= 1 / FPS;
   let prevQ = restQ;
   let prevE = {};
+  // Pose of a clip at a time inside it (between recorded frames).
+  const poseAt = (clip, fr, time) => {
+    let i = 0;
+    while (i < fr.length - 2 && fr[i + 1].t <= time) i++;
+    const a = fr[i];
+    const b = fr[Math.min(i + 1, fr.length - 1)];
+    const k = b.t > a.t ? Math.min(1, Math.max(0, (time - a.t) / (b.t - a.t))) : 0;
+    const qa = toFull(clip, a);
+    const qb = toFull(clip, b);
+    const q = qa.map((x, j) => _a.fromArray(x).slerp(_b.fromArray(qb[j]), k).toArray());
+    const e = {};
+    for (const key of new Set([...Object.keys(a.e || {}), ...Object.keys(b.e || {})])) e[key] = (a.e?.[key] ?? 0) * (1 - k) + (b.e?.[key] ?? 0) * k;
+    return { q, e };
+  };
+
   clips.forEach((clip, ci) => {
     const dataset = !!clip.data.source?.dataset;
     let fr;
@@ -143,24 +159,47 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
     } else {
       fr = trimIdle(clip.data, relaxed);
     }
-    const firstQ = toFull(clip, fr[0]);
-    const gap = ci === 0 ? timing.intoFirst : clip.letter && clips[ci - 1].letter ? timing.betweenLetters : timing.between;
-    blend(prevQ, firstQ, prevE, fr[0].e || {}, gap);
-    const t0 = t;
-    const base = fr[0].t;
     const speed = dataset ? timing.datasetSpeed : 1;
-    fr.forEach((f, k) => {
-      if (k > 0) t = t0 + (f.t - base) / speed;
-      push(toFull(clip, f), f.e, f.g);
-    });
+    const base = fr[0].t;
+    const end = fr[fr.length - 1].t;
+    const minGap = ci === 0 ? timing.intoFirst : clip.letter && clips[ci - 1].letter ? timing.betweenLetters : timing.between;
+    // Transition length from how far the hands must turn.
+    const firstQ = toFull(clip, fr[0]);
+    let turn = 0;
+    prevQ.forEach((x, j) => { turn = Math.max(turn, _a.fromArray(x).angleTo(_b.fromArray(firstQ[j])) * 180 / Math.PI); });
+    const D = Math.min(0.6, Math.max(minGap, turn / timing.maxTurn));
+    // The next sign already starts moving during the transition (signers
+    // don't stop between signs): blend from the previous pose into the next
+    // sign as it plays, so there is no pause-then-go.
+    const t0 = t + 1 / FPS;
+    const steps = Math.max(1, Math.round(D * FPS));
+    for (let st = 1; st <= steps; st++) {
+      t += 1 / FPS;
+      const local = Math.min(end, base + (t - t0) * speed);
+      const k = ease(st / steps);
+      const nx = poseAt(clip, fr, local);
+      const q = prevQ.map((x, j) => _a.fromArray(x).slerp(_b.fromArray(nx.q[j]), k).toArray());
+      const e = {};
+      for (const key of new Set([...Object.keys(prevE), ...Object.keys(nx.e)])) e[key] = (prevE[key] ?? 0) * (1 - k) + (nx.e[key] ?? 0) * k;
+      push(q, e);
+    }
+    // Rest of the sign, at the clip's own pace.
+    let local = Math.min(end, base + (t - t0) * speed);
+    while (local < end - 1e-6) {
+      t += 1 / FPS;
+      local = Math.min(end, base + (t - t0) * speed);
+      const nx = poseAt(clip, fr, local);
+      push(nx.q, nx.e);
+    }
     // src: which part of the source recording this is (for the real-video view).
     segments.push({ id: clip.id, label: clip.label || clip.id, t0: Math.round(t0 * 1000) / 1000, t1: Math.round(t * 1000) / 1000,
-      src: { t0: base, t1: fr[fr.length - 1].t, speed } });
-    prevQ = toFull(clip, fr[fr.length - 1]);
-    prevE = fr[fr.length - 1].e || {};
+      src: { t0: base, t1: end, speed } });
+    const last = poseAt(clip, fr, end);
+    prevQ = last.q;
+    prevE = last.e;
     // A question holds its last sign, waiting for the answer.
     if (question && ci === clips.length - 1) {
-      for (let s = 0; s < Math.round(timing.questionHold * FPS); s++) { t += 1 / FPS; push(prevQ, prevE); }
+      for (let st = 0; st < Math.round(timing.questionHold * FPS); st++) { t += 1 / FPS; push(prevQ, prevE); }
       segments[segments.length - 1].t1 = Math.round(t * 1000) / 1000;
     }
   });
@@ -170,7 +209,7 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
 
   // Sentence face and head: fade in during the first transition, out during the last.
   if ((face || question?.headDeg) && segments.length) {
-    const on = segments[0].t0 - timing.intoFirst * 0.5;
+    const on = segments[0].t0 + 0.15; // segments now start with their transition
     const off = segments[segments.length - 1].t1 + timing.outOfLast * 0.5;
     const jn = bones.indexOf('neck');
     const jh = bones.indexOf('head');
