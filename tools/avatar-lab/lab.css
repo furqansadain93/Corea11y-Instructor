@@ -62,3 +62,10 @@ figure { position: relative; }
 .signCaption .ph { color: #ffd27a; font-size: 0.8rem; margin-left: 0.5rem; }
 /* Keep the avatar in view while using the controls (wide screens) */
 @media (min-width: 901px) { .views { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; } }
+
+/* Sentence to sign: show real videos, Dayya, or both */
+main.show-avatar #videoFigure { display: none; }
+main.show-video #avatar, main.show-video #avatar + .signCaption { visibility: hidden; }
+.videoCard { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  background: #1d2733; color: #fff; font-size: 1.3rem; padding: 1rem; }
+.videoCard[hidden] { display: none; }

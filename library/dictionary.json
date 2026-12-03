@@ -16,157 +16,183 @@
    "file": "signs/slt/LETTER-A-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-A-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-A-SINGLE.motion.json",
+   "sltLabel": "a(double-handed-letter)"
   },
   "B": {
    "file": "signs/slt/LETTER-B-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-B-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-B-SINGLE.motion.json",
+   "sltLabel": "b(double-handed-letter)"
   },
   "C": {
    "file": "signs/slt/LETTER-C-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-C-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-C-SINGLE.motion.json",
+   "sltLabel": "c(double-handed-letter)"
   },
   "D": {
    "file": "signs/slt/LETTER-D-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-D-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-D-SINGLE.motion.json",
+   "sltLabel": "d(double-handed-letter)"
   },
   "E": {
    "file": "signs/slt/LETTER-E-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-E-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-E-SINGLE.motion.json",
+   "sltLabel": "e(double-handed-letter)"
   },
   "F": {
    "file": "signs/slt/LETTER-F-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-F-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-F-SINGLE.motion.json",
+   "sltLabel": "f(double-handed-letter)"
   },
   "G": {
    "file": "signs/slt/LETTER-G-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-G-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-G-SINGLE.motion.json",
+   "sltLabel": "g(double-handed-letter)"
   },
   "H": {
    "file": "signs/slt/LETTER-H-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-H-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-H-SINGLE.motion.json",
+   "sltLabel": "h(double-handed-letter)"
   },
   "I": {
    "file": "signs/slt/LETTER-I-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-I-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-I-SINGLE.motion.json",
+   "sltLabel": "i(double-handed-letter)"
   },
   "J": {
    "file": "signs/slt/LETTER-J-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-J-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-J-SINGLE.motion.json",
+   "sltLabel": "j(double-handed-letter)"
   },
   "K": {
    "file": "signs/slt/LETTER-K-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-K-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-K-SINGLE.motion.json",
+   "sltLabel": "k(double-handed-letter)"
   },
   "L": {
    "file": "signs/slt/LETTER-L-SINGLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-L-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-L-SINGLE.motion.json",
+   "sltLabel": "l(single-handed-letter)"
   },
   "M": {
    "file": "signs/slt/LETTER-M-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-M-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-M-SINGLE.motion.json",
+   "sltLabel": "m(double-handed-letter)"
   },
   "N": {
    "file": "signs/slt/LETTER-N-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-N-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-N-SINGLE.motion.json",
+   "sltLabel": "n(double-handed-letter)"
   },
   "O": {
    "file": "signs/slt/LETTER-O-SINGLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-O-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-O-SINGLE.motion.json",
+   "sltLabel": "o(single-handed-letter)"
   },
   "P": {
    "file": "signs/slt/LETTER-P-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-P-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-P-SINGLE.motion.json",
+   "sltLabel": "p(double-handed-letter)"
   },
   "Q": {
    "file": "signs/slt/LETTER-Q-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-Q-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-Q-SINGLE.motion.json",
+   "sltLabel": "q(double-handed-letter)"
   },
   "R": {
    "file": "signs/slt/LETTER-R-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-R-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-R-SINGLE.motion.json",
+   "sltLabel": "r(double-handed-letter)"
   },
   "S": {
    "file": "signs/slt/LETTER-S-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-S-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-S-SINGLE.motion.json",
+   "sltLabel": "s(double-handed-letter)"
   },
   "T": {
    "file": "signs/slt/LETTER-T-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-T-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-T-SINGLE.motion.json",
+   "sltLabel": "t(double-handed-letter)"
   },
   "U": {
    "file": "signs/slt/LETTER-U-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-U-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-U-SINGLE.motion.json",
+   "sltLabel": "u(double-handed-letter)"
   },
   "V": {
    "file": "signs/slt/LETTER-V-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-V-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-V-SINGLE.motion.json",
+   "sltLabel": "v(double-handed-letter)"
   },
   "W": {
    "file": "signs/slt/LETTER-W-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-W-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-W-SINGLE.motion.json",
+   "sltLabel": "w(double-handed-letter)"
   },
   "X": {
    "file": "signs/slt/LETTER-X-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-X-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-X-SINGLE.motion.json",
+   "sltLabel": "x(double-handed-letter)"
   },
   "Y": {
    "file": "signs/slt/LETTER-Y-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-Y-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-Y-SINGLE.motion.json",
+   "sltLabel": "y(double-handed-letter)"
   },
   "Z": {
    "file": "signs/slt/LETTER-Z-DOUBLE.motion.json",
    "reviewed": false,
    "source": "slt:pk-hfad-1",
-   "oneHanded": "signs/slt/LETTER-Z-SINGLE.motion.json"
+   "oneHanded": "signs/slt/LETTER-Z-SINGLE.motion.json",
+   "sltLabel": "z(double-handed-letter)"
   }
  },
  "signs": [

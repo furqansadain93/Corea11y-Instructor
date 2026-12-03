@@ -460,7 +460,7 @@ function drawTouches() {
 // ---------- Playback ----------
 
 function motionMatchesVideo() {
-  return motion && el.video.src && !webcamStream && motion.source?.name === videoName;
+  return motion && !motion.segments && el.video.src && !webcamStream && motion.source?.name === videoName;
 }
 
 function currentTime() {
@@ -795,6 +795,80 @@ function updateCaption() {
   });
 }
 
+
+// ---------- Real dictionary videos (comparison test) ----------
+// Plays the original dictionary video of each sign in step with Dayya, so a
+// Deaf viewer can judge the sentence flow without the avatar.
+const DATASET_VIDEOS = new URL('../../../datasets/pk-hfad-1-videos/', import.meta.url);
+let realSeg = null;
+let videoCard = null;
+
+function videoLabelFor(id) {
+  const d = dictIndex?.dict;
+  if (!d) return null;
+  if (id.startsWith('letter:')) return d.fingerspelling?.[id.slice(7)]?.sltLabel || null;
+  const e = [...(d.signs || []), ...(d.phrases || [])].find((x) => x.id === id);
+  return e?.sltLabel || null;
+}
+
+function showVideoCard(text) {
+  const wrap = el.video.parentElement;
+  if (!videoCard && !text) return;
+  if (!videoCard) {
+    videoCard = document.createElement('div');
+    videoCard.className = 'videoCard';
+    wrap.appendChild(videoCard);
+  }
+  videoCard.textContent = text;
+  videoCard.hidden = !text;
+}
+
+function applyShowMode() {
+  const v = document.getElementById('selShow').value;
+  const main = document.querySelector('main');
+  main.classList.toggle('show-avatar', v === 'avatar');
+  main.classList.toggle('show-video', v === 'video');
+}
+document.getElementById('selShow').addEventListener('change', applyShowMode);
+
+function updateRealVideo(t) {
+  const active = motion?.segments && document.getElementById('selShow').value !== 'avatar' && !webcamStream;
+  if (!active) { if (realSeg) { realSeg = null; showVideoCard(''); } return; }
+  const seg = segmentAt(motion.segments, t);
+  if (!seg) {
+    if (realSeg) { el.video.pause(); realSeg = null; }
+    return;
+  }
+  if (realSeg === seg) {
+    if (mode !== 'playing' && !el.video.paused) el.video.pause();
+    if (t > seg.t1 && !el.video.paused) el.video.pause();
+    return;
+  }
+  realSeg = seg;
+  const label = videoLabelFor(seg.id);
+  if (!label) {
+    el.video.pause();
+    el.video.removeAttribute('src');
+    showVideoCard(`${seg.label}: no recording yet (placeholder)`);
+    return;
+  }
+  showVideoCard('');
+  el.videoEmpty.hidden = true;
+  const url = new URL(`pk-hfad-1_${label}.mp4`, DATASET_VIDEOS).href;
+  const start = () => {
+    el.video.currentTime = seg.src?.t0 || 0;
+    el.video.playbackRate = seg.src?.speed || 1;
+    if (mode === 'playing') el.video.play().catch(() => {});
+  };
+  if (el.video.src !== url) {
+    el.video.src = url;
+    el.video.onerror = () => showVideoCard(`${seg.label}: video not found. Unzip pk-hfad-1.videos-mp4.zip into datasets/pk-hfad-1-videos/`);
+    el.video.addEventListener('loadedmetadata', start, { once: true });
+  } else {
+    start();
+  }
+}
+
 // ---------- Render loop ----------
 
 function loop() {
@@ -804,6 +878,7 @@ function loop() {
     if (t >= motion.duration && !motionMatchesVideo()) pause();
   }
   updateCaption();
+  if (motion?.segments) updateRealVideo(currentTime());
   if (mode === 'playing' && motionMatchesVideo() && el.video.ended) pause();
   stage.render();
   requestAnimationFrame(loop);

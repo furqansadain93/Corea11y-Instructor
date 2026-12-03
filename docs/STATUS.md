@@ -28,6 +28,7 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [x] Sentence to sign in the lab (rules only, placeholder signs, question marking)
 - [ ] Record the first real signs into `library/signs/`, in the order of `library/RECORDING-LIST.md` (alphabet, verbs, family vocabulary)
 - [x] 775 real PSL signs from sign-language-translator on Dayya (`library/signs/slt.bundle.json.gz`), English words merged into the dictionary
+- [ ] **Deaf viewer test** (decides avatar vs flow): same 10 sentences shown as real dictionary videos only, then Dayya only; note what they understood
 - [ ] Deaf tester reviews the imported signs on Dayya against the original videos
 - [ ] Face expressions for imported signs (from the person205/255 holistic landmark files)
 - [ ] Urdu / Roman Urdu input (word lists already imported)

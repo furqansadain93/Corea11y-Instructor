@@ -48,6 +48,14 @@
           <input id="txtSentence" type="text" maxlength="50" autocomplete="off" spellcheck="true" aria-describedby="txtCount t2sHint" placeholder="I like to go to the playground">
           <span id="txtCount" class="count" aria-live="off">0 / 50</span>
         </div>
+        <div class="grid">
+          <label for="selShow">Show</label>
+          <select id="selShow">
+            <option value="both" selected>Both: real dictionary videos + Dayya</option>
+            <option value="avatar">Dayya only</option>
+            <option value="video">Real dictionary videos only</option>
+          </select>
+        </div>
         <div class="row">
           <button id="btnTranslate" type="button">Check sentence</button>
           <button id="btnSignIt" type="button" disabled>Confirm and sign</button>
@@ -58,7 +66,7 @@
           <p><strong>Will sign:</strong> <span id="t2sWill"></span></p>
           <ul id="t2sNotes"></ul>
         </div>
-        <p id="t2sHint" class="hint">No AI: words are matched against <code>library/dictionary.json</code>. Signs not recorded yet are <strong>placeholder gestures (not real PSL)</strong>, for testing only. Never publish them.</p>
+        <p id="t2sHint" class="hint">For the comparison test, the real videos come from <code>datasets/pk-hfad-1-videos/</code> (unzip <code>pk-hfad-1.videos-mp4.zip</code> there). No AI: words are matched against <code>library/dictionary.json</code>. Signs not recorded yet are <strong>placeholder gestures (not real PSL)</strong>, for testing only. Never publish them.</p>
       </fieldset>
       <fieldset>
         <legend>1. Avatar</legend>

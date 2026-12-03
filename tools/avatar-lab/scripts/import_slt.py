@@ -260,7 +260,7 @@ def main(ds_dir, dict_path, raw_dir):
     # Fingerspelling: two-handed letters first (PSL's English alphabet), else one-handed.
     for L, v in letters.items():
         e = v.get('double') or v.get('single')
-        d['fingerspelling'][L] = {'file': e['file'], 'reviewed': False, 'source': SOURCE,
+        d['fingerspelling'][L] = {'file': e['file'], 'reviewed': False, 'source': SOURCE, 'sltLabel': e['sltLabel'],
                                   'oneHanded': v['single']['file'] if 'single' in v else None}
     d['fingerspellingPlaceholder'] = any(not x.get('file') for x in d['fingerspelling'].values())
     # Words we already ask about (curated, e.g. "sister in law" = bhabi/dewarani/jethani)

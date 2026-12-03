@@ -14,7 +14,8 @@ export const TIMING = {
   endHold: 0.3,
   questionHold: 0.4, // a question holds its last sign
   maxTurn: 400, // degrees per second
-  datasetSpeed: 1.3, // dictionary videos are signed slowly and clearly; play a little faster in sentences
+  datasetSpeed: 1.3,
+  joinSigns: true, // dictionary recordings: drop the raise-from-rest and the final hold inside sentences // dictionary videos are signed slowly and clearly; play a little faster in sentences
 };
 
 const _a = new THREE.Quaternion();
@@ -41,6 +42,48 @@ export function trimIdle(data, relaxed) {
   while (i0 < i1 && isIdle(fr[i0], data.bones, relaxed)) i0++;
   while (i1 > i0 && isIdle(fr[i1], data.bones, relaxed)) i1--;
   return fr.slice(Math.max(0, i0 - 1), Math.min(fr.length, i1 + 2));
+}
+
+// Sentence joining for dictionary recordings. A dictionary video starts from
+// rest, raises the hand, signs, then holds the last position. Inside a
+// sentence a signer goes straight from one sign to the next, so keep only the
+// part where the sign happens: from the moment the hand is mostly raised to
+// the end of the last real movement (plus a short settle).
+const ARM_BONES = ['rightUpperArm', 'rightLowerArm', 'leftUpperArm', 'leftLowerArm'];
+
+export function activeWindow(data, relaxed, { raised = 0.6, still = 60, settle = 0.12 } = {}) {
+  const fr = data.frames;
+  const n = fr.length;
+  if (n < 6) return [0, n - 1];
+  const idx = (names) => names.map((b) => data.bones.indexOf(b)).filter((j) => j >= 0);
+  const arms = idx(ARM_BONES);
+  const moving = idx([...ARM_BONES, 'rightHand', 'leftHand']);
+  // How far the arms are from rest in each frame (largest bone angle).
+  const away = fr.map((f) => Math.max(0, ...arms.map((j) => {
+    const name = data.bones[j];
+    return relaxed[name] ? _a.fromArray(f.q[j]).angleTo(relaxed[name]) : 0;
+  })));
+  const peak = Math.max(...away);
+  if (peak < 0.3) return [0, n - 1]; // a sign made near rest: keep it all
+  // Start looking after the arms are lowest in the first half (the rest pose).
+  let lo = 0;
+  for (let i = 1; i < n / 2; i++) if (away[i] < away[lo]) lo = i;
+  let i0 = away.findIndex((a, i) => i >= lo && a >= away[lo] + raised * (peak - away[lo]));
+  if (i0 < 0) i0 = 0;
+  // Speed of the fastest moving bone, degrees per second.
+  const speed = fr.map((f, i) => {
+    if (i === 0) return 0;
+    const dt = Math.max(1e-3, f.t - fr[i - 1].t);
+    return Math.max(...moving.map((j) => _a.fromArray(f.q[j]).angleTo(_b.fromArray(fr[i - 1].q[j])))) * (180 / Math.PI) / dt;
+  });
+  // Average over 3 frames so tracking jitter doesn't count as movement.
+  const smooth = speed.map((v, i) => (speed[Math.max(0, i - 1)] + v + speed[Math.min(n - 1, i + 1)]) / 3);
+  let last = n - 1;
+  while (last > i0 && smooth[last] < still) last--;
+  const fps = (n - 1) / Math.max(1e-3, fr[n - 1].t - fr[0].t);
+  let i1 = Math.min(n - 1, last + Math.round(settle * fps));
+  if (i1 - i0 < 4) { i0 = Math.max(0, i0 - 2); i1 = Math.min(n - 1, i1 + 2); }
+  return [Math.max(0, i0), i1];
 }
 
 /**
@@ -92,18 +135,27 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
   let prevQ = restQ;
   let prevE = {};
   clips.forEach((clip, ci) => {
-    const fr = trimIdle(clip.data, relaxed);
+    const dataset = !!clip.data.source?.dataset;
+    let fr;
+    if (dataset && timing.joinSigns) {
+      const [i0, i1] = activeWindow(clip.data, relaxed);
+      fr = clip.data.frames.slice(i0, i1 + 1);
+    } else {
+      fr = trimIdle(clip.data, relaxed);
+    }
     const firstQ = toFull(clip, fr[0]);
     const gap = ci === 0 ? timing.intoFirst : clip.letter && clips[ci - 1].letter ? timing.betweenLetters : timing.between;
     blend(prevQ, firstQ, prevE, fr[0].e || {}, gap);
     const t0 = t;
     const base = fr[0].t;
-    const speed = clip.data.source?.dataset ? timing.datasetSpeed : 1;
+    const speed = dataset ? timing.datasetSpeed : 1;
     fr.forEach((f, k) => {
       if (k > 0) t = t0 + (f.t - base) / speed;
       push(toFull(clip, f), f.e, f.g);
     });
-    segments.push({ id: clip.id, label: clip.label || clip.id, t0: Math.round(t0 * 1000) / 1000, t1: Math.round(t * 1000) / 1000 });
+    // src: which part of the source recording this is (for the real-video view).
+    segments.push({ id: clip.id, label: clip.label || clip.id, t0: Math.round(t0 * 1000) / 1000, t1: Math.round(t * 1000) / 1000,
+      src: { t0: base, t1: fr[fr.length - 1].t, speed } });
     prevQ = toFull(clip, fr[fr.length - 1]);
     prevE = fr[fr.length - 1].e || {};
     // A question holds its last sign, waiting for the answer.

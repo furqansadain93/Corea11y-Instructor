@@ -89,6 +89,8 @@ The sequencer (`js/sequencer.js`) joins the signs: rest → sign → sign → re
 
 When a placeholder sign has a PSL.org page, the lab links to it under the warnings, so the signer can see the real sign before recording it.
 
+**Comparison test (real videos vs Dayya).** In *Sentence to sign*, **Show** picks *Both*, *Dayya only* or *Real dictionary videos only*. The real-video view plays the original dictionary video of each sign, in step with Dayya, from `datasets/pk-hfad-1-videos/` (unzip `pk-hfad-1.videos-mp4.zip` there; not in git). Use it with a Deaf viewer: if they understand the real-video sentences but not Dayya, the avatar is the problem; if they don't understand even the real videos, joining dictionary signs is not enough for PSL.
+
 **Real signs.** 775 PSL dictionary signs are imported (see `library/README.md`): most everyday sentences with these words now sign with real PSL, and fingerspelling uses the real two-handed alphabet. Dictionary signs are played 1.3× faster in sentences. Known limits: no facial expressions yet (the dataset has none), face touches (e.g. nose) can land slightly low, and the first frames of a sign can lag a little.
 
 **Placeholder signs.** Until a sign is recorded, the dictionary entry has `"file": null` and a small `placeholder` recipe (place, handshape, movement); the lab makes a made-up gesture from it (`js/placeholders.js`). These are **not PSL**: the lab marks them in the warnings and the caption. Never publish a video that contains them.
