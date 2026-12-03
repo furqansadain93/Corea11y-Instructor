@@ -15,6 +15,11 @@ Template:
 
 ---
 
+## 2026-12-03 (PKT), 29th entry: Computer A (cloud session)
+**Did:** Facial expressions from the dataset. The "holistic" files (Frank extracted `datasets/person205/`, 788 files, 2.1 GB, not in git) are another person signing the same dictionary, filmed 1080×1920 at 30 fps, with body, hands, 478 face points and the 52 face shapes per frame. Hands are found far more often than in the HFAD files. New: `js/importer.js` reads holistic files (`holisticToRawSign`), imports the face (first frame = signer's neutral face; head turn/nod from the face; face shapes mapped to Dayya's expressions; eye gaze; zero-lag smoothing). `import.html` → `window.__import.startHolistic({folder:'person205', set:'p205'})` converts a whole folder in the browser and saves `library/signs/p205.bundle.json.gz` through `serve.py` (which now accepts saves into `library/signs/` only, from this computer only). Lab: **Dayya's signs from** person205 (body, hands, face; default, falls back to HFAD for signs not converted) or HFAD. `scripts/holistic_to_raw.py`: the same conversion in Python.
+**Checks:** 68/68 pass. Tested on 4 signs: expressions and head movement come through (strongest: smile, surprise; Dayya's basic face limits detail).
+**Next:** Frank restarts the lab; Claude runs the conversion of all 788 in his browser. Copy `Dayya-v0.2-face.vrm` (52 face shapes) from Computer B into `avatars/` for full face detail.
+
 ## 2026-12-03 (PKT), 28th entry: Computer A (cloud session)
 **Did:** Frank checked PSL videos: a question ends with the **question sign** (the index finger draws "?" in the air), as well as the question face. Engine: yes/no questions now end with QUESTION-MARK (`grammar.questionSign`, `grammar.questionSignFor: ["yes-no-question"]`; where/what questions: ask the Deaf tester). The dataset has no "?" sign, so QUESTION-MARK is a placeholder drawn by Dayya (new placeholder movement `qmark`); the real-video panel shows a card for it. Entries can now point to our own video (`"video": "signs/QUESTION-MARK.mp4"`) for the real-video panel. Also: "watch"/"look" map to SEE (they were wrongly asked as ambiguous).
 **Checks:** 68/68 pass (new: question sign check). Rendered the "?" on Dayya.

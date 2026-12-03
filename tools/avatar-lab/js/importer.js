@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { LandmarkSmoother, SMOOTHING_PRESETS } from './filters.js';
 import { MotionRecorder, decodeRaw } from './motion.js';
+import { mapBlendshapes, gazeFromBlendshapes } from './retarget.js';
 
 /**
  * rawSign: { id, label, fps, frames: [encodeRaw-style frames] }
@@ -91,6 +92,25 @@ export function cleanRecording(rs, { maxGap = 12, radius = 2 } = {}) {
     smoothSeries(rs, (r) => r.hands[side]?.world, (r, v) => { r.hands[side].world = v; }, radius);
     smoothSeries(rs, (r) => r.hands[side]?.img, (r, v) => { r.hands[side].img = v; }, radius);
   }
+  // Face points (dense list) and face shapes.
+  smoothSeries(rs, (r) => (r.face ? Array.from(r.face.landmarks, (p) => p || { x: 0, y: 0, z: 0 }) : null), (r, v) => { r.face.landmarks = v; }, radius);
+  const keys = new Set(rs.flatMap((r) => Object.keys(r.blendshapes || {})));
+  const src = rs.map((r) => r.blendshapes);
+  rs.forEach((r, i) => {
+    if (!r.blendshapes) return;
+    const out = {};
+    for (const k of keys) {
+      let s = 0; let w = 0;
+      for (let d = -radius; d <= radius; d++) {
+        const b = src[i + d];
+        if (!b) continue;
+        const ww = Math.exp(-(d * d) / (2 * (radius / 2) ** 2));
+        s += (b[k] || 0) * ww; w += ww;
+      }
+      if (w > 0 && s / w > 0.003) out[k] = s / w;
+    }
+    r.blendshapes = out;
+  });
   return rs;
 }
 
@@ -141,7 +161,7 @@ export function cleanRotations(m, { spikeDeg = 40, maxSpike = 4, radius = 2 } = 
   return m;
 }
 
-export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = true, contact = true, imageXY = true, applyOpts = {}, source = {} } = {}) {
+export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = true, contact = true, imageXY = true, faceGain = 1, applyOpts = {}, source = {} } = {}) {
   const rt = stage.retargeter;
   const preset = SMOOTHING_PRESETS[smoothing];
   const smoother = preset ? new LandmarkSmoother(preset) : null;
@@ -153,6 +173,9 @@ export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = tru
   if (clean) cleanRecording(decoded);
   rt.restPose();
   rt.resetTracking();
+  rt.resetNeutral();
+  const names = stage.expressionNames();
+  let faceBase = null;
   const rec = new MotionRecorder({ source: { name: rawSign.id, label: rawSign.label, fps: rawSign.fps, ...source } });
   const dt = 1 / (rawSign.fps || 25);
   decoded.forEach((r, i) => {
@@ -171,8 +194,17 @@ export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = tru
         smoother.reset(`${side}Img`);
       }
     }
-    rt.apply(frame, { contact, scaleBy: 'shoulders', ...applyOpts });
-    rec.add(t, rt.getBoneQuats(), {}, null, null);
+    let calibrate = false;
+    if (r.face) {
+      frame.face = { landmarks: r.face.landmarks, width: r.width, height: r.height };
+      frame.img.face = r.face.landmarks;
+      if (!faceBase) { calibrate = true; faceBase = { ...(r.blendshapes || {}) }; }
+    }
+    rt.apply(frame, { contact, scaleBy: 'shoulders', calibrate, ...applyOpts });
+    // Face: the signer's first frame counts as their neutral face.
+    const exprs = r.blendshapes ? mapBlendshapes(r.blendshapes, names, { gain: faceGain, base: faceBase }) : {};
+    const gaze = r.blendshapes ? gazeFromBlendshapes(r.blendshapes) : null;
+    rec.add(t, rt.getBoneQuats(), exprs, gaze, null);
   });
   rt.restPose();
   // Smaller files: 3 decimals (about 0.1 degree) and only bones that move.
@@ -183,4 +215,40 @@ export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = tru
   for (const f of m.frames) f.q = keep.map((j) => f.q[j].map((v) => Math.round(v * 1000) / 1000));
   delete m.created;
   return m;
+}
+
+
+// ---------- Holistic recordings (sign-language-translator "holistic" files) ----------
+// Each file: { metadata: { size: {width, height} }, frames: [{ timestamp_ms,
+// pose_landmarks, pose_world_landmarks, left/right_hand(_world)_landmarks,
+// face_landmarks, face_blendshapes }] } — body, hands and face from one person.
+const r4 = (v) => Math.round(v * 10000) / 10000;
+export function holisticToRawSign(data, { id, label }) {
+  const W = data.metadata?.size?.width || 1;
+  const H = data.metadata?.size?.height || 1;
+  const F = data.frames || [];
+  const hand = (img, world) => (img?.length && world?.length ? { w: world.map((p) => [r4(p.x), r4(p.y), r4(p.z)]), i: img.map((p) => [r4(p.x), r4(p.y)]) } : null);
+  const frames = F.map((fr) => {
+    const bs = {};
+    for (const b of fr.face_blendshapes || []) if (b.category_name !== '_neutral' && b.score > 0.003) bs[b.category_name] = r4(b.score);
+    return {
+      w: W,
+      h: H,
+      p: fr.pose_world_landmarks?.length ? fr.pose_world_landmarks.map((q) => [r4(q.x), r4(q.y), r4(q.z), r4(q.visibility ?? 1)]) : null,
+      pi: fr.pose_landmarks?.length ? fr.pose_landmarks.map((q) => [r4(q.x), r4(q.y), r4(q.visibility ?? 1)]) : null,
+      hl: hand(fr.left_hand_landmarks, fr.left_hand_world_landmarks),
+      hr: hand(fr.right_hand_landmarks, fr.right_hand_world_landmarks),
+      f: fr.face_landmarks?.length ? { i: fr.face_landmarks.map((_, k) => k), p: fr.face_landmarks.map((q) => [r4(q.x), r4(q.y), r4(q.z)]) } : null,
+      bs: fr.face_blendshapes?.length ? bs : null,
+    };
+  });
+  const ts = F.map((f) => f.timestamp_ms);
+  const fps = ts.length > 1 ? Math.round((1000 * (ts.length - 1)) / Math.max(1, ts[ts.length - 1] - ts[0])) : 30;
+  return { id, label, fps, frames };
+}
+
+// Gzip a JSON value (browser CompressionStream).
+export async function gzipJson(value) {
+  const stream = new Blob([JSON.stringify(value)]).stream().pipeThrough(new CompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
 }

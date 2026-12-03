@@ -640,9 +640,14 @@ async function fromBundle(file) {
 }
 
 // The motion for one sign: the recorded file if there is one, else a placeholder.
+// Which recording of the dictionary signs Dayya uses: 'p205' (person205:
+// body, hands and face) or 'slt' (HFAD reference videos: body and hands).
+const signSet = () => document.getElementById('selSignSet')?.value || 'p205';
+
 async function clipFor(id) {
   if (clipCacheAvatar !== stage.vrm) { clipCache.clear(); clipCacheAvatar = stage.vrm; }
-  if (clipCache.has(id)) return clipCache.get(id);
+  const key = `${signSet()}:${id}`;
+  if (clipCache.has(key)) return clipCache.get(key);
   const d = dictIndex.dict;
   let entry;
   let recipe;
@@ -656,7 +661,9 @@ async function clipFor(id) {
   }
   let data;
   if (entry?.file) {
-    const packed = await fromBundle(entry.file);
+    const m = entry.file.match(/^signs\/slt\/(.+)\.motion\.json$/);
+    const packed = (m && signSet() !== 'slt' ? await fromBundle(`signs/${signSet()}/${m[1]}.motion.json`) : null)
+      || await fromBundle(entry.file);
     if (packed) {
       data = validateMotion(packed);
     } else {
@@ -669,7 +676,7 @@ async function clipFor(id) {
   } else {
     throw new Error(`sign ${id} has no recording and no placeholder recipe`);
   }
-  clipCache.set(id, data);
+  clipCache.set(key, data);
   return data;
 }
 
@@ -743,7 +750,7 @@ async function signTranslation(r) {
     motion = sequence(clips, stage.retargeter.relaxed, {
       question,
       meta: {
-        source: { name: `sentence-${Date.now()}`, sentence: r.corrected, signs: r.signs, question: r.face, placeholder: r.placeholders.length > 0 },
+        source: { name: `sentence-${Date.now()}`, sentence: r.corrected, signs: r.signs, question: r.face, placeholder: r.placeholders.length > 0, signSet: signSet() },
       },
     });
     videoName = r.corrected.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'sentence';
@@ -884,7 +891,9 @@ function updateRealVideo(t) {
   const prev = realPlayer(realFront);
   realFront = 1 - realFront;
   const start = () => {
-    next.currentTime = seg.src?.t0 || 0;
+    // Cut points belong to the recording Dayya uses; the real videos are the
+    // HFAD ones, so with another person's recording play the video from its start.
+    next.currentTime = motion?.source?.signSet === 'slt' ? (seg.src?.t0 || 0) : 0;
     next.playbackRate = seg.src?.speed || 1;
     const show = () => {
       next.style.opacity = 1;
