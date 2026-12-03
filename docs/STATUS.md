@@ -1,13 +1,16 @@
 # Status
 
-Last updated: 2026-12-03 (14th update) by Computer A
+Last updated: 2026-12-03 by Computer A (merged with Computer B's updates of 2026-11-27 to 2026-12-03)
 
 ## In progress (claims)
 
 Format: `- [Computer] [date] area — what`
 
+- Computer B 2026-11-27 tools/tracker-py — Python video tracker (MediaPipe 1.2.3, offline, every frame, gap filling, two-way smoothing, separate vs Holistic comparison); writes motion files the lab re-processes. Does not edit tools/avatar-lab.
 - Computer A 2026-11-26 tools/avatar-lab — new avatar lab (VRoid avatar, MediaPipe body/hands/face, motion files, video export). Computer B keeps the prototype's video-to-avatar tool; merge later.
 - Computer A 2026-12-03 library/ + tools/avatar-lab (sentence to sign) — rules-only text-to-sign, dictionary, placeholder signs.
+
+- Computer B 2026-12-03 tools/hamnosys, library/ — HamNoSys playground (write SiGML or HamNoSys symbols, play on Dayya) and a sign dictionary file with an import script. Does not edit tools/avatar-lab.
 
 ## Next up
 
@@ -22,8 +25,7 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [x] First VRoid avatar: Dayya v0.1 (works in the lab, 39/39 checks)
 - [x] Dayya v0.1.4: question brow expressions added by script
 - [x] Dayya colours fixed by script (navy top, darker brows and lips): `avatars/Dayya-colours.vrm`
-- [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves, same colour codes; then add the 52 face shapes
-- [x] Sentence to sign in the lab (rules only, placeholder signs, question marking; 58/58 checks)
+- [x] Sentence to sign in the lab (rules only, placeholder signs, question marking)
 - [ ] Record the first real signs into `library/signs/`, in the order of `library/RECORDING-LIST.md` (alphabet, verbs, family vocabulary)
 - [x] 775 real PSL signs from sign-language-translator on Dayya (`library/signs/slt.bundle.json.gz`), English words merged into the dictionary
 - [ ] Deaf tester reviews the imported signs on Dayya against the original videos
@@ -33,7 +35,19 @@ Kids channel (see `docs/KIDS-CHANNEL.md`):
 - [ ] After the prototype works: confirm the dataset's video source with its author
 - [ ] Ask FESF (PSL.org) for written permission to track their dictionary videos for the avatar (would speed up the library a lot)
 - [ ] Deaf tester: confirm PSL order for questions and negatives (`grammar` in `library/dictionary.json`)
-- [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds; then collision check
+- [x] Dayya 52 face shapes by script (`tools/avatar-face`): `avatars/Dayya-v0.2-face.vrm` (2026-11-27)
+- [x] Dayya calm hair by script (`tools/avatar-face/calm_hair.py`): `avatars/Dayya-v0.2-calm.vrm` (2026-11-27)
+- [x] Lab: hands kept out of the avatar's own chest (Computer B, 2026-11-27; 7.1% → 1.3% of hand samples on the signer sample)
+- [x] Tracker: no front/back arm flips on brief flickers (left-wrist jumps over 20 cm: 42 → 0)
+- [x] Lab: hands kept out of the avatar's head and out of each other (Computer B, 2026-11-29; signer sample: hands through each other 330 → 21 frames, inside the chest 914 → 81)
+- [ ] Lab: a hand touching the face can still sink into it when the tracked hand angle is off (32 of 6,674 frames on the signer sample); turn the hand at the wrist instead of moving it
+- [ ] Two-camera depth test (front + side) for the Python tracker; the main remaining error is depth
+- [ ] Dayya v0.2 in VRoid: hair tied back (ears and shoulders free), slimmer sleeves and a flatter, closer-fitting top (her chest is twice a person's depth), same colour codes; then run `recolour_vroid.py` and `tools/avatar-face/add_face_shapes.py` and `calm_hair.py` on the export
+- [ ] Python tracker (`tools/tracker-py`): run on a real 20–30 s signing video (start with arms relaxed at the sides); compare separate vs Holistic in report.md and in the lab
+- [ ] Avatar lab: retest on webcam (ears, lips, opposite shoulder, joined hands); tune touch thresholds
+
+- [x] HamNoSys codes play on Dayya through the lab (`tools/hamnosys`, Computer B, 2026-11-30; 36/36 checks; 5 test signs checked by eye)
+- [ ] HamNoSys: two hands, circles/arcs, more handshapes, face and mouth
 
 Avatar app:
 
@@ -41,6 +55,10 @@ Avatar app:
 - [ ] Rename the prototype UI from "Sign Avatar" to "Corea11y Instructor"
 - [ ] Create a Claude API key and test the AI step for real (key in `.env`)
 - [ ] **Go/no-go 1:** tester writes 15–20 example glosses + reference glosses for 50–100 everyday sentences; score Claude (Haiku vs Opus) against them. Needs no recorded signs, do first.
+- [x] Text-step test set from the Sign4PSL paper (`tests/text-step`, Computer B, 2026-12-02): 30 sentences incl. double-meaning words; prototype basic mode 25/30
+- [ ] Text step without AI (decision 2026-12-02): rules for double-meaning words plus an "ask the user" choice; target the 4 failing cases in `tests/text-step`
+- [ ] Text step: sentence match (recorded sentences + reviewed variants) and pattern sentences with gap word lists
+- [ ] Recording list for the first topic: ~100 short sentences from ~150 words, each word also on its own, reviewer gloss per sentence
 - [ ] Video tool (Computer B area): anatomical joint limits, One-Euro filter tuned per joint, sign-to-sign blending with rest pose only at sentence edges
 - [ ] Try handshape snapping on the first 20 videos
 - [ ] **Go/no-go 2:** Deaf users compare avatar vs raw video on the first 20 signs; pass mark set in advance
@@ -61,6 +79,8 @@ Avatar app:
 - [x] Repo and sync process set up (2026-11-26)
 
 ## Not yet verified
+
+- Python tracker: tested on Dayya (waving wrist error 32 cm → 15 cm) and visually on a real signer video (unlicensed, local only). Hands and arms match well; the face was muted with 15 basic expressions; with Dayya v0.2 face (52 shapes) pout and brows now show. Not yet measured on a licensed or own clip.
 
 - Avatar lab on a real signer video and on webcam (synthetic checks 39/39 pass; first webcam test by Frank: avatar follows, smile and left/right movement correct, joined hands and elbow were wrong, now fixed and awaiting retest)
 

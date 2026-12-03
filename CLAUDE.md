@@ -23,7 +23,7 @@ This project is built on **two computers by two Claude sessions**. Git is the si
 |---|---|---|
 | App UI, text step, playback | `app/` | Computer A |
 | Video-to-avatar, sign library tools | `tools/`, `library/` | Computer B |
-| Server (Claude API, correction, sign order) | `server/` | whoever claims it |
+| Server (text tidy-up, sign order rules; no AI at runtime) | `server/` | whoever claims it |
 | Docs | `docs/` | both (small edits, pull first) |
 
 Computer names: **A = Frank's desktop (desktop-f3odm2c)**, **B = the computer with the original prototype**. Rename here if this changes.
@@ -32,7 +32,7 @@ Computer names: **A = Frank's desktop (desktop-f3odm2c)**, **B = the computer wi
 
 - Never commit secrets. The Claude API key goes in `.env` (ignored). Use `.env.example` for the variable names.
 - Never commit sign videos or large raw media. They live outside git (see `library/README.md`). Small processed motion files (`.json`) are fine.
-- Signs may only come from licensed, recorded Deaf signers and be checked by a fluent reviewer. The AI step may only use signs that exist in the library; anything else is fingerspelled.
+- Signs may only come from licensed, recorded Deaf signers and be checked by a fluent reviewer. A HamNoSys code counts when it is read from such a recording and the result on the avatar is checked by a fluent reviewer (decision 2026-11-30). The app has no AI at runtime (decision 2026-12-02); Claude only helps build data that a reviewer checks. The text step may only use signs that exist in the library; anything else is fingerspelled.
 - Pages must meet WCAG 2.2 AA.
 - Commit messages: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
 - If a pull has a conflict in a doc file, keep both sides' entries; if in code, stop and ask the user.

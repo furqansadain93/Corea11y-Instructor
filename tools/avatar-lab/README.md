@@ -63,6 +63,10 @@ Settings:
 | Swap face left/right | A one-eye blink, one-sided expression or sideways glance appears on the wrong side |
 | Copy eye gaze | On by default. Turn off if the eyes wander oddly (e.g. glasses confuse tracking) |
 | Keep hand contact with face and body | On by default. Turn off to compare with plain angle copying |
+
+Hands are also always kept out of the avatar's own chest: when the avatar loads, the lab measures the front and back of its torso, and a hand that would land inside (cartoon chests are deeper than a person's) is moved out in front, with the hand's orientation unchanged. A hand behind the back is left alone.
+
+The same is done for the **head and neck** and **between the two hands** (added 2026-11-29). When the avatar loads, the lab also measures its head shape (skin only, not hair) in every direction from the middle of the head. A hand (wrist, palm, knuckles, finger middles and fingertips, each with its thickness) that would land inside the face or head is moved straight out until it just touches the skin. Two hands that would pass through each other are moved apart along the line between the palms until they just touch. A detected touch on the face is not moved. Each can be switched off in code (`headPush: false`, `handPush: false`). Limits: signs where the fingers really interlock are kept apart; a hand touching the face keeps its finger on the spot even if the rest of the hand sinks in (when the tracked hand angle is off).
 | Neutral head and face from first frame | On by default: the first frame with a face counts as neutral. Turn off and use *Set neutral now* if the video doesn't start neutral |
 | Set neutral now / Reset neutral | Pause the video on a moment where the signer looks straight at the camera with a relaxed face (or look at the webcam), then press *Set neutral now* |
 
@@ -153,6 +157,9 @@ Open `http://localhost:8181/tools/avatar-lab/test.html` and press *Run checks* (
 | Smooth motion with contact on (10 moves × 60 frames) | largest change between frames 6.3° (limit 15°), no flips |
 | Resting face: sweet when calm, steps aside for raised/lowered brows, softens during mouth shapes | all pass |
 | Missing hand: arm and fingers relax within half a second; the other arm keeps moving | pass |
+| Body: hands that would land inside the chest (40 poses), added 2026-11-27 by Computer B | all moved out in front; hand orientation unchanged |
+| Head: a fingertip or palm 1–4 cm inside the lips, chin, nose, forehead or cheeks (30 poses), added 2026-11-29 by Computer B | all moved out; hand orientation unchanged |
+| Hands: both hands at nearly the same point, passing through each other (30 poses) | all moved apart; closest parts under 1 cm apart (still touching) |
 | Raw tracking data round trip (re-processing) | pass |
 | Hand matching, face mapping, motion files (incl. gaze) | all pass |
 | Sentence to sign: 10 example sentences, refusing negatives without NOT, unknown words and two-sign words (aunt), short words never corrected, 50-character limit, names spelled | all pass |
@@ -160,7 +167,9 @@ Open `http://localhost:8181/tools/avatar-lab/test.html` and press *Run checks* (
 | Question: head tips forward, last sign held | nose 1.0 cm forward and 1.9 cm down; last sign +0.4 s |
 | Sentence motion smooth (6 signs incl. a spelled name) | largest change 21.7° per frame (limit 25°) |
 
-61 of 61 checks pass (headless Chromium), with Dayya and with the sample. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
+52 of 52 checks pass (2026-11-29, with Dayya v0.2 calm and with the pixiv sample). Random test poses with a hand inside the avatar's chest are redrawn, since real arms can't do that; joined-hands test poses where the hands pass through each other are skipped. Our avatars may have all 52 face shapes; the face-mapping checks then test the basic mapping with VRM's preset names. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
+
+After merging Computer A (sentence to sign, imported signs) and Computer B (collisions) on 2026-12-03: 67 of 67 checks pass with Dayya. These prove the maths, **not** real-video quality: synthetic landmarks are perfect, real MediaPipe landmarks are not.
 
 ## Not yet verified / known limits
 

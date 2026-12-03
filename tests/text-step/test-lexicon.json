@@ -1,0 +1,670 @@
+{
+ "language": "PSL",
+ "language_name": "Pakistan Sign Language",
+ "note": "TEST LEXICON ONLY. Glosses are placeholders for the text-step checks; none is a recorded or reviewed PSL sign. Words follow the Sign4PSL paper (Sanaullah et al., CMC 2022, CC BY 4.0). Words with two meanings have one entry per meaning; 'sense' says which.",
+ "entries": [
+  {
+   "gloss": "ME",
+   "words": [
+    "i",
+    "me",
+    "myself"
+   ],
+   "phrases": [],
+   "sense": "the signer themself (not the letter I)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "MY",
+   "words": [
+    "my",
+    "mine"
+   ],
+   "phrases": [],
+   "sense": "belonging to the signer",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "YOU",
+   "words": [
+    "you",
+    "yourself"
+   ],
+   "phrases": [],
+   "sense": "the person addressed",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "YOUR",
+   "words": [
+    "your",
+    "yours"
+   ],
+   "phrases": [],
+   "sense": "belonging to the person addressed",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HE",
+   "words": [
+    "he",
+    "him"
+   ],
+   "phrases": [],
+   "sense": "a third person",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HIS",
+   "words": [
+    "his"
+   ],
+   "phrases": [],
+   "sense": "belonging to a third person",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "THIS",
+   "words": [
+    "this"
+   ],
+   "phrases": [],
+   "sense": "pointing at something near",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "WHAT",
+   "words": [
+    "what"
+   ],
+   "phrases": [],
+   "sense": "question: what",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "NAME",
+   "words": [
+    "name",
+    "names"
+   ],
+   "phrases": [],
+   "sense": "a person's name",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "GO",
+   "words": [
+    "go",
+    "goes",
+    "going",
+    "went"
+   ],
+   "phrases": [],
+   "sense": "to go somewhere",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SCHOOL",
+   "words": [
+    "school"
+   ],
+   "phrases": [],
+   "sense": "school",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SIT",
+   "words": [
+    "sit",
+    "sits",
+    "sitting",
+    "sat"
+   ],
+   "phrases": [],
+   "sense": "to sit",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "CHAIR",
+   "words": [
+    "chair"
+   ],
+   "phrases": [],
+   "sense": "chair",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HAPPY",
+   "words": [
+    "happy",
+    "happily"
+   ],
+   "phrases": [],
+   "sense": "happy",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "BEFORE",
+   "words": [
+    "before"
+   ],
+   "phrases": [],
+   "sense": "earlier in time",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "RAIN",
+   "words": [
+    "rain"
+   ],
+   "phrases": [],
+   "sense": "rain",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "ROAD",
+   "words": [
+    "road"
+   ],
+   "phrases": [],
+   "sense": "road",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "GRANDMOTHER",
+   "words": [
+    "grandmother"
+   ],
+   "phrases": [],
+   "sense": "grandmother",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HOSPITAL",
+   "words": [
+    "hospital"
+   ],
+   "phrases": [],
+   "sense": "hospital",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HAVE",
+   "words": [
+    "has",
+    "have"
+   ],
+   "phrases": [],
+   "sense": "to own or have",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "BLACK",
+   "words": [
+    "black"
+   ],
+   "phrases": [],
+   "sense": "the colour black",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "CURTAIN",
+   "words": [
+    "curtain",
+    "curtains"
+   ],
+   "phrases": [],
+   "sense": "curtain",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "CAR",
+   "words": [
+    "car"
+   ],
+   "phrases": [],
+   "sense": "car",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "MECHANIC",
+   "words": [
+    "mechanic"
+   ],
+   "phrases": [],
+   "sense": "mechanic",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "LIVE",
+   "words": [
+    "live",
+    "lives",
+    "living"
+   ],
+   "phrases": [],
+   "sense": "to live somewhere",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "WORK",
+   "words": [
+    "work",
+    "works"
+   ],
+   "phrases": [],
+   "sense": "to work",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "DICTATION",
+   "words": [
+    "dictation"
+   ],
+   "phrases": [],
+   "sense": "dictation exercise",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "EID-MUBARAK",
+   "words": [],
+   "phrases": [
+    "eid mubarak"
+   ],
+   "sense": "Eid greeting",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "CROW",
+   "words": [
+    "crow"
+   ],
+   "phrases": [],
+   "sense": "the bird",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "VERY",
+   "words": [
+    "very"
+   ],
+   "phrases": [],
+   "sense": "very",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "THIRSTY",
+   "words": [
+    "thirsty"
+   ],
+   "phrases": [],
+   "sense": "wanting water",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SEARCH",
+   "words": [
+    "search",
+    "searches",
+    "searched"
+   ],
+   "phrases": [],
+   "sense": "to look for",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "WATER",
+   "words": [
+    "water"
+   ],
+   "phrases": [],
+   "sense": "water",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "HERE-AND-THERE",
+   "words": [],
+   "phrases": [
+    "here and there"
+   ],
+   "sense": "in many places",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "AT-LAST",
+   "words": [
+    "atlast"
+   ],
+   "phrases": [
+    "at last"
+   ],
+   "sense": "finally",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SEE",
+   "words": [
+    "see",
+    "sees",
+    "saw",
+    "seen"
+   ],
+   "phrases": [],
+   "sense": "to see with the eyes (saw = past of see)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "GARDEN",
+   "words": [
+    "garden"
+   ],
+   "phrases": [],
+   "sense": "garden",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "PITCHER",
+   "words": [
+    "pitcher"
+   ],
+   "phrases": [],
+   "sense": "water jug",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "LOW",
+   "words": [
+    "low"
+   ],
+   "phrases": [],
+   "sense": "low level",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "BEAK",
+   "words": [
+    "beak"
+   ],
+   "phrases": [],
+   "sense": "bird's beak",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "NOT",
+   "words": [
+    "not",
+    "cannot"
+   ],
+   "phrases": [],
+   "sense": "negation",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "REACH",
+   "words": [
+    "reach"
+   ],
+   "phrases": [],
+   "sense": "to reach",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "PEBBLE",
+   "words": [
+    "pebble",
+    "pebbles"
+   ],
+   "phrases": [],
+   "sense": "small stone",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "PUT",
+   "words": [
+    "put",
+    "puts"
+   ],
+   "phrases": [],
+   "sense": "to put",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "RISE-UP",
+   "words": [
+    "rise",
+    "rises",
+    "riseup"
+   ],
+   "phrases": [
+    "rise up",
+    "rises up"
+   ],
+   "sense": "to go up",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "DRINK",
+   "words": [
+    "drink",
+    "drinks"
+   ],
+   "phrases": [],
+   "sense": "to drink",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "FLY",
+   "words": [
+    "fly",
+    "flies",
+    "flew"
+   ],
+   "phrases": [],
+   "sense": "to fly (verb)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "FLY-INSECT",
+   "words": [
+    "fly",
+    "flies"
+   ],
+   "phrases": [],
+   "sense": "the insect (noun)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "AWAY",
+   "words": [
+    "away"
+   ],
+   "phrases": [],
+   "sense": "away",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "CORRECT",
+   "words": [
+    "right",
+    "correct"
+   ],
+   "phrases": [],
+   "sense": "right = correct, true",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "RIGHT-SIDE",
+   "words": [
+    "right"
+   ],
+   "phrases": [],
+   "sense": "right = the right-hand side",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SAW-TOOL",
+   "words": [
+    "saw"
+   ],
+   "phrases": [],
+   "sense": "saw = the cutting tool (noun)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SHARP",
+   "words": [
+    "sharp"
+   ],
+   "phrases": [],
+   "sense": "sharp",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SEND",
+   "words": [
+    "send",
+    "ships",
+    "ship",
+    "shipped"
+   ],
+   "phrases": [],
+   "sense": "to ship = to send goods",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SHIP",
+   "words": [
+    "ship",
+    "ships"
+   ],
+   "phrases": [],
+   "sense": "ship = a large boat (noun)",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "TIME",
+   "words": [
+    "time"
+   ],
+   "phrases": [],
+   "sense": "time",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "WINDOW",
+   "words": [
+    "window"
+   ],
+   "phrases": [],
+   "sense": "window",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "SIDE",
+   "words": [
+    "side"
+   ],
+   "phrases": [],
+   "sense": "side",
+   "clip": null,
+   "checked": false
+  },
+  {
+   "gloss": "LIKE",
+   "words": [
+    "like",
+    "likes",
+    "liked"
+   ],
+   "phrases": [],
+   "sense": "to like someone",
+   "clip": null,
+   "checked": false
+  }
+ ],
+ "mappings": [],
+ "alphabet": {},
+ "numbers": {},
+ "stopwords": [
+  "a",
+  "an",
+  "the",
+  "is",
+  "am",
+  "are",
+  "was",
+  "were",
+  "be",
+  "been",
+  "to",
+  "of",
+  "in",
+  "on",
+  "at",
+  "for",
+  "and",
+  "do",
+  "does",
+  "did",
+  "had",
+  "s",
+  "m"
+ ]
+}

@@ -154,6 +154,165 @@ export function findAvatarSpots(rt) {
   return { spots, faceWidth, shoulderWidth: sw, mouthFound: !!mouthFromMorph, check };
 }
 
+/**
+ * The front surface of the avatar's torso, measured once in rest pose: a grid
+ * of depths (across × down) relative to the chest bone. Cartoon avatars often
+ * have a much deeper chest than a person (Dayya's sweater is about twice as
+ * deep, relative to arm length), so a hand held just in front of the signer's
+ * chest can land inside the avatar. The retargeter uses this to push it out.
+ */
+export function findTorsoFront(rt) {
+  const vrm = rt.vrm;
+  const n = rt.nodes;
+  vrm.scene.updateMatrixWorld(true);
+  const meshes = [];
+  vrm.scene.traverse((o) => {
+    if (o.isMesh && o.visible && !isHair(o)) {
+      if (o.isSkinnedMesh) o.skeleton.update();
+      meshes.push(o);
+    }
+  });
+  const ray = new THREE.Raycaster();
+  const up = rt.restUp;
+  const left = rt.restLeft;
+  const fwd = rt.forward;
+  const bone = n.upperChest || n.chest || n.spine;
+  const origin = rt.rigPos(bone);
+  const lsh = rt.rigPos(n.leftUpperArm);
+  const rsh = rt.rigPos(n.rightUpperArm);
+  const sw = lsh.distanceTo(rsh);
+  const mid = lsh.clone().add(rsh).multiplyScalar(0.5);
+  const hips = rt.rigPos(rt.h.getNormalizedBoneNode('hips'));
+  const top = mid.clone().sub(origin).dot(up);
+  const bottom = hips.clone().sub(origin).dot(up);
+  const xs = [];
+  for (let k = -0.45; k <= 0.4501; k += 0.075) xs.push(k * sw + mid.clone().sub(origin).dot(left));
+  const ys = [];
+  const rows = Math.max(4, Math.round((top - bottom) / (0.075 * sw)));
+  for (let i = 0; i <= rows; i++) ys.push(top - ((top - bottom) * i) / rows);
+  // First surface hit from in front (sign 1) or from behind (sign -1).
+  const surface = (x, y, sign) => {
+    const dir = fwd.clone().multiplyScalar(sign);
+    const p = origin.clone().addScaledVector(left, x).addScaledVector(up, y).addScaledVector(dir, 1);
+    const o = vrm.scene.localToWorld(p.clone());
+    const d = vrm.scene.localToWorld(p.clone().sub(dir)).sub(o).normalize();
+    ray.set(o, d);
+    ray.far = 2;
+    const hit = ray.intersectObjects(meshes, false)[0];
+    return hit ? vrm.scene.worldToLocal(hit.point.clone()).sub(origin).dot(fwd) : null;
+  };
+  const depth = ys.map((y) => xs.map((x) => surface(x, y, 1)));
+  const back = ys.map((y) => xs.map((x) => surface(x, y, -1)));
+  return { bone, xs, ys, depth, back, shoulderWidth: sw };
+}
+
+// Depth of the torso front (along the chest's forward) at a point given in the
+// chest's own frame (x across, y up), or null outside the torso. `which`:
+// 'depth' for the front surface, 'back' for the back.
+export function torsoFrontAt(tf, x, y, which = 'depth') {
+  const { xs, ys } = tf;
+  const depth = tf[which];
+  if (x < xs[0] || x > xs[xs.length - 1] || y > ys[0] || y < ys[ys.length - 1]) return null;
+  const ix = Math.min(xs.length - 2, Math.floor(((x - xs[0]) / (xs[xs.length - 1] - xs[0])) * (xs.length - 1)));
+  const iy = Math.min(ys.length - 2, Math.floor(((ys[0] - y) / (ys[0] - ys[ys.length - 1])) * (ys.length - 1)));
+  const tx = (x - xs[ix]) / (xs[ix + 1] - xs[ix]);
+  const ty = (ys[iy] - y) / (ys[iy] - ys[iy + 1]);
+  const c = [depth[iy][ix], depth[iy][ix + 1], depth[iy + 1][ix], depth[iy + 1][ix + 1]];
+  if (c.some((v) => v === null)) {
+    const ok = c.filter((v) => v !== null);
+    if (!ok.length) return null;
+    return which === 'back' ? Math.min(...ok) : Math.max(...ok);
+  }
+  return (c[0] * (1 - tx) + c[1] * tx) * (1 - ty) + (c[2] * (1 - tx) + c[3] * tx) * ty;
+}
+
+/**
+ * The shape of the avatar's head and neck (hair left out), measured once in
+ * rest pose: from a centre at eye height, the distance to the outer skin in
+ * each direction (elevation × azimuth grid, in the head bone's frame). A hand
+ * that comes closer than that is inside the head. Cartoon heads are much
+ * bigger than a person's, so a hand held just in front of the signer's chin or
+ * cheek can land inside the avatar's face.
+ */
+export const HEAD_ELEV = [-60, -40, -20, 0, 20, 40, 60, 80];
+const HEAD_AZ_STEP = 20;
+export function findHeadShape(rt) {
+  const vrm = rt.vrm;
+  const n = rt.nodes;
+  if (!n.head) return null;
+  vrm.scene.updateMatrixWorld(true);
+  const meshes = [];
+  vrm.scene.traverse((o) => {
+    if (o.isMesh && o.visible && !isHair(o)) {
+      if (o.isSkinnedMesh) o.skeleton.update();
+      meshes.push(o);
+    }
+  });
+  const up = rt.restUp;
+  const headPos = rt.rigPos(n.head);
+  const eyes = headPos.clone().add(rt.eyeLocal);
+  // Centre: above the head bone (in the neck/skull axis), at eye height.
+  const ed = rt.avatarEyeDist;
+  const centre = headPos.clone().addScaledVector(up, eyes.clone().sub(headPos).dot(up));
+  const sw = rt.rigPos(n.leftUpperArm).distanceTo(rt.rigPos(n.rightUpperArm));
+  const limit = 0.6 * sw;
+  // Cast outward from the centre; keep the farthest skin hit within `limit`
+  // (inner parts such as eyeballs and teeth are hit first).
+  const sides = new Map();
+  for (const m of meshes) for (const mat of [].concat(m.material)) { sides.set(mat, mat.side); mat.side = THREE.DoubleSide; }
+  const ray = new THREE.Raycaster();
+  const o = vrm.scene.localToWorld(centre.clone());
+  const radius = HEAD_ELEV.map((el) => {
+    const row = [];
+    for (let az = 0; az < 360; az += HEAD_AZ_STEP) {
+      const d = headDir(rt, el, az);
+      const dw = vrm.scene.localToWorld(centre.clone().add(d)).sub(o).normalize();
+      ray.set(o, dw);
+      ray.far = limit;
+      const hits = ray.intersectObjects(meshes, false);
+      row.push(hits.length ? Math.max(...hits.map((h) => h.distance)) : null);
+    }
+    return row;
+  });
+  for (const [mat, side] of sides) mat.side = side;
+  // Head bone frame at rest is the rig frame (normalized bones), so the centre
+  // is stored relative to the head bone in rig axes.
+  return { bone: n.head, centre: centre.sub(headPos), radius, eyeDist: ed };
+}
+
+// Unit direction (rig axes, head at rest) for an elevation/azimuth in degrees.
+// Azimuth 0 = forward, 90 = the avatar's left.
+function headDir(rt, el, az) {
+  const e = (el * Math.PI) / 180;
+  const a = (az * Math.PI) / 180;
+  return rt.forward.clone().multiplyScalar(Math.cos(e) * Math.cos(a))
+    .addScaledVector(rt.restLeft, Math.cos(e) * Math.sin(a))
+    .addScaledVector(rt.restUp, Math.sin(e));
+}
+
+// Head surface distance from the centre in direction `l` (head frame,
+// normalized), or null where nothing was measured (below the neck).
+export function headRadiusAt(hs, rt, l) {
+  const el = (Math.asin(Math.max(-1, Math.min(1, l.dot(rt.restUp)))) * 180) / Math.PI;
+  if (el < HEAD_ELEV[0] || el > HEAD_ELEV[HEAD_ELEV.length - 1]) return el > 0 ? hs.radius[hs.radius.length - 1][0] : null;
+  let az = (Math.atan2(l.dot(rt.restLeft), l.dot(rt.forward)) * 180) / Math.PI;
+  if (az < 0) az += 360;
+  const cols = hs.radius[0].length;
+  const fx = az / HEAD_AZ_STEP;
+  const ix = Math.floor(fx) % cols;
+  const ix2 = (ix + 1) % cols;
+  const tx = fx - Math.floor(fx);
+  let iy = 0;
+  while (iy < HEAD_ELEV.length - 2 && el > HEAD_ELEV[iy + 1]) iy++;
+  const ty = (el - HEAD_ELEV[iy]) / (HEAD_ELEV[iy + 1] - HEAD_ELEV[iy]);
+  const c = [hs.radius[iy][ix], hs.radius[iy][ix2], hs.radius[iy + 1][ix], hs.radius[iy + 1][ix2]];
+  const w = [(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty];
+  let s = 0;
+  let ws = 0;
+  c.forEach((v, i) => { if (v !== null) { s += v * w[i]; ws += w[i]; } });
+  return ws > 0.25 ? s / ws : null;
+}
+
 // Chin: scan down from the mouth along the face front; the chin is the last
 // point before the surface drops back to the neck.
 function findChin(cast, mouth, up, fwd, m, ed) {
