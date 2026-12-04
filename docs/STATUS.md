@@ -14,6 +14,15 @@ Format: `- [Computer] [date] area — what`
 
 ## Next up
 
+Strategy 2026-12-04 (see DECISIONS): MVP = own signer real video + AI face swap; avatar = description-built signs.
+
+- [x] FaceFusion installed on office PC (CPU mode)
+- [ ] FaceFusion on laptop; 5 own test signs face-swapped and checked
+- [ ] Wan2.2-Animate full-body replacement test on the same 5 clips
+- [ ] Real-video player: align clips by shoulders, trim to sign, short blends, "?" sign recorded
+- [ ] Avatar: PSL handshape set on Dayya (30-40 shapes) + sign editor
+- [ ] Tester rates 20 test signs: real video vs avatar
+
 Phase 1 MVP (see `docs/PHASE1.md`, `library/phase1.json`, review sheet https://claude.ai/artifact/Warx4oWwpM6ghhne8Pxg1f):
 
 - [x] MetaPerson avatar tried (`avatars/MetaPerson-A.vrm`); back to Dayya for Phase 1 (2026-12-04)

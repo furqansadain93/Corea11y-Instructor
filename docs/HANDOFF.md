@@ -15,6 +15,20 @@ Template:
 
 ---
 
+## 2026-12-04 (PKT), 37th entry: Computer A (cloud session)
+**Did:** Strategy change (DECISIONS): MVP = our own signer's real video joined sign by sign, face replaced by an AI face (FaceFusion); avatar = description-built signs (handshape set + location + movement + palm + face). FaceFusion 3.9.2 installed on the office PC (`C:\Users\admin\facefusion-app`, conda env `facefusion`). Intel graphics (DirectML) ran out of memory, so it runs on CPU: `python facefusion.py run --open-browser --execution-providers cpu --video-memory-strategy strict --face-mask-types box occlusion`. Settings: face_swapper only (hyperswap_1a_256), weight 1 (UI resets to 0.5 on reload), face selector mode "one", occlusion mask on. First test on MOTHER dictionary clip: signing untouched, but face weight was 0.5; second run unchanged face (likely selector mode "reference"); to re-test.
+**Checks:** MOTHER clip processed without glitches (Frank).
+**Half-done:** Face swap identity strength not confirmed yet. Wan2.2-Animate test not started. Handshape set not started.
+**Next:** Frank: install FaceFusion on the laptop (same steps; `install.py cuda@12` if NVIDIA), link this task to the laptop, record 5 test signs (YOU, HOW, MOTHER, TEA, FRIEND), run face swap. Claude: check results; then Wan full-body test; then handshape set on Dayya.
+**Needs from Frank:** AI face image (Leonardo AI), own test recordings, Dayya-v0.2-face.vrm from Computer B.
+
+## 2026-12-04 (PKT), 36th entry: Computer A (cloud session)
+**Did:** Frank: "How are you?" hands go into the body; face looks angry. (1) Contact fitting near the face used video depth (unreliable: MOTHER's touching hand measured behind the nose) scaled by Dayya's big head, putting fingertips inside her face on several signs. New `faceDepthFromArms` (retarget.js, default on): depth near the face from the arm angles. (2) Wh-question face = ASL lowered brows at 80%, read as angry; off (`WH_BROWS = false`), decision logged. All 775 signs re-converted (Dayya, MetaPerson).
+**Checks:** fingertip in front of eye centre (face surface ~7 cm): DAUGHTER 1.6→11.3, SISTER 2.8→12.5, MOTHER 2.7→8.9, TEA 3.6→6.9 cm. 80 random signs: no measure worse. test.html 68/68. Images: docs/img/how-are-you-2026-12-04.png.
+**Half-done:** p205 (face) set still old; re-run on office PC.
+**Next:** Frank re-tests "How are you?" and others on the HFAD set; Deaf tester for question faces.
+**Needs from Frank:** start-lab.bat restart for p205.
+
 ## 2026-12-04 (PKT), 35th entry: Computer A (cloud session)
 **Did:** Accuracy check (docs/ACCURACY-CHECK.md): measured each pipeline stage against the dictionary videos. Found two more pipeline bugs: (1) arm fade-in 0.35 s made Dayya ~9 frames late at the start of every sign; (2) a hand seen by the hand tracker but not the body tracker had its arm relaxed. Fixed (`presenceSeconds`, `handMeansArm`), signs end before the hands drop to rest (sequencer), all 775 signs re-converted for Dayya and MetaPerson.
 **Checks:** 80 random signs, 90th-percentile error: forearm 74→16°, finger MCP 23→11°, PIP 26→12°, thumb 12→6°, palm 41→15°. test.html 68/68. Visual comparison image in docs/img.

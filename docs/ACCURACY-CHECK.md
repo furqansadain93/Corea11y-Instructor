@@ -50,3 +50,9 @@ Both, but **most of the visible error was ours**: three pipeline bugs (fade-in, 
 - `sequencer.js`: a sign in a sentence ends before the hands drop back to rest (60% raised, max 40% cut).
 - All 775 signs re-converted: `library/signs/slt.bundle.json.gz` (Dayya), `slt@MetaPerson-A.bundle.json.gz`.
 - p205 (face) set still to be re-converted on the office PC with the new importer.
+
+## Follow-up: hands into the body, angry face ("How are you?", same day)
+
+- **Hands pulled into the face/body.** Near the face, contact fitting placed the hand relative to Dayya's eyes *including depth*. The videos' depth can't tell touching from in front (MediaPipe put MOTHER's touching hand behind the nose and YOU's hand level with it), and Dayya's big head magnified the error. Result: fingertips only 1.6–3.6 cm in front of her eye centre on DAUGHTER, SISTER, MOTHER, TEA, while her face surface is ~7 cm in front of it, so the fingers were inside her face. Fix (`faceDepthFromArms`, default on): near the face, place the hand across and up/down by the face, but take its distance in front of the body from the arm angles. Now 6.9–12.5 cm, at or just in front of the face surface. 80 random signs: no measure got worse (upper arm 15→14°, forearm 16→15°).
+- **Angry face.** "What/where/how" questions lowered the brows to 80%: the ASL wh-question face, never confirmed for PSL, and on Dayya it read as angry. Turned off (`WH_BROWS = false` in sequencer.js) until the Deaf tester says what PSL does. The dictionary videos show single words, so they never show question faces.
+- All 775 signs re-converted again. Picture: `docs/img/how-are-you-2026-12-04.png`.

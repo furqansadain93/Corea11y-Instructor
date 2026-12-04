@@ -276,10 +276,15 @@ export function questionMarking(kind, names, forwardSign) {
 
 // Face for a question, using what the avatar has: VRoid brow shapes first,
 // then the 52 face shapes, then the basic "surprised" preset.
+export const WH_BROWS = false;
 export function questionFace(kind, names) {
   if (!kind) return null;
   const has = (n) => names.includes(n);
   if (kind === 'wh-question') {
+    // Lowered brows are the ASL wh-question face; not confirmed for PSL, and
+    // on Dayya it read as angry (Frank, 2026-12-04). No brow change until the
+    // Deaf tester says what PSL does; the small head tilt stays.
+    if (!WH_BROWS) return null;
     if (has('browsDown')) return { browsDown: 0.8 };
     if (has('Fcl_BRW_Angry')) return { Fcl_BRW_Angry: 0.45 };
     if (has('browDownLeft')) return { browDownLeft: 0.5, browDownRight: 0.5 };

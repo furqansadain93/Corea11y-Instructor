@@ -292,6 +292,7 @@ export class Retargeter {
    */
   apply(frame, opts = {}) {
     const torsoAmount = opts.torso ?? 1;
+    this.faceDepthFromArms = opts.faceDepthFromArms ?? true;
     // 'arms' (default): scale the signer's hand positions by arm length.
     // 'shoulders': by shoulder width, for videos cropped at the waist where
     // the elbows are out of the picture and arm length can't be measured.
@@ -753,6 +754,12 @@ export class Retargeter {
         const w = 1 - smoothstep(near, far, K_s.distanceTo(eyes));
         if (w > 0) {
           const faceT = this.avatarEyes().mid.addScaledVector(K_s.clone().sub(eyes), faceScale);
+          // Single-camera depth can't tell a hand touching the face from one
+          // held in front of it (measured on the dictionary videos), and the
+          // face scale magnifies that error. Near the face, place the hand
+          // across and up/down by the face, but keep its distance in front
+          // of the body from the arm angles.
+          if (this.faceDepthFromArms) faceT.addScaledVector(this.forward, target.clone().sub(faceT).dot(this.forward));
           target.lerp(faceT, w);
         }
       }
