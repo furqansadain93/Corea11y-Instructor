@@ -93,6 +93,14 @@ export function activeWindow(data, relaxed, { raised = 0.3, lead = 0.12, still =
   let i1 = Math.min(n - 1, last + Math.round(settle * fps));
   if (i1 - i0 < 4) { i0 = Math.max(0, i0 - 2); i1 = Math.min(n - 1, i1 + 2); }
   reach = Math.min(Math.max(reach, i0), i0 + Math.floor(0.4 * (i1 - i0)));
+  // Where the sign ends inside a sentence: before the hands drop back to rest
+  // (the last frame still 60% raised), never cutting more than 40% of the sign.
+  let leave = -1;
+  for (let i = i1; i > reach; i--) if (away[i] >= away[lo] + 0.6 * (peak - away[lo])) { leave = i; break; }
+  if (leave > 0) {
+    const end = Math.min(n - 1, leave + Math.round(0.08 * fps));
+    i1 = Math.max(end, reach + 4, i0 + Math.ceil(0.6 * (i1 - i0)));
+  }
   return [Math.max(0, i0), i1, reach];
 }
 

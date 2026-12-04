@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-04 (PKT), 35th entry: Computer A (cloud session)
+**Did:** Accuracy check (docs/ACCURACY-CHECK.md): measured each pipeline stage against the dictionary videos. Found two more pipeline bugs: (1) arm fade-in 0.35 s made Dayya ~9 frames late at the start of every sign; (2) a hand seen by the hand tracker but not the body tracker had its arm relaxed. Fixed (`presenceSeconds`, `handMeansArm`), signs end before the hands drop to rest (sequencer), all 775 signs re-converted for Dayya and MetaPerson.
+**Checks:** 80 random signs, 90th-percentile error: forearm 74→16°, finger MCP 23→11°, PIP 26→12°, thumb 12→6°, palm 41→15°. test.html 68/68. Visual comparison image in docs/img.
+**Half-done:** p205 (face) bundle must be re-converted on the office PC with the new importer.
+**Next:** Frank tests sentences on Dayya. Remaining error is mostly data (missed hands, depth, fingers): own front+side recordings.
+**Needs from Frank:** start-lab.bat restart so the p205 conversion can run.
+
 ## 2026-12-04 (PKT), 34th entry: Computer A (cloud session)
 **Did:** Researched proven text-to-sign systems (Signapse, VLibras, Hand Talk, Paula, RAI LIS/Rosetta, ISL HamNoSys, sign.mt): same flow as ours; accuracy comes from purpose-made sign data (own Deaf signer video, animators + Deaf review, mocap), not from tracking dictionary videos. Doc "Proven text-to-sign systems vs Corea11y" (Claude Docs). Also doc "How Corea11y turns text into signs". Sequencer: joins 0.22 → 0.5 s (Deaf ASL viewers preferred ~0.5 s avatar transitions, ASSETS 2021). Found the joins were already ~0.5 s but blended INTO the next sign while it played, smearing its first ~0.6 s. New `reachThenSign`: inside a sentence the hands travel to where the next sign starts (60% raised, slowest frame, at most 40% into the window), then the whole sign plays. `activeWindow` returns `[i0, i1, reach]`.
 **Checks:** test.html 68/68 (Dayya). Sentences ~0.4 s longer (Do you like school? 5.63 → 6.00 s). Rise skipped per sign: median 0.48 s (32% of window); 83 of 775 signs hit the 40% cap (tester to watch these). Frame strip looks continuous, no drop to rest.

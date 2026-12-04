@@ -19,6 +19,8 @@ Phase 1 MVP (see `docs/PHASE1.md`, `library/phase1.json`, review sheet https://c
 - [x] MetaPerson avatar tried (`avatars/MetaPerson-A.vrm`); back to Dayya for Phase 1 (2026-12-04)
 - [ ] Copy `Dayya-v0.2-face.vrm` from Computer B; make it the default avatar
 - [x] Joins: hands travel to the next sign's start, then the whole sign plays (0.5 s minimum)
+- [x] Accuracy check (docs/ACCURACY-CHECK.md): fade-in and arm-off bugs fixed, all signs re-converted (errors roughly halved to quartered)
+- [ ] Re-convert p205 (face) with the new importer on the office PC
 - [ ] Record our own signer for Phase 1 with front + side camera (proven systems use purpose-made sign data)
 - [x] Signs fitted to MetaPerson A (`slt@MetaPerson-A`): hands reach the face
 - [ ] person205 face conversion fitted to MetaPerson (`p205@MetaPerson-A`): `__import.startHolistic({ avatar: 'MetaPerson-A.vrm' })`

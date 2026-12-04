@@ -484,9 +484,16 @@ export class Retargeter {
       const vis = (i) => (pose ? pose[i].visibility ?? 1 : 0);
       // The wrist must be seen; the elbow may be just out of the picture
       // (signer videos are often cropped at the waist) and is then solved by IK.
-      const armSeen = !!pose && vis(POSE[`${side}Wrist`]) > 0.5 && vis(POSE[`${side}Elbow`]) > 0.25;
       const handSeen = !!(frame.hands && frame.hands[side]);
-      const rate = dt / 0.35; // about a third of a second to relax or come back
+      // A hand the hand tracker sees counts as a seen arm even when the body
+      // tracker is unsure of the wrist (hands in front of the chest often are).
+      const armSeen = !!pose && (vis(POSE[`${side}Wrist`]) > 0.5 || (handSeen && opts.handMeansArm)) && vis(POSE[`${side}Elbow`]) > 0.25;
+      // Live tracking: about a third of a second to relax or come back, so a
+      // hand that flickers in and out doesn't snap. Offline imports pass a
+      // shorter time: the whole video is known, and a slow fade-in made the
+      // avatar's arm arrive late at the start of every sign.
+      const fadeS = opts.presenceSeconds ?? 0.35;
+      const rate = fadeS > 0 ? dt / fadeS : 1;
       pr.arm = armSeen ? Math.min(1, pr.arm + rate) : Math.max(0, pr.arm - rate);
       pr.hand = handSeen ? Math.min(1, pr.hand + rate * 2) : Math.max(0, pr.hand - rate);
       const armW = 1 - pr.arm;

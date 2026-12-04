@@ -161,12 +161,26 @@ export function cleanRotations(m, { spikeDeg = 40, maxSpike = 4, radius = 2 } = 
   return m;
 }
 
-export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = true, contact = true, imageXY = true, faceGain = 1, applyOpts = {}, source = {} } = {}) {
+// Option (off by default): when a hand is seen, use the hand tracker's wrist in
+// the picture for the body's wrist too (they are often 20-60 px apart on
+// 640x480 dictionary videos). Tested 2026-12-04: no clear gain, so not used.
+function wristFromHand(r) {
+  if (!r.poseImg) return;
+  for (const [side, k] of [['left', 15], ['right', 16]]) {
+    const h = r.hands[side];
+    if (!h || !h.img?.[0]) continue;
+    r.poseImg[k] = { x: h.img[0].x, y: h.img[0].y, z: 0, visibility: Math.max(r.poseImg[k].visibility ?? 0, 0.9) };
+    if (r.pose?.[k]) r.pose[k] = { ...r.pose[k], visibility: Math.max(r.pose[k].visibility ?? 0, 0.9) };
+  }
+}
+
+export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = true, contact = true, imageXY = true, handWrist = false, faceGain = 1, applyOpts = {}, source = {} } = {}) {
   const rt = stage.retargeter;
   const preset = SMOOTHING_PRESETS[smoothing];
   const smoother = preset ? new LandmarkSmoother(preset) : null;
   const decoded = rawSign.frames.map((enc) => {
     const r = decodeRaw(enc);
+    if (handWrist) wristFromHand(r);
     if (imageXY) r.pose = bodyFromImage(r);
     return r;
   });
@@ -200,7 +214,10 @@ export function rawSignToMotion(stage, rawSign, { smoothing = 'off', clean = tru
       frame.img.face = r.face.landmarks;
       if (!faceBase) { calibrate = true; faceBase = { ...(r.blendshapes || {}) }; }
     }
-    rt.apply(frame, { contact, scaleBy: 'shoulders', calibrate, ...applyOpts });
+    // presenceSeconds: offline the whole video is known, so arms and hands
+    // follow the signer at once instead of fading in over 0.35 s (live default),
+    // which made the avatar late at the start of every sign.
+    rt.apply(frame, { contact, scaleBy: 'shoulders', calibrate, presenceSeconds: 0.08, handMeansArm: true, ...applyOpts });
     // Face: the signer's first frame counts as their neutral face.
     const exprs = r.blendshapes ? mapBlendshapes(r.blendshapes, names, { gain: faceGain, base: faceBase }) : {};
     const gaze = r.blendshapes ? gazeFromBlendshapes(r.blendshapes) : null;
