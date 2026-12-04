@@ -16,8 +16,13 @@ Format: `- [Computer] [date] area — what`
 
 Phase 1 MVP (see `docs/PHASE1.md`, `library/phase1.json`, review sheet https://claude.ai/artifact/Warx4oWwpM6ghhne8Pxg1f):
 
-- [ ] MetaPerson avatar (GLB with blendshapes) → `glb_to_vrm.py` → avatars/; check 52 face shapes
-- [ ] person205 face conversion (`p205` bundle)
+- [x] MetaPerson avatar tried (`avatars/MetaPerson-A.vrm`); back to Dayya for Phase 1 (2026-12-04)
+- [ ] Copy `Dayya-v0.2-face.vrm` from Computer B; make it the default avatar
+- [x] Joins: hands travel to the next sign's start, then the whole sign plays (0.5 s minimum)
+- [ ] Record our own signer for Phase 1 with front + side camera (proven systems use purpose-made sign data)
+- [x] Signs fitted to MetaPerson A (`slt@MetaPerson-A`): hands reach the face
+- [ ] person205 face conversion fitted to MetaPerson (`p205@MetaPerson-A`): `__import.startHolistic({ avatar: 'MetaPerson-A.vrm' })`
+- [ ] MetaPerson: joined hands (3.5 cm gap) and straight-arm forearm twist (22.6°) checks fail; tune for its proportions
 - [ ] Review mode in the lab (video + avatar side by side, 5 checks, rating, saves `library/phase1-review.json`)
 - [ ] Correction tool (per-sign handshape / location / palm / face / trim overrides)
 - [ ] Tester reviews the 241 dataset signs

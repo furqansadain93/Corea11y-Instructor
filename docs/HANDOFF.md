@@ -15,6 +15,34 @@ Template:
 
 ---
 
+## 2026-12-04 (PKT), 34th entry: Computer A (cloud session)
+**Did:** Researched proven text-to-sign systems (Signapse, VLibras, Hand Talk, Paula, RAI LIS/Rosetta, ISL HamNoSys, sign.mt): same flow as ours; accuracy comes from purpose-made sign data (own Deaf signer video, animators + Deaf review, mocap), not from tracking dictionary videos. Doc "Proven text-to-sign systems vs Corea11y" (Claude Docs). Also doc "How Corea11y turns text into signs". Sequencer: joins 0.22 → 0.5 s (Deaf ASL viewers preferred ~0.5 s avatar transitions, ASSETS 2021). Found the joins were already ~0.5 s but blended INTO the next sign while it played, smearing its first ~0.6 s. New `reachThenSign`: inside a sentence the hands travel to where the next sign starts (60% raised, slowest frame, at most 40% into the window), then the whole sign plays. `activeWindow` returns `[i0, i1, reach]`.
+**Checks:** test.html 68/68 (Dayya). Sentences ~0.4 s longer (Do you like school? 5.63 → 6.00 s). Rise skipped per sign: median 0.48 s (32% of window); 83 of 775 signs hit the 40% cap (tester to watch these). Frame strip looks continuous, no drop to rest.
+**Half-done:** none.
+**Next:** Frank: try sentences on Dayya; tell me if signs now look complete. Record own signer (front + side camera) for Phase 1.
+**Needs from Frank:** Dayya-v0.2-face.vrm from Computer B.
+
+## 2026-12-04 (PKT), 33rd entry: Computer A (cloud session)
+**Did:** Frank found MetaPerson less accurate than Dayya even with signs fitted to it. Decision: back to Dayya for Phase 1 (DECISIONS). `avatars/avatars.json`: Dayya (navy top) first again, MetaPerson A last. Per-avatar sign sets stay in the lab (no effect on Dayya).
+**Checks:** none (list order only).
+**Half-done:** `Dayya-v0.2-face.vrm` is on Computer B only.
+**Next:** Frank: copy `avatars/Dayya-v0.2-face.vrm` from Computer B to this PC; Claude then puts it first and checks the face shapes. Frank: name 2–3 signs that look most wrong and how, to start fixing the sign data.
+**Needs from Frank:** the VRM file; worst-sign examples.
+
+## 2026-12-04 (PKT), 32nd entry: Computer A (cloud session)
+**Did:** Frank: MetaPerson hands did not reach the face. Cause: imported signs are fitted to one avatar's body when converted (contact with face/chest), and all bundles were fitted to Dayya (big anime head). Converted all 775 slt signs for MetaPerson A: `library/signs/slt@MetaPerson-A.bundle.json.gz`. Lab (`main.js`) now picks a set fitted to the loaded avatar first (`<set>@<avatar>`: p205 then slt), then Dayya's; status line warns when an avatar has no fitted set. `import.html`: `useAvatar(file)` and `startHolistic({ avatar })` save `<set>@<avatar>`. `serve.py`: allows `@` in saved names (URL-decoded, no `..`). library/signs/README explains sign sets.
+**Checks:** Closest fingertip-to-face distance on MetaPerson, Dayya-fitted vs own-fitted: MOTHER 18.7 → 2.4 cm, DAUGHTER 22.5 → 10.7, TEA 24.1 → 11.2, THIRSTY 16.5 → 8.9 (Dayya with her own set: 8.9, 13.8, 12.4, 15.6). Screenshots: hands at nose, chin, mouth, throat. test.html: 68/68 with Dayya; 65/68 with MetaPerson first (thumb→nose 1.05 cm vs 1 cm limit; joined hands 3.5 cm gap with 25% longer signer arms; straight arm with turned palm puts 22.6° twist in the forearm instead of the shoulder).
+**Half-done:** The 3 MetaPerson-specific misses above. p205 (face) set not yet fitted to MetaPerson.
+**Next:** Frank: restart start-lab.bat, then in import.html run `__import.startHolistic({ avatar: 'MetaPerson-A.vrm' })` (or ask Claude to run it) to get face + hands fitted to MetaPerson. Claude: fix the joined-hands and forearm-twist misses for MetaPerson's proportions.
+**Needs from Frank:** start-lab.bat restart.
+
+## 2026-12-04 (PKT), 31st entry: Computer A (cloud session)
+**Did:** Frank made a MetaPerson avatar (own selfie, free export, GLB, ARKit). Converted it: `avatars/MetaPerson-A.vrm` (54 bones, 51 ARKit face shapes as custom expressions plus 13 presets, bone look-at for gaze); source kept as `avatars/MetaPerson-A-source.glb`; listed first in `avatars/avatars.json`. `glb_to_vrm.py`: handles the "mixamorig:" bone prefix (MetaPerson) and adds VRM look-at when the model has eye bones. Licence note added to DECISIONS (free export is non-commercial).
+**Checks:** In the lab (headless): avatar loads with 64 expressions and look-at; question face (brows up, eyes wide, jaw) and frown visibly move the face; "Do you like school?" signs YOU LIKE SCHOOL QUESTION-MARK on it with fingers and arms working. T-pose, faces +Z, 1.7 m.
+**Half-done:** Lighting is flat on the realistic skin (studio light tuning later). tongueOut shape not in the export (not needed). person205 face conversion still waiting.
+**Next:** Frank: open the lab, check MetaPerson A with a few sentences; restart start-lab.bat so the person205 face conversion can run. Claude: review mode.
+**Needs from Frank:** start-lab.bat restart.
+
 ## 2026-12-04 (PKT), 30th entry: Computer A (cloud session)
 **Did:** Phase 1 MVP set up. `library/phase1.json`: 251 daily-life signs in 13 groups (241 with dataset motion, 10 placeholders to record) plus 46 everyday words missing from the dataset (sorry, please, yes, eat, drink, water, why, hungry...). Made by `tools/avatar-lab/scripts/make_phase1.py`. `docs/PHASE1.md`: what "done" means per sign (5 checks + rating, tester decides), fix ladder, MVP go/no-go test, tools to build, order and timing. Tester review sheet (Claude Sheets, private): https://claude.ai/artifact/Warx4oWwpM6ghhne8Pxg1f (Review: one row per sign with Yes/No dropdowns, rating, automatic verdict and counts; To record: 56 words with checkboxes). Decision recorded. Checked two sources Frank sent: Bakhtyar12/Pakistani-Sign-Language (Hugging Face, MIT, 104 MB of 30-frame hand+pose landmark sequences, no face, wrist-relative, no videos) and the sign-language-translator build guide (same data we already use).
 **Checks:** sheet verdict formula tested (all Yes + 5 → Passed; one No → Fix), then cleared.

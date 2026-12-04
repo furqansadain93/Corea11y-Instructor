@@ -39,11 +39,20 @@
       // Convert a folder of holistic recordings (body + hands + face of one
       // person) into a sign bundle saved as library/signs/<set>.bundle.json.gz.
       // Runs in the background; poll window.__import.job for progress.
-      startHolistic({ folder = 'person205', set = 'p205', person = 'person205', limit = 0 } = {}) {
+      // avatar: file name in avatars/ (e.g. 'MetaPerson-A.vrm') to convert for
+      // that avatar's body; the set is then saved as <set>@<avatar name>.
+      async useAvatar(file) {
+        const list = await listProjectAvatars();
+        const a = list.find((x) => x.url.endsWith('/' + file)) || list[0];
+        await stage.loadAvatar(a.url);
+        return a.url.split('/').pop().replace(/\.vrm$/i, '');
+      },
+      startHolistic({ folder = 'person205', set = 'p205', person = 'person205', limit = 0, avatar = null } = {}) {
         const job = { set, done: 0, total: 0, skipped: 0, errors: [], finished: false, saved: null };
         window.__import.job = job;
         (async () => {
           try {
+            if (avatar) { const key = await window.__import.useAvatar(avatar); if (!/^Dayya/i.test(key)) set = `${set}@${key}`; job.set = set; }
             const status = document.getElementById('status');
             const dict = await (await fetch('../../library/dictionary.json', { cache: 'no-store' })).json();
             const labelToId = new Map();
@@ -72,7 +81,7 @@
             }
             const bundle = { format: 'corea11y-motion-bundle', version: 1, source: `sign-language-translator datasets pk-hfad-1 ${person} (CC BY 4.0)`, motions };
             const gz = await gzipJson(bundle);
-            const res = await fetch(`../../library/signs/${set}.bundle.json.gz`, { method: 'PUT', body: gz });
+            const res = await fetch(`../../library/signs/${encodeURIComponent(set)}.bundle.json.gz`, { method: 'PUT', body: gz });
             job.saved = res.ok ? `library/signs/${set}.bundle.json.gz (${(gz.length / 1e6).toFixed(1)} MB)` : `save failed: ${res.status} (restart the lab with start-lab.bat)`;
             status.textContent = `Done: ${job.done} signs. ${job.saved}`;
           } catch (e) {

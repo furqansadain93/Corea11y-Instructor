@@ -1,4 +1,4 @@
-"""Turn a rigged human GLB (Avaturn, Mixamo-style bone names) into a VRM 1.0
+"""Turn a rigged human GLB (Avaturn, MetaPerson, Mixamo-style bone names, with or without the "mixamorig:" prefix) into a VRM 1.0
 avatar the Avatar Lab can load: adds the VRM humanoid bone map and basic
 metadata, and maps the 52 ARKit face shapes to VRM expressions if the model has
 them. Nothing in the mesh is changed.
@@ -45,7 +45,10 @@ def main(src, dst, name):
     j = json.loads(b[20:20 + n])
     rest = b[20 + n:]
     nodes = j['nodes']
-    by_name = {nd.get('name'): i for i, nd in enumerate(nodes)}
+    by_name = {}
+    for i, nd in enumerate(nodes):
+        nm = nd.get('name') or ''
+        by_name.setdefault(nm.split(':')[-1], i)  # 'mixamorig:Hips' -> 'Hips'
     human = {vrm: {'node': by_name[src_name]} for src_name, vrm in BONES.items() if src_name in by_name}
     missing = [v for v in ('hips', 'spine', 'head', 'leftUpperArm', 'leftLowerArm', 'leftHand', 'rightUpperArm', 'rightLowerArm', 'rightHand',
                            'leftUpperLeg', 'leftLowerLeg', 'leftFoot', 'rightUpperLeg', 'rightLowerLeg', 'rightFoot') if v not in human]
@@ -86,6 +89,12 @@ def main(src, dst, name):
             'modification': 'prohibited', 'otherLicenseUrl': '',
         },
         'humanoid': {'humanBones': human},
+        **({'lookAt': {'type': 'bone', 'offsetFromHeadBone': [0, 0.06, 0],
+                       'rangeMapHorizontalInner': {'inputMaxValue': 90, 'outputScale': 10},
+                       'rangeMapHorizontalOuter': {'inputMaxValue': 90, 'outputScale': 10},
+                       'rangeMapVerticalDown': {'inputMaxValue': 90, 'outputScale': 10},
+                       'rangeMapVerticalUp': {'inputMaxValue': 90, 'outputScale': 10}}}
+           if 'leftEye' in human and 'rightEye' in human else {}),
         'expressions': {'preset': expressions, 'custom': custom},
     }
     js = json.dumps(j, separators=(',', ':')).encode()

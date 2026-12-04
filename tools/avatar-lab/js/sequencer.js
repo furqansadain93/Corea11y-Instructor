@@ -8,13 +8,14 @@ const FPS = 30;
 export const TIMING = {
   startHold: 0.35, // rest before the first sign
   intoFirst: 0.4, // rest -> first sign
-  between: 0.22, // sign -> sign
+  between: 0.5, // sign -> sign (Deaf ASL viewers preferred ~0.5 s avatar transitions over the human 0.23 s: Al-khazraji et al., ASSETS 2021)
   betweenLetters: 0.08, // letter -> letter inside a spelled word
   outOfLast: 0.45, // last sign -> rest
   endHold: 0.3,
   questionHold: 0.4, // a question holds its last sign
   maxTurn: 320, // degrees per second
   datasetSpeed: 1.3,
+  reachThenSign: true, // inside a sentence: hands travel to the next sign's start, then the whole sign plays
   joinSigns: true, // dictionary recordings: drop the raise-from-rest and the final hold inside sentences // dictionary videos are signed slowly and clearly; play a little faster in sentences
 };
 
@@ -81,10 +82,18 @@ export function activeWindow(data, relaxed, { raised = 0.3, lead = 0.12, still =
   let last = n - 1;
   while (last > i0 && smooth[last] < still) last--;
   const fps = (n - 1) / Math.max(1e-3, fr[n - 1].t - fr[0].t);
+  // Where the sign itself starts: the hands have risen most of the way and
+  // pause (slowest moment) before the sign's own movement. Inside a sentence
+  // the hands travel straight here from the previous sign.
+  let reach = away.findIndex((a, i) => i >= i0 && a >= away[lo] + 0.6 * (peak - away[lo]));
+  if (reach < 0) reach = i0;
+  const look = Math.min(last, reach + Math.round(0.3 * fps));
+  for (let i = reach + 1; i <= look; i++) if (smooth[i] < smooth[reach]) reach = i;
   i0 = Math.max(0, i0 - Math.round(lead * fps)); // keep the start of the movement
   let i1 = Math.min(n - 1, last + Math.round(settle * fps));
   if (i1 - i0 < 4) { i0 = Math.max(0, i0 - 2); i1 = Math.min(n - 1, i1 + 2); }
-  return [Math.max(0, i0), i1];
+  reach = Math.min(Math.max(reach, i0), i0 + Math.floor(0.4 * (i1 - i0)));
+  return [Math.max(0, i0), i1, reach];
 }
 
 /**
@@ -153,9 +162,14 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
   clips.forEach((clip, ci) => {
     const dataset = !!clip.data.source?.dataset;
     let fr;
+    // Inside a sentence (not the first sign) a dictionary sign starts where the
+    // hands reach it: the transition carries them there, then the whole sign
+    // plays. (Blending into a sign that is already playing smeared its start.)
+    let reachFirst = false;
     if (dataset && timing.joinSigns) {
-      const [i0, i1] = activeWindow(clip.data, relaxed);
-      fr = clip.data.frames.slice(i0, i1 + 1);
+      const [i0, i1, reach] = activeWindow(clip.data, relaxed);
+      reachFirst = ci > 0 && timing.reachThenSign;
+      fr = clip.data.frames.slice(reachFirst ? reach : i0, i1 + 1);
     } else {
       fr = trimIdle(clip.data, relaxed);
     }
@@ -167,7 +181,7 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
     const firstQ = toFull(clip, fr[0]);
     let turn = 0;
     prevQ.forEach((x, j) => { turn = Math.max(turn, _a.fromArray(x).angleTo(_b.fromArray(firstQ[j])) * 180 / Math.PI); });
-    const D = Math.min(0.6, Math.max(minGap, turn / timing.maxTurn));
+    const D = Math.min(reachFirst ? 0.7 : 0.6, Math.max(minGap, turn / timing.maxTurn));
     // The next sign already starts moving during the transition (signers
     // don't stop between signs): blend from the previous pose into the next
     // sign as it plays, so there is no pause-then-go.
@@ -175,7 +189,7 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
     const steps = Math.max(1, Math.round(D * FPS));
     for (let st = 1; st <= steps; st++) {
       t += 1 / FPS;
-      const local = Math.min(end, base + (t - t0) * speed);
+      const local = reachFirst ? base : Math.min(end, base + (t - t0) * speed);
       const k = ease(st / steps);
       const nx = poseAt(clip, fr, local);
       const q = prevQ.map((x, j) => _a.fromArray(x).slerp(_b.fromArray(nx.q[j]), k).toArray());
@@ -183,11 +197,12 @@ export function sequence(clips, relaxed, { face = null, question = null, timing 
       for (const key of new Set([...Object.keys(prevE), ...Object.keys(nx.e)])) e[key] = (prevE[key] ?? 0) * (1 - k) + (nx.e[key] ?? 0) * k;
       push(q, e);
     }
-    // Rest of the sign, at the clip's own pace.
-    let local = Math.min(end, base + (t - t0) * speed);
+    // Rest of the sign, at the clip's own pace (the whole sign after a reach).
+    const playFrom = reachFirst ? t : t0;
+    let local = Math.min(end, base + (t - playFrom) * speed);
     while (local < end - 1e-6) {
       t += 1 / FPS;
-      local = Math.min(end, base + (t - t0) * speed);
+      local = Math.min(end, base + (t - playFrom) * speed);
       const nx = poseAt(clip, fr, local);
       push(nx.q, nx.e);
     }

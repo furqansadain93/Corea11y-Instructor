@@ -77,12 +77,29 @@ function download(blob, name) {
 
 // ---------- Avatar ----------
 
+// Signs are converted to motion for one avatar's body (so hands meet the face
+// and chest). A set made for a specific avatar is saved as
+// library/signs/<set>@<avatar file name>.bundle.json.gz and used when that avatar
+// is loaded; otherwise the plain <set> bundle (made for Dayya) is used.
+let avatarKey = '';
+const avatarKeyOf = (source) => (typeof source === 'string' ? source.split('/').pop() : source?.name || '').replace(/\.vrm$/i, '');
+
+async function hasOwnSigns(key) {
+  if (!key || /^Dayya/i.test(key)) return true;
+  try {
+    const r = await fetch(new URL(`signs/slt@${key}.bundle.json.gz`, LIBRARY_URL), { method: 'HEAD' });
+    return r.ok;
+  } catch { return false; }
+}
+
 async function loadAvatar(source, label) {
   try {
     status(`Loading ${label}…`);
     await stage.loadAvatar(source);
+    avatarKey = avatarKeyOf(source);
     resetNeutral();
-    status(`${label} loaded. ${avatarReport()}`);
+    const own = await hasOwnSigns(avatarKey);
+    status(`${label} loaded. ${avatarReport()}${own ? '' : ' Signs: not yet converted for this avatar (they were made for Dayya), so hands may miss the face. Ask Claude to convert the sign set for it.'}`);
   } catch (e) {
     console.error(e);
     status(`Could not load the avatar: ${e.message}`, true);
@@ -632,7 +649,7 @@ async function loadBundle(name) {
   return JSON.parse(text);
 }
 async function fromBundle(file) {
-  const m = file.match(/^signs\/([a-z0-9-]+)\/(.+)\.motion\.json$/i);
+  const m = file.match(/^signs\/([A-Za-z0-9@._-]+)\/(.+)\.motion\.json$/);
   if (!m) return null;
   if (!bundles.has(m[1])) bundles.set(m[1], loadBundle(m[1]).catch(() => null));
   const b = await bundles.get(m[1]);
@@ -646,7 +663,7 @@ const signSet = () => document.getElementById('selSignSet')?.value || 'p205';
 
 async function clipFor(id) {
   if (clipCacheAvatar !== stage.vrm) { clipCache.clear(); clipCacheAvatar = stage.vrm; }
-  const key = `${signSet()}:${id}`;
+  const key = `${avatarKey}:${signSet()}:${id}`;
   if (clipCache.has(key)) return clipCache.get(key);
   const d = dictIndex.dict;
   let entry;
@@ -662,8 +679,17 @@ async function clipFor(id) {
   let data;
   if (entry?.file) {
     const m = entry.file.match(/^signs\/slt\/(.+)\.motion\.json$/);
-    const packed = (m && signSet() !== 'slt' ? await fromBundle(`signs/${signSet()}/${m[1]}.motion.json`) : null)
-      || await fromBundle(entry.file);
+    // Conversions made for this avatar's body first (so hands meet the face),
+    // then the ones made for Dayya.
+    const sets = signSet() !== 'slt' ? [signSet(), 'slt'] : ['slt'];
+    let packed = null;
+    if (m) {
+      for (const set of [...(avatarKey ? sets.map((x) => `${x}@${avatarKey}`) : []), ...sets]) {
+        packed = await fromBundle(`signs/${set}/${m[1]}.motion.json`);
+        if (packed) break;
+      }
+    }
+    packed = packed || await fromBundle(entry.file);
     if (packed) {
       data = validateMotion(packed);
     } else {
@@ -930,4 +956,4 @@ requestAnimationFrame(loop);
 updateButtons();
 
 // Hooks for the automatic checks in test.html.
-window.__lab = { stage, get motion() { return motion; }, set motion(m) { motion = m; updateButtons(); }, applyMotionAt, checkSentence, signTranslation, get mode() { return mode; } };
+window.__lab = { stage, get avatarKey() { return avatarKey; }, get motion() { return motion; }, set motion(m) { motion = m; updateButtons(); }, applyMotionAt, checkSentence, signTranslation, get mode() { return mode; } };

@@ -8,9 +8,10 @@ Usage (from the repo root): py tools/avatar-lab/serve.py 8181
 import http.server
 import os
 import re
+import urllib.parse
 import sys
 
-ALLOWED = re.compile(r'^/library/signs/[A-Za-z0-9_.-]+\.(json|json\.gz)$')
+ALLOWED = re.compile(r'^/library/signs/[A-Za-z0-9_.@-]+\.(json|json\.gz)$')
 
 
 class LabHandler(http.server.SimpleHTTPRequestHandler):
@@ -19,12 +20,13 @@ class LabHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_PUT(self):
-        if self.client_address[0] not in ('127.0.0.1', '::1') or not ALLOWED.match(self.path):
+        target = urllib.parse.unquote(self.path)
+        if self.client_address[0] not in ('127.0.0.1', '::1') or not ALLOWED.match(target) or '..' in target:
             self.send_error(403, 'Saving is only allowed into library/signs/')
             return
         length = int(self.headers.get('Content-Length', 0))
         data = self.rfile.read(length)
-        path = os.path.join(os.getcwd(), self.path.lstrip('/').replace('/', os.sep))
+        path = os.path.join(os.getcwd(), target.lstrip('/').replace('/', os.sep))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as f:
             f.write(data)
