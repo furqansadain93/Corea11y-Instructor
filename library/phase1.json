@@ -1,0 +1,3292 @@
+{
+ "format": "corea11y-phase1",
+ "version": 1,
+ "note": "Phase 1 MVP vocabulary: daily life. A sign is done only when the Deaf tester passes it on the avatar (see docs/PHASE1.md). status: todo | fixing | passed | dropped.",
+ "counts": {
+  "signs": 251,
+  "fromDataset": 241,
+  "placeholders": 10,
+  "toRecord": 46
+ },
+ "signs": [
+  {
+   "id": "HELLO",
+   "category": "greetings & courtesy",
+   "words": [
+    "hello",
+    "hi"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "THANK-YOU",
+   "category": "greetings & courtesy",
+   "words": [
+    "thank you",
+    "thanks"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "WELCOME",
+   "category": "greetings & courtesy",
+   "words": [
+    "welcome"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "welcome(reception)",
+   "status": "todo"
+  },
+  {
+   "id": "EXCUSE",
+   "category": "greetings & courtesy",
+   "words": [
+    "excuse"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "excuse(justification)",
+   "status": "todo"
+  },
+  {
+   "id": "RESPECT",
+   "category": "greetings & courtesy",
+   "words": [
+    "respect",
+    "respectful"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "respect",
+   "status": "todo"
+  },
+  {
+   "id": "GOOD",
+   "category": "greetings & courtesy",
+   "words": [
+    "good",
+    "great"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "good",
+   "status": "todo"
+  },
+  {
+   "id": "MORNING",
+   "category": "greetings & courtesy",
+   "words": [
+    "morning"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "morning",
+   "status": "todo"
+  },
+  {
+   "id": "EVENING",
+   "category": "greetings & courtesy",
+   "words": [
+    "evening"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "evening",
+   "status": "todo"
+  },
+  {
+   "id": "NIGHT",
+   "category": "greetings & courtesy",
+   "words": [
+    "night"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "night",
+   "status": "todo"
+  },
+  {
+   "id": "I",
+   "category": "people & pronouns",
+   "words": [
+    "i"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "i(me)",
+   "status": "todo"
+  },
+  {
+   "id": "ME",
+   "category": "people & pronouns",
+   "words": [
+    "me"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "me",
+   "status": "todo"
+  },
+  {
+   "id": "MY",
+   "category": "people & pronouns",
+   "words": [
+    "my",
+    "mine"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mera",
+   "status": "todo"
+  },
+  {
+   "id": "YOU",
+   "category": "people & pronouns",
+   "words": [
+    "you"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "aap",
+   "status": "todo"
+  },
+  {
+   "id": "YOUR",
+   "category": "people & pronouns",
+   "words": [
+    "your",
+    "yours"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tmhara",
+   "status": "todo"
+  },
+  {
+   "id": "WE",
+   "category": "people & pronouns",
+   "words": [
+    "we"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "we",
+   "status": "todo"
+  },
+  {
+   "id": "US",
+   "category": "people & pronouns",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "us(we)",
+   "status": "todo"
+  },
+  {
+   "id": "OUR",
+   "category": "people & pronouns",
+   "words": [
+    "our"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "hmara",
+   "status": "todo"
+  },
+  {
+   "id": "IT",
+   "category": "people & pronouns",
+   "words": [
+    "it",
+    "this"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "it",
+   "status": "todo"
+  },
+  {
+   "id": "THAT",
+   "category": "people & pronouns",
+   "words": [
+    "that",
+    "he",
+    "she",
+    "they"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "that",
+   "status": "todo"
+  },
+  {
+   "id": "OWN",
+   "category": "people & pronouns",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "apna(zati)",
+   "status": "todo"
+  },
+  {
+   "id": "PEOPLE",
+   "category": "people & pronouns",
+   "words": [
+    "people"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "people",
+   "status": "todo"
+  },
+  {
+   "id": "MAN",
+   "category": "people & pronouns",
+   "words": [
+    "man",
+    "men",
+    "male",
+    "manly"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "male",
+   "status": "todo"
+  },
+  {
+   "id": "WOMAN",
+   "category": "people & pronouns",
+   "words": [
+    "woman",
+    "women",
+    "female",
+    "lady"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "woman",
+   "status": "todo"
+  },
+  {
+   "id": "BOY",
+   "category": "people & pronouns",
+   "words": [
+    "boy",
+    "boys"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "boy",
+   "status": "todo"
+  },
+  {
+   "id": "GIRL",
+   "category": "people & pronouns",
+   "words": [
+    "girl",
+    "girls"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "girl",
+   "status": "todo"
+  },
+  {
+   "id": "FRIEND",
+   "category": "people & pronouns",
+   "words": [
+    "friend",
+    "dost"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "friend",
+   "status": "todo"
+  },
+  {
+   "id": "NEIGHBORS",
+   "category": "people & pronouns",
+   "words": [
+    "neighbors",
+    "neighbor",
+    "neighborhood",
+    "neighbours",
+    "neighbour",
+    "neighbourhood"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "neighbors",
+   "status": "todo"
+  },
+  {
+   "id": "NAME",
+   "category": "people & pronouns",
+   "words": [
+    "name",
+    "named"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "name",
+   "status": "todo"
+  },
+  {
+   "id": "FAMILY",
+   "category": "family",
+   "words": [
+    "family"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "family",
+   "status": "todo"
+  },
+  {
+   "id": "MOTHER",
+   "category": "family",
+   "words": [
+    "mother",
+    "mom",
+    "mum",
+    "mama",
+    "ammi",
+    "ami",
+    "mommy"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mother",
+   "status": "todo"
+  },
+  {
+   "id": "FATHER",
+   "category": "family",
+   "words": [
+    "father",
+    "dad",
+    "daddy",
+    "papa",
+    "abbu",
+    "abu"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "papa",
+   "status": "todo"
+  },
+  {
+   "id": "BROTHER",
+   "category": "family",
+   "words": [
+    "brother",
+    "brothers",
+    "bhai"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "brother",
+   "status": "todo"
+  },
+  {
+   "id": "SISTER",
+   "category": "family",
+   "words": [
+    "sister",
+    "sisters",
+    "behen",
+    "bahan"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sister",
+   "status": "todo"
+  },
+  {
+   "id": "SON",
+   "category": "family",
+   "words": [
+    "son",
+    "sons",
+    "beta"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "son",
+   "status": "todo"
+  },
+  {
+   "id": "DAUGHTER",
+   "category": "family",
+   "words": [
+    "daughter",
+    "daughters",
+    "beti"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "daughter",
+   "status": "todo"
+  },
+  {
+   "id": "HUSBAND",
+   "category": "family",
+   "words": [
+    "husband",
+    "husbands",
+    "shohar"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "husband",
+   "status": "todo"
+  },
+  {
+   "id": "WIFE",
+   "category": "family",
+   "words": [
+    "wife",
+    "wives",
+    "biwi"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "wife",
+   "status": "todo"
+  },
+  {
+   "id": "GRANDFATHER-MATERNAL",
+   "category": "family",
+   "words": [
+    "nana",
+    "maternal grandfather"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "maternal-grandfather",
+   "status": "todo"
+  },
+  {
+   "id": "GRANDFATHER-PATERNAL",
+   "category": "family",
+   "words": [
+    "dada",
+    "paternal grandfather"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "paternal-grandfather",
+   "status": "todo"
+  },
+  {
+   "id": "GRANDMOTHER-MATERNAL",
+   "category": "family",
+   "words": [
+    "nani",
+    "maternal grandmother"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "maternal-grandmother",
+   "status": "todo"
+  },
+  {
+   "id": "GRANDMOTHER-PATERNAL",
+   "category": "family",
+   "words": [
+    "dadi",
+    "paternal grandmother"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "paternal-grandmother",
+   "status": "todo"
+  },
+  {
+   "id": "AUNT-KHALA",
+   "category": "family",
+   "words": [
+    "khala",
+    "maternal aunt",
+    "mothers sister"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "khalh",
+   "status": "todo"
+  },
+  {
+   "id": "AUNT-PHUPPI",
+   "category": "family",
+   "words": [
+    "phuppi",
+    "phupho",
+    "phuphi",
+    "paternal aunt",
+    "fathers sister"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "phuphi",
+   "status": "todo"
+  },
+  {
+   "id": "AUNT-MMANI",
+   "category": "family",
+   "words": [
+    "mami",
+    "mumani"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mmani",
+   "status": "todo"
+  },
+  {
+   "id": "AUNT",
+   "category": "family",
+   "words": [
+    "chachi"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "chchi",
+   "status": "todo"
+  },
+  {
+   "id": "UNCLE-CHACHA",
+   "category": "family",
+   "words": [
+    "chacha",
+    "paternal uncle",
+    "fathers brother"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "chcha",
+   "status": "todo"
+  },
+  {
+   "id": "UNCLE-MAAMOO",
+   "category": "family",
+   "words": [
+    "maamoo",
+    "mamu",
+    "mamoo",
+    "maternal uncle",
+    "mothers brother"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mamon",
+   "status": "todo"
+  },
+  {
+   "id": "UNCLE-KHALU",
+   "category": "family",
+   "words": [
+    "khalu"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "khalu",
+   "status": "todo"
+  },
+  {
+   "id": "UNCLE-PHUPHA",
+   "category": "family",
+   "words": [
+    "phupha"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "phupha",
+   "status": "todo"
+  },
+  {
+   "id": "RELATIVE",
+   "category": "family",
+   "words": [
+    "relative",
+    "relatives"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "relative(family)",
+   "status": "todo"
+  },
+  {
+   "id": "SISTER-IN-LAW-BHABI",
+   "category": "family",
+   "words": [
+    "bhabi",
+    "bhabhi",
+    "brothers wife",
+    "brother's wife"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "brothers-wife",
+   "status": "todo"
+  },
+  {
+   "id": "BABY",
+   "category": "family",
+   "words": [
+    "baby",
+    "babies",
+    "infant"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "CHILD",
+   "category": "family",
+   "words": [
+    "child",
+    "kid",
+    "kids"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "PARENTS",
+   "category": "family",
+   "words": [
+    "parents",
+    "parent"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "GO",
+   "category": "actions",
+   "words": [
+    "go"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "jaein",
+   "status": "todo"
+  },
+  {
+   "id": "COME",
+   "category": "actions",
+   "words": [
+    "come"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "aaein",
+   "status": "todo"
+  },
+  {
+   "id": "CAME",
+   "category": "actions",
+   "words": [
+    "came"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "aaei(came)",
+   "status": "todo"
+  },
+  {
+   "id": "WENT",
+   "category": "actions",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "gei",
+   "status": "todo"
+  },
+  {
+   "id": "LIKE",
+   "category": "actions",
+   "words": [
+    "like",
+    "admire",
+    "liked",
+    "likes",
+    "liking",
+    "keenness"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "admire",
+   "status": "todo"
+  },
+  {
+   "id": "WANT",
+   "category": "actions",
+   "words": [
+    "want"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "PLAY",
+   "category": "actions",
+   "words": [
+    "play",
+    "plays",
+    "played",
+    "playing"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "play(sports)",
+   "status": "todo"
+  },
+  {
+   "id": "SEE",
+   "category": "actions",
+   "words": [
+    "see",
+    "look",
+    "watch",
+    "watching"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "dekhein",
+   "status": "todo"
+  },
+  {
+   "id": "DO",
+   "category": "actions",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "krein",
+   "status": "todo"
+  },
+  {
+   "id": "MAKE",
+   "category": "actions",
+   "words": [
+    "make",
+    "made",
+    "create",
+    "created",
+    "become",
+    "built",
+    "build",
+    "manufacture",
+    "manufactured",
+    "construct",
+    "constructed"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "make",
+   "status": "todo"
+  },
+  {
+   "id": "GIVE",
+   "category": "actions",
+   "words": [
+    "give",
+    "given",
+    "gave"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "give",
+   "status": "todo"
+  },
+  {
+   "id": "HELP",
+   "category": "actions",
+   "words": [
+    "help",
+    "aid",
+    "assistance"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "help",
+   "status": "todo"
+  },
+  {
+   "id": "WORK",
+   "category": "actions",
+   "words": [
+    "work",
+    "task"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "work",
+   "status": "todo"
+  },
+  {
+   "id": "WAIT",
+   "category": "actions",
+   "words": [
+    "wait",
+    "waiting",
+    "anticipate",
+    "anticipation"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "wait",
+   "status": "todo"
+  },
+  {
+   "id": "WALK",
+   "category": "actions",
+   "words": [
+    "walk",
+    "walking"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "walk",
+   "status": "todo"
+  },
+  {
+   "id": "WAKE",
+   "category": "actions",
+   "words": [
+    "wake",
+    "wake up",
+    "waking up",
+    "awake",
+    "awaken",
+    "awakened"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "wake",
+   "status": "todo"
+  },
+  {
+   "id": "FIND",
+   "category": "actions",
+   "words": [
+    "find",
+    "found",
+    "finding"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "find",
+   "status": "todo"
+  },
+  {
+   "id": "SEARCH",
+   "category": "actions",
+   "words": [
+    "search",
+    "searched",
+    "searching",
+    "investigate",
+    "scout"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "search",
+   "status": "todo"
+  },
+  {
+   "id": "TRY",
+   "category": "actions",
+   "words": [
+    "try",
+    "effort",
+    "endeavor",
+    "trying"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "try",
+   "status": "todo"
+  },
+  {
+   "id": "START",
+   "category": "actions",
+   "words": [
+    "start",
+    "started",
+    "starting",
+    "beginning",
+    "begin",
+    "begins",
+    "begun",
+    "began",
+    "initiate"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "start",
+   "status": "todo"
+  },
+  {
+   "id": "COMPLETE",
+   "category": "actions",
+   "words": [
+    "complete",
+    "completed",
+    "full"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "complete",
+   "status": "todo"
+  },
+  {
+   "id": "USE",
+   "category": "actions",
+   "words": [
+    "use",
+    "usage",
+    "utilize"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "use",
+   "status": "todo"
+  },
+  {
+   "id": "FORGIVE",
+   "category": "actions",
+   "words": [
+    "forgive",
+    "forgiveness",
+    "pardon",
+    "amnesty",
+    "apology",
+    "apologize"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "forgive",
+   "status": "todo"
+  },
+  {
+   "id": "RELAX",
+   "category": "actions",
+   "words": [
+    "relax",
+    "relaxed",
+    "relaxing",
+    "rest",
+    "rested",
+    "resting"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "relax",
+   "status": "todo"
+  },
+  {
+   "id": "HURRY",
+   "category": "actions",
+   "words": [
+    "hurry",
+    "early",
+    "haste",
+    "soon"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "hurry",
+   "status": "todo"
+  },
+  {
+   "id": "BREAK",
+   "category": "actions",
+   "words": [
+    "break"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "break(pause)",
+   "status": "todo"
+  },
+  {
+   "id": "CLOSE",
+   "category": "actions",
+   "words": [
+    "closed",
+    "shut"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "shut",
+   "status": "todo"
+  },
+  {
+   "id": "EXERCISE",
+   "category": "actions",
+   "words": [
+    "exercise",
+    "workout"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "workout",
+   "status": "todo"
+  },
+  {
+   "id": "HAVE",
+   "category": "actions",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "chuky(have)",
+   "status": "todo"
+  },
+  {
+   "id": "WILL",
+   "category": "actions",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "ga(will)",
+   "status": "todo"
+  },
+  {
+   "id": "WAS",
+   "category": "actions",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tha",
+   "status": "todo"
+  },
+  {
+   "id": "WHAT",
+   "category": "questions & grammar",
+   "words": [
+    "what"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "what",
+   "status": "todo"
+  },
+  {
+   "id": "WHEN",
+   "category": "questions & grammar",
+   "words": [
+    "when"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "when",
+   "status": "todo"
+  },
+  {
+   "id": "WHO",
+   "category": "questions & grammar",
+   "words": [
+    "who"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "who",
+   "status": "todo"
+  },
+  {
+   "id": "HOW",
+   "category": "questions & grammar",
+   "words": [
+    "how"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "kesa",
+   "status": "todo"
+  },
+  {
+   "id": "WHERE",
+   "category": "questions & grammar",
+   "words": [
+    "where"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "NO",
+   "category": "questions & grammar",
+   "words": [
+    "no",
+    "not",
+    "green",
+    "greenish",
+    "leaf"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "not",
+   "status": "todo"
+  },
+  {
+   "id": "QUESTION-MARK",
+   "category": "questions & grammar",
+   "words": [],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "AND",
+   "category": "questions & grammar",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "and",
+   "status": "todo"
+  },
+  {
+   "id": "WITH",
+   "category": "questions & grammar",
+   "words": [
+    "with",
+    "together",
+    "along"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "with",
+   "status": "todo"
+  },
+  {
+   "id": "FROM",
+   "category": "questions & grammar",
+   "words": [
+    "from"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "from",
+   "status": "todo"
+  },
+  {
+   "id": "FOR",
+   "category": "questions & grammar",
+   "words": [
+    "for"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "liy(for)",
+   "status": "todo"
+  },
+  {
+   "id": "TO",
+   "category": "questions & grammar",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "to",
+   "status": "todo"
+  },
+  {
+   "id": "IN",
+   "category": "questions & grammar",
+   "words": [
+    "inside"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "in",
+   "status": "todo"
+  },
+  {
+   "id": "ALL",
+   "category": "questions & grammar",
+   "words": [
+    "all",
+    "every",
+    "entire"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "all",
+   "status": "todo"
+  },
+  {
+   "id": "VERY",
+   "category": "questions & grammar",
+   "words": [
+    "very",
+    "many",
+    "a lot",
+    "lots"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "very",
+   "status": "todo"
+  },
+  {
+   "id": "AGAIN",
+   "category": "questions & grammar",
+   "words": [
+    "again"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "again",
+   "status": "todo"
+  },
+  {
+   "id": "NOW",
+   "category": "questions & grammar",
+   "words": [
+    "now"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "ab",
+   "status": "todo"
+  },
+  {
+   "id": "RIGHT-NOW",
+   "category": "questions & grammar",
+   "words": [
+    "right now"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "right-now",
+   "status": "todo"
+  },
+  {
+   "id": "HERE",
+   "category": "questions & grammar",
+   "words": [
+    "here"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "here",
+   "status": "todo"
+  },
+  {
+   "id": "THERE",
+   "category": "questions & grammar",
+   "words": [
+    "there"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "there",
+   "status": "todo"
+  },
+  {
+   "id": "TRUE",
+   "category": "questions & grammar",
+   "words": [
+    "true",
+    "truth",
+    "honest",
+    "honestly",
+    "honesty",
+    "truthful",
+    "truthfully"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "true",
+   "status": "todo"
+  },
+  {
+   "id": "WRONG",
+   "category": "questions & grammar",
+   "words": [
+    "wrong",
+    "incorrect",
+    "erroneous",
+    "false",
+    "error",
+    "mistake",
+    "mistaken",
+    "inaccurate"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "wrong",
+   "status": "todo"
+  },
+  {
+   "id": "RIGHT",
+   "category": "questions & grammar",
+   "words": [
+    "right"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "right(entitlement)",
+   "status": "todo"
+  },
+  {
+   "id": "NEW",
+   "category": "questions & grammar",
+   "words": [
+    "new",
+    "latest"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "new",
+   "status": "todo"
+  },
+  {
+   "id": "FIRST",
+   "category": "questions & grammar",
+   "words": [
+    "first"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "first",
+   "status": "todo"
+  },
+  {
+   "id": "LAST",
+   "category": "questions & grammar",
+   "words": [
+    "last",
+    "final"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "final",
+   "status": "todo"
+  },
+  {
+   "id": "NEXT",
+   "category": "questions & grammar",
+   "words": [
+    "next",
+    "front",
+    "forward",
+    "ahead"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "next",
+   "status": "todo"
+  },
+  {
+   "id": "TODAY",
+   "category": "time",
+   "words": [
+    "today"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "today",
+   "status": "todo"
+  },
+  {
+   "id": "TOMORROW",
+   "category": "time",
+   "words": [
+    "tomorrow"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tomorrow",
+   "status": "todo"
+  },
+  {
+   "id": "DAY-AFTER-TOMORROW",
+   "category": "time",
+   "words": [
+    "day after tomorrow"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "day-after-tomorrow",
+   "status": "todo"
+  },
+  {
+   "id": "DAY",
+   "category": "time",
+   "words": [
+    "day"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "day",
+   "status": "todo"
+  },
+  {
+   "id": "NOON",
+   "category": "time",
+   "words": [
+    "noon",
+    "afternoon"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "noon",
+   "status": "todo"
+  },
+  {
+   "id": "TIME",
+   "category": "time",
+   "words": [
+    "time"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "time",
+   "status": "todo"
+  },
+  {
+   "id": "MINUTE",
+   "category": "time",
+   "words": [
+    "minute",
+    "minutes"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "minute(unit-of-time)",
+   "status": "todo"
+  },
+  {
+   "id": "WEEK",
+   "category": "time",
+   "words": [
+    "week"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "week",
+   "status": "todo"
+  },
+  {
+   "id": "MONTH",
+   "category": "time",
+   "words": [
+    "month",
+    "monthly"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "month",
+   "status": "todo"
+  },
+  {
+   "id": "YEAR",
+   "category": "time",
+   "words": [
+    "year",
+    "yearly",
+    "annual",
+    "annually",
+    "annum"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "year",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-M-DOUBLE",
+   "category": "time",
+   "words": [
+    "monday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "m(double-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-T-DOUBLE",
+   "category": "time",
+   "words": [
+    "tuesday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "t(double-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-W-DOUBLE",
+   "category": "time",
+   "words": [
+    "wednesday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "w(double-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "THURSDAY",
+   "category": "time",
+   "words": [
+    "thursday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "thursday",
+   "status": "todo"
+  },
+  {
+   "id": "FRIDAY",
+   "category": "time",
+   "words": [
+    "friday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "friday",
+   "status": "todo"
+  },
+  {
+   "id": "SATURDAY",
+   "category": "time",
+   "words": [
+    "saturday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "saturday",
+   "status": "todo"
+  },
+  {
+   "id": "SUNDAY",
+   "category": "time",
+   "words": [
+    "sunday"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sunday",
+   "status": "todo"
+  },
+  {
+   "id": "BEFORE",
+   "category": "time",
+   "words": [
+    "before",
+    "prior",
+    "previous"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "before",
+   "status": "todo"
+  },
+  {
+   "id": "ALWAYS",
+   "category": "time",
+   "words": [
+    "always",
+    "forever"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "always",
+   "status": "todo"
+  },
+  {
+   "id": "HOLIDAY",
+   "category": "time",
+   "words": [
+    "holiday",
+    "off time",
+    "time off",
+    "day off"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "holiday",
+   "status": "todo"
+  },
+  {
+   "id": "BIRTHDAY",
+   "category": "time",
+   "words": [
+    "birthday",
+    "anniversary"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "birthday",
+   "status": "todo"
+  },
+  {
+   "id": "AGE",
+   "category": "time",
+   "words": [
+    "age"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "age",
+   "status": "todo"
+  },
+  {
+   "id": "HAPPINESS",
+   "category": "feelings & describing",
+   "words": [
+    "happiness",
+    "happy",
+    "joy"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "happiness",
+   "status": "todo"
+  },
+  {
+   "id": "UNHAPPY",
+   "category": "feelings & describing",
+   "words": [
+    "unhappy",
+    "sad",
+    "saddened",
+    "saddening",
+    "depression",
+    "depressed",
+    "depressing",
+    "sadness",
+    "sorrow",
+    "sorrowful"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "unhappy",
+   "status": "todo"
+  },
+  {
+   "id": "ANGRY",
+   "category": "feelings & describing",
+   "words": [
+    "offended",
+    "annoyed"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "angry(displeased)",
+   "status": "todo"
+  },
+  {
+   "id": "UPSET",
+   "category": "feelings & describing",
+   "words": [
+    "upset",
+    "confused"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "upset",
+   "status": "todo"
+  },
+  {
+   "id": "WORRY",
+   "category": "feelings & describing",
+   "words": [
+    "worry",
+    "worried"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "worry",
+   "status": "todo"
+  },
+  {
+   "id": "CALM",
+   "category": "feelings & describing",
+   "words": [
+    "calm",
+    "calmness",
+    "peace of mind",
+    "tranquility"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "calm",
+   "status": "todo"
+  },
+  {
+   "id": "LAZY",
+   "category": "feelings & describing",
+   "words": [
+    "lazy",
+    "laziness",
+    "lazily"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "lazy",
+   "status": "todo"
+  },
+  {
+   "id": "BUSY",
+   "category": "feelings & describing",
+   "words": [
+    "busy",
+    "preoccupied"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "busy",
+   "status": "todo"
+  },
+  {
+   "id": "FUN",
+   "category": "feelings & describing",
+   "words": [
+    "fun",
+    "entertaining",
+    "entertainment"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "fun",
+   "status": "todo"
+  },
+  {
+   "id": "DIFFICULT",
+   "category": "feelings & describing",
+   "words": [
+    "difficult",
+    "difficulty",
+    "hardship"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "difficult",
+   "status": "todo"
+  },
+  {
+   "id": "EASY",
+   "category": "feelings & describing",
+   "words": [
+    "easy",
+    "ease",
+    "easiness",
+    "easily"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "easy",
+   "status": "todo"
+  },
+  {
+   "id": "BEAUTIFUL",
+   "category": "feelings & describing",
+   "words": [
+    "beautiful",
+    "beauty",
+    "handsome",
+    "gorgeous"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "beautiful",
+   "status": "todo"
+  },
+  {
+   "id": "HOT",
+   "category": "feelings & describing",
+   "words": [
+    "hot",
+    "warm"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "hot",
+   "status": "todo"
+  },
+  {
+   "id": "COLD",
+   "category": "feelings & describing",
+   "words": [
+    "cold",
+    "cool",
+    "chill",
+    "chilled",
+    "chilly",
+    "winter"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "cold",
+   "status": "todo"
+  },
+  {
+   "id": "QUICK",
+   "category": "feelings & describing",
+   "words": [
+    "quick",
+    "fast",
+    "quickly",
+    "rapid",
+    "speedy",
+    "rapidly",
+    "swiftly"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "quick",
+   "status": "todo"
+  },
+  {
+   "id": "FAR",
+   "category": "feelings & describing",
+   "words": [
+    "far",
+    "distant",
+    "away",
+    "far away"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "far",
+   "status": "todo"
+  },
+  {
+   "id": "NEAR",
+   "category": "feelings & describing",
+   "words": [
+    "near",
+    "nearby"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "near",
+   "status": "todo"
+  },
+  {
+   "id": "BREAD",
+   "category": "food & drink",
+   "words": [
+    "bread"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "bread",
+   "status": "todo"
+  },
+  {
+   "id": "ROTI",
+   "category": "food & drink",
+   "words": [
+    "roti",
+    "chapati"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "roti",
+   "status": "todo"
+  },
+  {
+   "id": "NAAN",
+   "category": "food & drink",
+   "words": [
+    "naan"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "naan",
+   "status": "todo"
+  },
+  {
+   "id": "RICE",
+   "category": "food & drink",
+   "words": [
+    "rice"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "rice",
+   "status": "todo"
+  },
+  {
+   "id": "EGG",
+   "category": "food & drink",
+   "words": [
+    "egg"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "egg",
+   "status": "todo"
+  },
+  {
+   "id": "MILK",
+   "category": "food & drink",
+   "words": [
+    "milk"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "milk",
+   "status": "todo"
+  },
+  {
+   "id": "TEA",
+   "category": "food & drink",
+   "words": [
+    "tea"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tea",
+   "status": "todo"
+  },
+  {
+   "id": "JUICE",
+   "category": "food & drink",
+   "words": [
+    "juice"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "juice",
+   "status": "todo"
+  },
+  {
+   "id": "SUGAR",
+   "category": "food & drink",
+   "words": [
+    "sugar"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sugar",
+   "status": "todo"
+  },
+  {
+   "id": "SALT",
+   "category": "food & drink",
+   "words": [
+    "salt",
+    "salty",
+    "salted"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "salt",
+   "status": "todo"
+  },
+  {
+   "id": "YOGURT",
+   "category": "food & drink",
+   "words": [
+    "yogurt"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "yogurt",
+   "status": "todo"
+  },
+  {
+   "id": "CHICKEN-MEAT",
+   "category": "food & drink",
+   "words": [
+    "chicken meat"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "chicken-meat",
+   "status": "todo"
+  },
+  {
+   "id": "FISH",
+   "category": "food & drink",
+   "words": [
+    "fish"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "fish",
+   "status": "todo"
+  },
+  {
+   "id": "FRUIT",
+   "category": "food & drink",
+   "words": [
+    "fruit",
+    "fruits"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "fruit",
+   "status": "todo"
+  },
+  {
+   "id": "VEGETABLES",
+   "category": "food & drink",
+   "words": [
+    "vegetables"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "vegetables",
+   "status": "todo"
+  },
+  {
+   "id": "APPLE",
+   "category": "food & drink",
+   "words": [
+    "apple"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "apple",
+   "status": "todo"
+  },
+  {
+   "id": "BANANA",
+   "category": "food & drink",
+   "words": [
+    "banana",
+    "bananas"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "banana",
+   "status": "todo"
+  },
+  {
+   "id": "MANGO",
+   "category": "food & drink",
+   "words": [
+    "mango",
+    "mangos",
+    "mangoes"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mango",
+   "status": "todo"
+  },
+  {
+   "id": "ORANGE",
+   "category": "food & drink",
+   "words": [],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "orange(color)",
+   "status": "todo"
+  },
+  {
+   "id": "POTATO",
+   "category": "food & drink",
+   "words": [
+    "potato"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "potato",
+   "status": "todo"
+  },
+  {
+   "id": "TOMATO",
+   "category": "food & drink",
+   "words": [
+    "tomato"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tomato",
+   "status": "todo"
+  },
+  {
+   "id": "CAKE",
+   "category": "food & drink",
+   "words": [
+    "cake"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "cake",
+   "status": "todo"
+  },
+  {
+   "id": "ICECREAM",
+   "category": "food & drink",
+   "words": [
+    "icecream",
+    "ice cream"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "icecream",
+   "status": "todo"
+  },
+  {
+   "id": "SWEETS",
+   "category": "food & drink",
+   "words": [
+    "sweets"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sweets",
+   "status": "todo"
+  },
+  {
+   "id": "THIRST",
+   "category": "food & drink",
+   "words": [
+    "thirst",
+    "thirsty"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "thirst",
+   "status": "todo"
+  },
+  {
+   "id": "DOCTOR",
+   "category": "health & safety",
+   "words": [
+    "doctor",
+    "physician",
+    "therapist"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "doctor(physician)",
+   "status": "todo"
+  },
+  {
+   "id": "HOSPITAL",
+   "category": "health & safety",
+   "words": [
+    "hospital"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "hospital",
+   "status": "todo"
+  },
+  {
+   "id": "MEDICINE",
+   "category": "health & safety",
+   "words": [
+    "medicine",
+    "medication"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "medication",
+   "status": "todo"
+  },
+  {
+   "id": "ILL",
+   "category": "health & safety",
+   "words": [
+    "ill",
+    "sick"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "ill",
+   "status": "todo"
+  },
+  {
+   "id": "UNWELL",
+   "category": "health & safety",
+   "words": [
+    "unwell"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "unwell",
+   "status": "todo"
+  },
+  {
+   "id": "ACHE",
+   "category": "health & safety",
+   "words": [
+    "ache",
+    "pain",
+    "suffer",
+    "suffering"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "ache",
+   "status": "todo"
+  },
+  {
+   "id": "PATIENT",
+   "category": "health & safety",
+   "words": [
+    "patient"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "patient(sick)",
+   "status": "todo"
+  },
+  {
+   "id": "AMBULANCE",
+   "category": "health & safety",
+   "words": [
+    "ambulance"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "ambulance",
+   "status": "todo"
+  },
+  {
+   "id": "EMERGENCY",
+   "category": "health & safety",
+   "words": [
+    "emergency"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "emergency",
+   "status": "todo"
+  },
+  {
+   "id": "WEAK",
+   "category": "health & safety",
+   "words": [
+    "weak",
+    "weaker",
+    "weakness"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "weak",
+   "status": "todo"
+  },
+  {
+   "id": "SAFE",
+   "category": "health & safety",
+   "words": [
+    "safe",
+    "safety",
+    "protected",
+    "protection",
+    "secure",
+    "security"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "safe",
+   "status": "todo"
+  },
+  {
+   "id": "POLICE-MAN",
+   "category": "health & safety",
+   "words": [
+    "police man",
+    "police woman",
+    "police officer",
+    "policeman",
+    "sepoy"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "police-officer",
+   "status": "todo"
+  },
+  {
+   "id": "WASHROOM",
+   "category": "health & safety",
+   "words": [
+    "washroom",
+    "bathroom",
+    "toilet"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "washroom",
+   "status": "todo"
+  },
+  {
+   "id": "TROUBLE",
+   "category": "health & safety",
+   "words": [
+    "trouble",
+    "problem"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "trouble",
+   "status": "todo"
+  },
+  {
+   "id": "SCHOOL",
+   "category": "school",
+   "words": [
+    "school"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "school",
+   "status": "todo"
+  },
+  {
+   "id": "TEACHER",
+   "category": "school",
+   "words": [
+    "teacher",
+    "instructor",
+    "professor",
+    "tutor"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "teacher",
+   "status": "todo"
+  },
+  {
+   "id": "STUDENT",
+   "category": "school",
+   "words": [
+    "student",
+    "apprentice"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "student",
+   "status": "todo"
+  },
+  {
+   "id": "CLASSROOM",
+   "category": "school",
+   "words": [
+    "classroom"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "classroom",
+   "status": "todo"
+  },
+  {
+   "id": "BOOK",
+   "category": "school",
+   "words": [
+    "book",
+    "textbook"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "book",
+   "status": "todo"
+  },
+  {
+   "id": "NOTEBOOK",
+   "category": "school",
+   "words": [
+    "notebook"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "notebook",
+   "status": "todo"
+  },
+  {
+   "id": "PEN",
+   "category": "school",
+   "words": [
+    "pen"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "pen",
+   "status": "todo"
+  },
+  {
+   "id": "PENCIL",
+   "category": "school",
+   "words": [
+    "pencil"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "pencil",
+   "status": "todo"
+  },
+  {
+   "id": "ERASER",
+   "category": "school",
+   "words": [
+    "eraser",
+    "rubber"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "eraser",
+   "status": "todo"
+  },
+  {
+   "id": "BAG",
+   "category": "school",
+   "words": [
+    "bag"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "bag(noun)",
+   "status": "todo"
+  },
+  {
+   "id": "EXAMINATION",
+   "category": "school",
+   "words": [
+    "examination",
+    "exam",
+    "test"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "examination",
+   "status": "todo"
+  },
+  {
+   "id": "PASS",
+   "category": "school",
+   "words": [
+    "pass"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "pass(succeed)",
+   "status": "todo"
+  },
+  {
+   "id": "FAIL",
+   "category": "school",
+   "words": [
+    "fail",
+    "failed",
+    "failure"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "fail",
+   "status": "todo"
+  },
+  {
+   "id": "RESULT",
+   "category": "school",
+   "words": [
+    "result"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "result",
+   "status": "todo"
+  },
+  {
+   "id": "LIBRARY",
+   "category": "school",
+   "words": [
+    "library"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "library",
+   "status": "todo"
+  },
+  {
+   "id": "ENGLISH",
+   "category": "school",
+   "words": [
+    "english"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "english(language)",
+   "status": "todo"
+  },
+  {
+   "id": "URDU",
+   "category": "school",
+   "words": [
+    "urdu"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "urdu",
+   "status": "todo"
+  },
+  {
+   "id": "UNIFORM",
+   "category": "school",
+   "words": [
+    "uniform"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "uniform(costume)",
+   "status": "todo"
+  },
+  {
+   "id": "WORD",
+   "category": "school",
+   "words": [
+    "word",
+    "words"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "word",
+   "status": "todo"
+  },
+  {
+   "id": "STORY",
+   "category": "school",
+   "words": [
+    "story",
+    "tale"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "story",
+   "status": "todo"
+  },
+  {
+   "id": "SPORTS",
+   "category": "school",
+   "words": [
+    "sports"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sports",
+   "status": "todo"
+  },
+  {
+   "id": "PLAYGROUND",
+   "category": "school",
+   "words": [
+    "playground",
+    "play ground",
+    "play area"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "HOUSE",
+   "category": "places & transport",
+   "words": [
+    "house",
+    "home",
+    "residence"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "house",
+   "status": "todo"
+  },
+  {
+   "id": "MARKET",
+   "category": "places & transport",
+   "words": [
+    "market"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "market",
+   "status": "todo"
+  },
+  {
+   "id": "SHOP",
+   "category": "places & transport",
+   "words": [
+    "shop"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "shop",
+   "status": "todo"
+  },
+  {
+   "id": "MOSQUE",
+   "category": "places & transport",
+   "words": [
+    "mosque",
+    "masjid"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "mosque",
+   "status": "todo"
+  },
+  {
+   "id": "PARK",
+   "category": "places & transport",
+   "words": [
+    "park"
+   ],
+   "have": "placeholder (record)",
+   "source": "placeholder",
+   "video": null,
+   "status": "todo"
+  },
+  {
+   "id": "ROAD",
+   "category": "places & transport",
+   "words": [
+    "road"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "road",
+   "status": "todo"
+  },
+  {
+   "id": "CITY",
+   "category": "places & transport",
+   "words": [
+    "city"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "city",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-P-DOUBLE",
+   "category": "places & transport",
+   "words": [
+    "pakistan",
+    "pakistani"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "p(double-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "BUS",
+   "category": "places & transport",
+   "words": [
+    "bus"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "bus",
+   "status": "todo"
+  },
+  {
+   "id": "CAR",
+   "category": "places & transport",
+   "words": [
+    "car"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "car",
+   "status": "todo"
+  },
+  {
+   "id": "RICKSHAW",
+   "category": "places & transport",
+   "words": [
+    "rickshaw",
+    "chingchi"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "rickshaw",
+   "status": "todo"
+  },
+  {
+   "id": "TRAIN",
+   "category": "places & transport",
+   "words": [
+    "train"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "train(vehicle)",
+   "status": "todo"
+  },
+  {
+   "id": "MOTORCYCLE",
+   "category": "places & transport",
+   "words": [
+    "motorcycle",
+    "motorbike"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "motorcycle",
+   "status": "todo"
+  },
+  {
+   "id": "COLOR",
+   "category": "colours & numbers",
+   "words": [
+    "color",
+    "colour",
+    "complexion"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "color",
+   "status": "todo"
+  },
+  {
+   "id": "RED",
+   "category": "colours & numbers",
+   "words": [
+    "red"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "red",
+   "status": "todo"
+  },
+  {
+   "id": "BLUE",
+   "category": "colours & numbers",
+   "words": [
+    "blue"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "blue",
+   "status": "todo"
+  },
+  {
+   "id": "YELLOW",
+   "category": "colours & numbers",
+   "words": [
+    "yellow",
+    "yellowish"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "yellow",
+   "status": "todo"
+  },
+  {
+   "id": "WHITE",
+   "category": "colours & numbers",
+   "words": [
+    "white",
+    "pale"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "white",
+   "status": "todo"
+  },
+  {
+   "id": "BLACK",
+   "category": "colours & numbers",
+   "words": [
+    "black"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "black",
+   "status": "todo"
+  },
+  {
+   "id": "PINK",
+   "category": "colours & numbers",
+   "words": [
+    "pink"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "pink",
+   "status": "todo"
+  },
+  {
+   "id": "BROWN",
+   "category": "colours & numbers",
+   "words": [
+    "brown"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "brown",
+   "status": "todo"
+  },
+  {
+   "id": "1",
+   "category": "colours & numbers",
+   "words": [
+    "1",
+    "one"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "1",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-V-SINGLE",
+   "category": "colours & numbers",
+   "words": [
+    "two"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "v(single-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "LETTER-W-SINGLE",
+   "category": "colours & numbers",
+   "words": [
+    "three"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "w(single-handed-letter)",
+   "status": "todo"
+  },
+  {
+   "id": "4",
+   "category": "colours & numbers",
+   "words": [
+    "4",
+    "four"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "4",
+   "status": "todo"
+  },
+  {
+   "id": "5",
+   "category": "colours & numbers",
+   "words": [
+    "5",
+    "five"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "5",
+   "status": "todo"
+  },
+  {
+   "id": "6",
+   "category": "colours & numbers",
+   "words": [
+    "6",
+    "six"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "6",
+   "status": "todo"
+  },
+  {
+   "id": "7",
+   "category": "colours & numbers",
+   "words": [
+    "7",
+    "seven"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "7",
+   "status": "todo"
+  },
+  {
+   "id": "8",
+   "category": "colours & numbers",
+   "words": [
+    "8",
+    "eight"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "8",
+   "status": "todo"
+  },
+  {
+   "id": "9",
+   "category": "colours & numbers",
+   "words": [
+    "9",
+    "nine"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "9",
+   "status": "todo"
+  },
+  {
+   "id": "10",
+   "category": "colours & numbers",
+   "words": [
+    "10",
+    "ten"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "10",
+   "status": "todo"
+  },
+  {
+   "id": "100",
+   "category": "colours & numbers",
+   "words": [
+    "100",
+    "one hundred",
+    "a hundred"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "100",
+   "status": "todo"
+  },
+  {
+   "id": "WEATHER",
+   "category": "weather & nature",
+   "words": [
+    "weather",
+    "season"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "weather",
+   "status": "todo"
+  },
+  {
+   "id": "RAIN",
+   "category": "weather & nature",
+   "words": [
+    "rain",
+    "rained",
+    "rainy",
+    "raining",
+    "rainfall"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "rain",
+   "status": "todo"
+  },
+  {
+   "id": "SUN",
+   "category": "weather & nature",
+   "words": [
+    "sun",
+    "solar",
+    "sunny"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "sun",
+   "status": "todo"
+  },
+  {
+   "id": "TREE",
+   "category": "weather & nature",
+   "words": [
+    "tree"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "tree",
+   "status": "todo"
+  },
+  {
+   "id": "FLOWER",
+   "category": "weather & nature",
+   "words": [
+    "flower"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "flower",
+   "status": "todo"
+  },
+  {
+   "id": "CAT",
+   "category": "weather & nature",
+   "words": [
+    "cat"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "cat",
+   "status": "todo"
+  },
+  {
+   "id": "DOG",
+   "category": "weather & nature",
+   "words": [
+    "dog",
+    "doggy",
+    "bitch"
+   ],
+   "have": "dataset motion",
+   "source": "slt:pk-hfad-1",
+   "video": "dog",
+   "status": "todo"
+  }
+ ],
+ "toRecord": [
+  {
+   "category": "greetings & courtesy",
+   "word": "sorry",
+   "status": "to record"
+  },
+  {
+   "category": "greetings & courtesy",
+   "word": "please",
+   "status": "to record"
+  },
+  {
+   "category": "greetings & courtesy",
+   "word": "yes",
+   "status": "to record"
+  },
+  {
+   "category": "greetings & courtesy",
+   "word": "ok",
+   "status": "to record"
+  },
+  {
+   "category": "greetings & courtesy",
+   "word": "goodbye",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "need",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "eat",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "drink",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "sleep",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "know",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "understand",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "learn",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "read",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "write",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "sit",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "stop",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "buy",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "live",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "study",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "love",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "think",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "say",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "tell",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "ask",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "bring",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "take",
+   "status": "to record"
+  },
+  {
+   "category": "actions",
+   "word": "wash",
+   "status": "to record"
+  },
+  {
+   "category": "questions & grammar",
+   "word": "why",
+   "status": "to record"
+  },
+  {
+   "category": "questions & grammar",
+   "word": "which",
+   "status": "to record"
+  },
+  {
+   "category": "questions & grammar",
+   "word": "how many",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "hungry",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "tired",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "bad",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "big",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "small",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "sad (check UNHAPPY)",
+   "status": "to record"
+  },
+  {
+   "category": "feelings & describing",
+   "word": "fine (I am fine; not PENALTY)",
+   "status": "to record"
+  },
+  {
+   "category": "food & drink",
+   "word": "food",
+   "status": "to record"
+  },
+  {
+   "category": "food & drink",
+   "word": "water",
+   "status": "to record"
+  },
+  {
+   "category": "health & safety",
+   "word": "pain in body parts (head, stomach)",
+   "status": "to record"
+  },
+  {
+   "category": "health & safety",
+   "word": "fever",
+   "status": "to record"
+  },
+  {
+   "category": "time",
+   "word": "yesterday",
+   "status": "to record"
+  },
+  {
+   "category": "time",
+   "word": "monday-wednesday (confirm letter signs)",
+   "status": "to record"
+  },
+  {
+   "category": "colours & numbers",
+   "word": "2 and 3 (confirm V/W handshapes)",
+   "status": "to record"
+  },
+  {
+   "category": "colours & numbers",
+   "word": "green (dataset shares the NOT sign: confirm)",
+   "status": "to record"
+  },
+  {
+   "category": "places & transport",
+   "word": "home (HOUSE?)",
+   "status": "to record"
+  }
+ ]
+}

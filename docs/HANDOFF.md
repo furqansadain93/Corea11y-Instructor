@@ -15,6 +15,13 @@ Template:
 
 ---
 
+## 2026-12-04 (PKT), 30th entry: Computer A (cloud session)
+**Did:** Phase 1 MVP set up. `library/phase1.json`: 251 daily-life signs in 13 groups (241 with dataset motion, 10 placeholders to record) plus 46 everyday words missing from the dataset (sorry, please, yes, eat, drink, water, why, hungry...). Made by `tools/avatar-lab/scripts/make_phase1.py`. `docs/PHASE1.md`: what "done" means per sign (5 checks + rating, tester decides), fix ladder, MVP go/no-go test, tools to build, order and timing. Tester review sheet (Claude Sheets, private): https://claude.ai/artifact/Warx4oWwpM6ghhne8Pxg1f (Review: one row per sign with Yes/No dropdowns, rating, automatic verdict and counts; To record: 56 words with checkboxes). Decision recorded. Checked two sources Frank sent: Bakhtyar12/Pakistani-Sign-Language (Hugging Face, MIT, 104 MB of 30-frame hand+pose landmark sequences, no face, wrist-relative, no videos) and the sign-language-translator build guide (same data we already use).
+**Checks:** sheet verdict formula tested (all Yes + 5 → Passed; one No → Fix), then cleared.
+**Half-done:** Review mode in the lab and the correction tool not built yet. person205 face conversion still waiting for start-lab.bat restart.
+**Next:** Frank: make a MetaPerson avatar and send the GLB; restart start-lab.bat for the person205 conversion; share the sheet with the tester. Claude: review mode in the lab.
+**Needs from Frank:** MetaPerson GLB (with blendshapes); tester's availability; a signer for the 56 recordings.
+
 ## 2026-12-03 (PKT), 29th entry: Computer A (cloud session)
 **Did:** Facial expressions from the dataset. The "holistic" files (Frank extracted `datasets/person205/`, 788 files, 2.1 GB, not in git) are another person signing the same dictionary, filmed 1080×1920 at 30 fps, with body, hands, 478 face points and the 52 face shapes per frame. Hands are found far more often than in the HFAD files. New: `js/importer.js` reads holistic files (`holisticToRawSign`), imports the face (first frame = signer's neutral face; head turn/nod from the face; face shapes mapped to Dayya's expressions; eye gaze; zero-lag smoothing). `import.html` → `window.__import.startHolistic({folder:'person205', set:'p205'})` converts a whole folder in the browser and saves `library/signs/p205.bundle.json.gz` through `serve.py` (which now accepts saves into `library/signs/` only, from this computer only). Lab: **Dayya's signs from** person205 (body, hands, face; default, falls back to HFAD for signs not converted) or HFAD. `scripts/holistic_to_raw.py`: the same conversion in Python.
 **Checks:** 68/68 pass. Tested on 4 signs: expressions and head movement come through (strongest: smile, surprise; Dayya's basic face limits detail).

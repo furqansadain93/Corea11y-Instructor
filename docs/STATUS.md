@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-03 by Computer A (merged with Computer B's updates of 2026-11-27 to 2026-12-03)
+Last updated: 2026-12-04 by Computer A
 
 ## In progress (claims)
 
@@ -13,6 +13,16 @@ Format: `- [Computer] [date] area — what`
 - Computer B 2026-12-03 tools/hamnosys, library/ — HamNoSys playground (write SiGML or HamNoSys symbols, play on Dayya) and a sign dictionary file with an import script. Does not edit tools/avatar-lab.
 
 ## Next up
+
+Phase 1 MVP (see `docs/PHASE1.md`, `library/phase1.json`, review sheet https://claude.ai/artifact/Warx4oWwpM6ghhne8Pxg1f):
+
+- [ ] MetaPerson avatar (GLB with blendshapes) → `glb_to_vrm.py` → avatars/; check 52 face shapes
+- [ ] person205 face conversion (`p205` bundle)
+- [ ] Review mode in the lab (video + avatar side by side, 5 checks, rating, saves `library/phase1-review.json`)
+- [ ] Correction tool (per-sign handshape / location / palm / face / trim overrides)
+- [ ] Tester reviews the 241 dataset signs
+- [ ] Record the 56 missing / placeholder signs with our own signer
+- [ ] MVP test: 30 sentences, 3–5 Deaf viewers
 
 Kids channel (see `docs/KIDS-CHANNEL.md`):
 
